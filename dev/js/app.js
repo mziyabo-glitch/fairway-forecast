@@ -743,7 +743,7 @@ class FairwayApp {
     if (!upcoming.length) return;
     this.roundLoading = true;
     const tasks = upcoming.map(async (round) => {
-      if (this.roundSummaries.has(round.id)) return;
+      if (Number.isFinite(this.roundSummaries.get(round.id)?.score)) return;
       const course = round.course;
       if (!Number.isFinite(course?.lat) || !Number.isFinite(course?.lon)) return;
       try {
@@ -768,8 +768,8 @@ class FairwayApp {
           norm.timezoneOffset || 0
         );
         this.roundSummaries.set(round.id, {
-          score: verdict?.score ?? null,
-          verdict: verdict?.verdict || scoreToVerdict(verdict?.score),
+          score: Number.isFinite(verdict?.score) ? verdict.score : null,
+          verdict: Number.isFinite(verdict?.score) ? (verdict.verdict || scoreToVerdict(verdict.score)) : null,
           message: verdict?.message || "",
           freshness: formatForecastFreshness(getWeatherMeta(raw)),
           rainProbability: verdict?.metrics?.maxPrecipProb ?? null,

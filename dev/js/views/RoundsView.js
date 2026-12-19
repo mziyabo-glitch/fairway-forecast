@@ -2,7 +2,7 @@ import { esc, fmtTimeCourse, scoreToVerdict } from "../../../shared/utils.js";
 import { renderAlertList } from "./AlertsView.js";
 
 function formatChecked(ms) {
-  if (!Number.isFinite(Number(ms))) return "";
+  if (ms == null || !Number.isFinite(Number(ms))) return "";
   const d = new Date(Number(ms));
   const hh = String(d.getHours()).padStart(2, "0");
   const mm = String(d.getMinutes()).padStart(2, "0");
@@ -12,12 +12,15 @@ function formatChecked(ms) {
 function liveOrMeta(round, summaries) {
   const live = summaries instanceof Map ? summaries.get(round.id) : summaries?.[round.id];
   const snap = round.lastKnownForecast || {};
-  const score = live?.score ?? snap.score;
-  const verdict = live?.verdict || (Number.isFinite(score) ? scoreToVerdict(score) : "");
-  const rain = live?.rainProbability ?? snap.rainProbability;
+  const current = live || snap;
+  const score = Number.isFinite(current.score) ? current.score : null;
+  const unavailable = Boolean(live) && score === null;
+  const verdict = score === null ? "" : (live?.verdict || scoreToVerdict(score));
+  const rain = current.rainProbability ?? null;
   const message = live?.message || "";
   const freshness = live?.freshness || null;
-  return { score, verdict, rain, message, freshness, live: Boolean(live) };
+  const savedScore = Number.isFinite(snap.score) ? snap.score : null;
+  return { score, verdict, rain, message, freshness, live: Boolean(live), unavailable, savedScore };
 }
 
 function historyLine(pair) {
@@ -71,9 +74,11 @@ function roundCard(round, { past = false, summaries, history, editing = false, s
         <strong>${esc(course.name || "Course")}</strong>
         <p class="fw-round-card-meta">${esc(round.date || "")} · ${esc(time)} · ${esc(holes)}</p>
         ${
-          info.verdict || info.score != null
-            ? `<p class="fw-round-card-verdict">${esc(info.verdict || "")}${info.score != null ? ` · ${esc(String(info.score))}` : ""}</p>`
-            : ""
+          info.unavailable
+            ? `<p class="fw-round-card-msg">Forecast unavailable</p>${info.savedScore != null ? `<p class="fw-muted">Saved forecast: ${esc(scoreToVerdict(info.savedScore))} · ${esc(String(info.savedScore))}</p>` : ""}`
+            : info.verdict || info.score != null
+              ? `<p class="fw-round-card-verdict">${info.live ? "" : "Saved forecast: "}${esc(info.verdict || "")}${info.score != null ? ` · ${esc(String(info.score))}` : ""}</p>`
+              : ""
         }
         ${info.rain != null ? `<p class="fw-round-card-msg">Rain ${esc(String(info.rain))}%</p>` : ""}
         ${info.message ? `<p class="fw-round-card-msg">${esc(info.message)}</p>` : ""}
@@ -82,9 +87,11 @@ function roundCard(round, { past = false, summaries, history, editing = false, s
         <p class="fw-muted fw-round-refresh-note">${
           past
             ? "Past round — weather is historical context only."
-            : info.live
-              ? "Latest weather for this tee window."
-              : "Opening the forecast always recalculates with latest weather."
+            : info.unavailable
+              ? "Current weather could not be scored. Open the forecast to check again."
+              : info.live
+                ? "Latest weather for this tee window."
+                : "Opening the forecast always recalculates with latest weather."
         }</p>
         ${editing ? editForm(round) : ""}
       </div>
