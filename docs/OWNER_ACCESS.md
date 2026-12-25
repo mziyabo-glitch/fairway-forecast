@@ -1,12 +1,12 @@
 # Owner access to Caddies
 
-Use **Continue with Google** to sign in as **mziyabo@gmail.com**. Google sign-in opens Google's account chooser; it is not an emailed magic link. Only the approved owner gets Caddies access. All weather and round-planning features remain free.
+Use **Continue with Google** to sign in as **the owner Google account email**. Google sign-in opens Google's account chooser; it is not an emailed magic link. Only the approved owner gets Caddies access. All weather and round-planning features remain free.
 
 The UI and authentication Worker are implemented. Login stays disabled until the Google client and Worker are configured and deployed.
 
 ## Create the Google web client
 
-1. Open [Google Auth Platform](https://console.cloud.google.com/auth/overview) in your Google Cloud project. Configure the application name, contact email, and consent screen. If the app is in testing, add `mziyabo@gmail.com` as a test user.
+1. Open [Google Auth Platform](https://console.cloud.google.com/auth/overview) in your Google Cloud project. Configure the application name, contact email, and consent screen. If the app is in testing, add the owner Google account email as a test user.
 2. Create an OAuth client with application type **Web application**. Add these **Authorized JavaScript origins**:
    - `https://www.fairwayweather.com`
    - `https://fairwayweather.com`
@@ -26,7 +26,7 @@ npx wrangler secret put SESSION_SECRET
 npx wrangler deploy
 ```
 
-Enter the Google web client ID for `GOOGLE_CLIENT_ID`, `mziyabo@gmail.com` for `OWNER_EMAIL`, and a cryptographically random secret of at least 32 characters for `SESSION_SECRET`. Keep the session secret out of source control and browser configuration. `wrangler.toml` creates the custom Worker domain `auth.fairwayweather.com`; the zone must be in the deploying Cloudflare account.
+Enter the Google web client ID for `GOOGLE_CLIENT_ID`, the owner Google account email for `OWNER_EMAIL`, and a cryptographically random secret of at least 32 characters for `SESSION_SECRET`. Keep the session secret out of source control and browser configuration. `wrangler.toml` creates the custom Worker domain `auth.fairwayweather.com`; the zone must be in the deploying Cloudflare account.
 
 Use that custom subdomain. The production website and authentication service must share the same site so the Secure, HttpOnly, SameSite=Strict session cookie works without relying on third-party cookies. A `workers.dev` URL is not a substitute for this configuration.
 
@@ -39,7 +39,7 @@ OWNER_AUTH_BASE_URL: "https://auth.fairwayweather.com",
 GOOGLE_CLIENT_ID: "YOUR_WEB_CLIENT_ID.apps.googleusercontent.com",
 ```
 
-Deploy the site changes. Open **Caddies → Owner access → Continue with Google** and choose `mziyabo@gmail.com`. Owner status is restored through the server when the page reloads. Both `/caddie` and `/wind`, including their `/dev` versions, use the same owner session. Choose **Sign out** to clear the server cookie; access also expires after at most one hour.
+Deploy the site changes. Open **Caddies → Owner access → Continue with Google** and choose the owner Google account email. Owner status is restored through the server when the page reloads. Both `/caddie` and `/wind`, including their `/dev` versions, use the same owner session. Choose **Sign out** to clear the server cookie; access also expires after at most one hour.
 
 The Worker verifies Google's RSA signature and key ID, issuer, audience, expiry, verified email and sign-in nonce. It then matches the configured owner email and issues its own signed session. The Google ID token and session token are never stored in localStorage or exposed by the session response. Query parameters and legacy premium tiers cannot unlock Caddies.
 
