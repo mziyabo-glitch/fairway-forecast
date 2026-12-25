@@ -52,35 +52,24 @@
 }
 
 .fw-brand-intro {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  margin: 0 0 var(--space-xl);
+  container-type: inline-size;
+  position: relative;
+  overflow: hidden;
+  border-radius: 22px;
+  margin-bottom: 24px;
+  background: #ccebe4;
 }
 
-.fw-brand-intro-mark {
-  width: 56px;
-  height: 56px;
-  min-width: 56px;
-  min-height: 56px;
-  display: block;
-  color: var(--brand-primary);
-  overflow: visible;
-}
-
-.fw-brand-intro-wordmark {
-  margin: 8px 0 0;
-  font-size: 1.25rem;
-  line-height: 1.15;
-  letter-spacing: -0.03em;
-  color: var(--brand-ink);
-}
+.fw-brand-intro svg { display: block; width: 100%; }
 
 .fw-brand-intro-tagline {
-  margin: 4px 0 0;
-  font-size: var(--text-support);
-  font-weight: 500;
-  color: var(--text-secondary);
+  position: absolute;
+  top: 12%;
+  left: 6%;
+  margin: 0;
+  font: 700 8.4cqw/1.04 Georgia, "Times New Roman", serif;
+  letter-spacing: -.045em;
+  color: var(--brand-deep);
 }
 
 .fw-home-first-run .fw-view-courses {
@@ -1912,3 +1901,59 @@
   .fw-round-setup { padding: 16px 12px; }
   .fw-round-setup .fw-hole-btn { padding-inline: 10px; font-size: 12px; }
 }
+
+/* Course discovery and round planning */
+.fw-home-first-run, .fw-view-courses { max-width: 580px; margin-inline: auto; }
+.fw-view-courses .fw-page-title, .fw-round-setup .fw-section-title {
+  color: var(--brand-deep);
+  font-size: 1.4rem;
+  letter-spacing: -.035em;
+  margin: 0 0 6px;
+}
+.fw-view-courses .fw-planning-intro { margin-bottom: 18px; font-size: .94rem; }
+.fw-view-courses .fw-search-input {
+  min-height: 54px;
+  border: 1px solid #aec6ba;
+  padding-left: 46px;
+  box-shadow: 0 3px 12px #103f3508;
+}
+.fw-view-courses .fw-search-icon { left: 16px; color: var(--brand); pointer-events: none; }
+.fw-view-courses .fw-search-input:focus, .fw-round-setup select:focus-visible {
+  outline: 3px solid #549883;
+  outline-offset: 2px;
+}
+.fw-view-courses .fw-nearby-btn {
+  min-height: 50px;
+  background: var(--brand);
+  color: white;
+  margin-bottom: 4px;
+  gap: 9px;
+  box-shadow: none;
+}
+.fw-view-courses .fw-nearby-btn:hover { background: var(--brand-hover); }
+.fw-region-filters {
+  padding: 4px 14px;
+  border-radius: 14px;
+  background: var(--brand-soft);
+}
+.fw-region-filters summary { justify-content: space-between; gap: 10px; }
+.fw-region-filters summary::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+  margin: 0 4px 4px;
+}
+.fw-region-filters[open] summary::after { transform: rotate(225deg); margin-bottom: -4px; }
+.fw-region-filters[open] { padding-bottom: 14px; }
+.fw-view-courses .fw-osm-credit, .fw-nav-item:not(.is-active) { color: #566b62; }
+.fw-home-primary, .fw-round-setup {
+  background: linear-gradient(160deg, #edf8ef, white 52%);
+  border-color: #cddfd5;
+  box-shadow: 0 5px 18px #103f3509;
+}
+.fw-home-score { font-size: 3rem; letter-spacing: -.045em; }
+.fw-home-verdict .fw-home-tee-line { color: var(--brand-deep); font-weight: 600; }
+.fw-home-score-denom, .fw-round-setup .fw-round-date-label { color: #53695f; }

@@ -45,10 +45,10 @@ export function renderCoursesView({
   return `
     <div class="fw-view fw-view-courses">
       <h1 class="fw-page-title fw-page-title--prompt">Find your golf course</h1>
-      <p class="fw-planning-intro">Choose a course, then set your date and tee time to check weather throughout your round.</p>
+      <p class="fw-planning-intro">Pick a course and tee time to see the weather for your whole round.</p>
 
       <div class="fw-search-input-wrap fw-search-input-wrap--hero">
-        <i data-lucide="search" class="fw-search-icon" aria-hidden="true"></i>
+        <svg class="fw-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
         <input id="fwCourseSearch" class="fw-search-input" type="search"
           placeholder="Search golf courses…" value="${esc(query || "")}" autocomplete="off"
           aria-label="Search golf courses" />
@@ -57,7 +57,7 @@ export function renderCoursesView({
       ${
         showNearby
           ? `<button type="button" class="fw-btn fw-btn-secondary fw-nearby-btn" id="fwNearbyBtn">
-        <span aria-hidden="true">📍</span> Courses near me
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg> Courses near me
       </button>
       ${nearbyLoading ? `<div class="fw-loading">${renderLoadingMark(18)} Finding courses near you…</div>` : ""}
       ${nearbyError ? `<div class="fw-error" role="alert">${esc(nearbyError)}</div>` : ""}`
@@ -101,7 +101,7 @@ export function renderCoursesView({
       }
 
       <details class="fw-region-filters">
-        <summary>Search region: ${esc(countries?.find(c => c.code === country)?.name || country || "Choose a country")}</summary>
+        <summary>Search region: ${esc(countries?.find(c => c.code === country)?.name || country?.toUpperCase() || "Choose a country")}</summary>
         <div class="fw-search-row">
           <div class="fw-region-field"><label for="fwCountrySelect">Country</label>
           <select id="fwCountrySelect" class="fw-select" aria-label="Country">
