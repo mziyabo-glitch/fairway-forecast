@@ -1,10 +1,8 @@
 /**
  * Compatibility API for legacy locally stored tiers.
- * Golf planning is free; Caddies is reserved for the premium launch.
- * No billing verification exists yet. Never trust a locally stored paid tier.
+ * All listed tools are free, including both Caddies.
  */
 import { createJsonStore } from "../storage/jsonStore.js";
-import { hasOwnerAccess } from "../auth/owner-session.js?v=20261005-owner-google";
 
 export const ENTITLEMENT_TIERS = ["free"];
 export const FREE_SAVED_ROUND_LIMIT = Number.POSITIVE_INFINITY;
@@ -16,13 +14,12 @@ export const FEATURE_ACCESS = Object.freeze({
   eveningPractice: true,
   society: true,
   advancedNotifications: true,
-  caddies: false,
+  caddies: true,
 });
 
 const legacyTierStore = createJsonStore("fw_dev_entitlement_tier");
 
 export function canAccess(featureKey) {
-  if (featureKey === "caddies") return hasOwnerAccess();
   return Object.hasOwn(FEATURE_ACCESS, featureKey) && FEATURE_ACCESS[featureKey] === true;
 }
 

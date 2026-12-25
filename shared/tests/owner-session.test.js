@@ -16,11 +16,11 @@ afterEach(async () => {
   else globalThis.window = originalWindow;
 });
 
-describe("owner access in the Caddie UI", () => {
+describe("owner identity is independent of free Caddies", () => {
   it("cannot unlock with a local premium tier or without server confirmation", () => {
     setEntitlementTier("premium");
     assert.equal(hasOwnerAccess(), false);
-    assert.equal(canAccess("caddies", "premium"), false);
+    assert.equal(canAccess("caddies", "premium"), true);
   });
 
   it("restores server-confirmed access using an HttpOnly-cookie request and clears it on sign-out", async () => {
@@ -31,12 +31,14 @@ describe("owner access in the Caddie UI", () => {
       return Response.json({ owner: true, email: "owner@gmail.com", expiresAt: Date.now() + 60000 });
     };
     assert.equal(await restoreOwnerSession(), true);
+    assert.equal(hasOwnerAccess(), true);
     assert.equal(canAccess("caddies"), true);
     assert.equal(calls[0].options.credentials, "include");
     assert.equal(calls[0].options.cache, "no-store");
     assert.match(calls[0].url, /auth\.fairwayweather\.com\/owner\/session/);
     await signOutOwner();
-    assert.equal(canAccess("caddies"), false);
+    assert.equal(hasOwnerAccess(), false);
+    assert.equal(canAccess("caddies"), true);
     assert.match(calls[1].url, /\/owner\/logout/);
   });
 
@@ -49,7 +51,8 @@ describe("owner access in the Caddie UI", () => {
     ]) {
       globalThis.fetch = async () => Response.json(data);
       assert.equal(await restoreOwnerSession(), false);
-      assert.equal(canAccess("caddies"), false);
+      assert.equal(hasOwnerAccess(), false);
+      assert.equal(canAccess("caddies"), true);
       assert.equal(canAccess("society"), true);
     }
     globalThis.fetch = async () => { throw new Error("offline"); };
@@ -66,6 +69,7 @@ describe("owner access in the Caddie UI", () => {
     await signOutOwner();
     finish(Response.json({ owner: true, email: "owner@gmail.com", expiresAt: Date.now() + 60000 }));
     await restoring;
-    assert.equal(canAccess("caddies"), false);
+    assert.equal(hasOwnerAccess(), false);
+    assert.equal(canAccess("caddies"), true);
   });
 });

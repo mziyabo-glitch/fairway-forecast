@@ -3,10 +3,10 @@ import {
   wireBottomNav,
   setActiveTab,
   wireSheet,
-} from "./components/AppShell.js?v=20261005-round-flow";
+} from "./components/AppShell.js?v=20261006-free-caddies";
 import { mountCourseHeader } from "./components/CourseHeader.js?v=20261002-share";
-import { renderPremiumLocks, renderPremiumSheet, renderCaddiesGate } from "./components/PremiumLock.js?v=20261005-owner-google";
-import { renderForecastView, wireForecastView } from "./views/ForecastView.js?v=20261005-round-flow";
+import { renderPremiumLocks, renderPremiumSheet } from "./components/PremiumLock.js?v=20261006-free-caddies";
+import { renderForecastView, wireForecastView } from "./views/ForecastView.js?v=20261006-free-caddies";
 import {
   renderShotCaddieView,
   renderShotResult,
@@ -27,11 +27,11 @@ import { renderCoursesView, wireCoursesView } from "./views/CoursesView.js?v=202
 import { renderRoundsView, wireRoundsView } from "./views/RoundsView.js";
 import { renderAlertsView, wireAlerts } from "./views/AlertsView.js";
 import { renderSocietyView, wireSocietyView } from "./views/SocietyView.js";
-import { renderAccountView, wireAccountView } from "./views/AccountView.js?v=20261005-round-flow";
+import { renderAccountView, wireAccountView } from "./views/AccountView.js?v=20261006-free-caddies";
 import { renderSettingsView, wireSettingsView } from "./views/SettingsView.js?v=20261003-free";
 import { tabFromPath, syncHistory, wireHistory } from "./router.js?v=20261004-caddie";
 import { featureOn, isAdvancedDev } from "./features/gates.js?v=20261003-free";
-import { closeSheet, openSheet } from "./components/AppShell.js?v=20261005-round-flow";
+import { closeSheet, openSheet } from "./components/AppShell.js?v=20261006-free-caddies";
 import { renderMoreMenu } from "./components/MoreMenu.js";
 import { renderSoftGate, wireSoftGate } from "./components/SoftGate.js";
 import { renderExtendedOutlook } from "./components/ExtendedOutlook.js";
@@ -46,7 +46,7 @@ import {
   FREE_SAVED_ROUND_LIMIT,
   getEntitlementTier,
   setEntitlementTier,
-} from "./entitlements/entitlements.js?v=20261005-owner-google";
+} from "./entitlements/entitlements.js?v=20261006-free-caddies";
 import { devFeatures } from "./config/devFeatures.js?v=20261003-free";
 import { selectSponsoredPlacement } from "./monetisation/placement.js";
 import { renderAdsenseSlot, renderSponsoredGolfCard } from "./monetisation/SponsoredGolfCard.js";
@@ -112,7 +112,6 @@ import {
   saveShotSetup,
 } from "../../shared/shot-clubs.js?v=20261004-caddie";
 
-import { restoreOwnerSession, onOwnerSessionChange, wireOwnerLogin, renderOwnerControls, wireOwnerControls } from "./auth/owner-session.js?v=20261005-owner-google";
 const APP = window.APP_CONFIG || {};
 const FAV_FETCH_LIMIT = 5;
 
@@ -242,9 +241,6 @@ export class FairwayApp {
     document.getElementById("fwMoreBtn")?.addEventListener("click", () => this.openMore());
     wireBottomNav((tab) => this.navigate(tab));
     wireHistory((tab) => this.navigate(tab, { history: false }));
-    onOwnerSessionChange(() => this.render());
-    void restoreOwnerSession();
-    window.addEventListener("focus", () => { void restoreOwnerSession(); });
 
     try {
       await this.courseService.loadCatalog();
@@ -1439,7 +1435,7 @@ export class FairwayApp {
 
   moreItems() {
     const items = [];
-    items.push({ id: "caddie", label: "Caddies", hint: "Premium · Coming soon" });
+    items.push({ id: "caddie", label: "Caddies", hint: "Shot and wind tools" });
     if (featureOn("weatherAlerts")) items.push({ id: "alerts", label: "Alerts", hint: "In-app weather changes" });
     if (featureOn("societyWeather")) items.push({ id: "society", label: "Society", hint: "Score a run of tee times" });
 
@@ -1955,15 +1951,6 @@ export class FairwayApp {
       });
       wireSoftGate(main, () => this.navigate("account"));
     } else if (this.activeTab === "caddie") {
-      if (!canAccess("caddies")) {
-        this.stopShotCompass();
-        main.innerHTML = `<div class="fw-view">${renderCaddiesGate()}</div>`;
-        wireOwnerLogin(main);
-        main.querySelector("[data-caddies-forecast]")?.addEventListener("click", () => this.navigate(this.selectedCourse ? "forecast" : "courses"));
-        setActiveTab(this.activeTab);
-        if (typeof lucide !== "undefined") lucide.createIcons();
-        return;
-      }
       const shotState = this.getShotState();
       main.innerHTML = renderShotCaddieView(shotState);
       wireShotCaddieView(main, {
@@ -2058,10 +2045,6 @@ export class FairwayApp {
       });
     }
 
-    if (canAccess("caddies")) {
-      main.insertAdjacentHTML("afterbegin", renderOwnerControls());
-      wireOwnerControls(main);
-    }
     const note = this.offlineNote();
     if (note) main.insertAdjacentHTML("afterbegin", note);
     setActiveTab(this.activeTab);

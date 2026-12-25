@@ -3,7 +3,6 @@ import assert from "node:assert/strict";
 import { computeGolfVerdict, getBestDayThisWeek } from "../forecast-engine.js";
 import { renderForecastView } from "../../dev/js/views/ForecastView.js";
 import { canAccess, setEntitlementTier } from "../../dev/js/entitlements/entitlements.js";
-import { renderCaddiesGate } from "../../dev/js/components/PremiumLock.js";
 
 const tee = 1_800_000_000;
 const state = {
@@ -55,16 +54,13 @@ describe("round planning and honest forecast states", () => {
   });
 });
 
-describe("only Caddies is premium", () => {
+describe("free planning and Caddies", () => {
   it("keeps planning free and ignores an unverified stored paid tier", () => {
     setEntitlementTier("premium");
-    assert.equal(canAccess("caddies", "premium"), false);
+    assert.equal(canAccess("caddies", "premium"), true);
     for (const feature of ["unlimitedSavedRounds", "weatherAlerts", "radar", "extendedOutlook", "eveningPractice", "society"]) {
       assert.equal(canAccess(feature), true, feature);
     }
-    const html = renderCaddiesGate();
-    assert.match(html, /Premium · Coming soon/);
-    assert.match(html, /not available to purchase yet/);
-    assert.doesNotMatch(html, /Get Premium|Buy now|data-shot-/);
+    assert.equal(canAccess("caddies"), true);
   });
 });
