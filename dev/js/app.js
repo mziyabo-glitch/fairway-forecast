@@ -129,7 +129,7 @@ function firstWetHour(analysis) {
   return wet?.dt ?? null;
 }
 
-class FairwayApp {
+export class FairwayApp {
   constructor() {
     this.apiBase = APP.WORKER_BASE_URL || "";
     this.units = APP.DEFAULT_UNITS || "metric";
@@ -721,15 +721,16 @@ class FairwayApp {
     this.favouriteLoading = true;
     const tasks = favs.map(async (course) => {
       const key = favKey(course);
-      if (this.favouriteSummaries.has(key)) return;
+      // fetchWeather shares in-flight requests and expires cached data after three minutes.
       if (!Number.isFinite(course.lat) || !Number.isFinite(course.lon)) return;
       try {
         const raw = await fetchWeather(this.apiBase, course.lat, course.lon, this.units);
         const norm = normalizeWeather(raw);
-        const summary = summarizeCoursePlayability(norm, this.units, this.courseService.getCountry());
-        if (summary) this.favouriteSummaries.set(key, summary);
+        const summary = summarizeCoursePlayability(norm, this.units, course.datasetCountry || course.country || this.courseService.getCountry());
+        if (summary && !getWeatherMeta(raw).stale) this.favouriteSummaries.set(key, summary);
+        else this.favouriteSummaries.delete(key);
       } catch {
-        /* keep card without weather */
+        this.favouriteSummaries.delete(key);
       }
     });
     await Promise.all(tasks);
@@ -743,12 +744,17 @@ class FairwayApp {
     if (!upcoming.length) return;
     this.roundLoading = true;
     const tasks = upcoming.map(async (round) => {
-      if (Number.isFinite(this.roundSummaries.get(round.id)?.score)) return;
+      const cached = this.roundSummaries.get(round.id);
+      if (Number.isFinite(this.roundSummaries.get(round.id)?.score) &&
+          Date.now() - cached.checkedAt < 180000) return;
       const course = round.course;
       if (!Number.isFinite(course?.lat) || !Number.isFinite(course?.lon)) return;
       try {
         const raw = await fetchWeather(this.apiBase, course.lat, course.lon, this.units);
         const norm = normalizeWeather(raw);
+        if (round.timezoneOffset == null && Number.isFinite(norm.timezoneOffset)) {
+          this.persistence.updateRound(round.id, { timezoneOffset: norm.timezoneOffset });
+        }
         const windowHours = getRoundDurationHours(round.holes === 9 ? 9 : 18);
         const hourly = norm.hourly || [];
         const windowData = getWindowData(hourly, round.teeTime, windowHours);
@@ -898,6 +904,7 @@ class FairwayApp {
   }
 
   onDaySelect(dateKey) {
+    this.roundJustSaved = false;
     this.selectedDateKey = dateKey;
     const windowHours = getRoundDurationHours(this.holes);
     const dates = getAvailableDates(this.norm, windowHours);
@@ -928,6 +935,7 @@ class FairwayApp {
   onHolesChange(holes) {
     const prevDateKey = this.selectedDateKey;
     const prevTeeTime = this.selectedTeeTime;
+    this.roundJustSaved = false;
     this.holes = holes;
     this.persistence.saveHolesPreference(holes);
     track(AnalyticsEvents.HOLES_CHANGED, { holes });
@@ -990,6 +998,8 @@ class FairwayApp {
       date: this.selectedDateKey,
       teeTime: this.selectedTeeTime,
       holes: this.holes,
+      timezoneOffset: this.norm?.timezoneOffset,
+      timeZone: this.daylightSeries.find(day => day.date === this.selectedDateKey)?.timezone,
       lastKnownForecast: createLastKnownForecast(forecast.verdict, this.weatherMeta?.fetchedAt),
     });
     if (record?.id && isAdvancedDev()) recordRoundWeather(record.id, snapshot, { seedOriginal: snapshot });

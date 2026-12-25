@@ -1,4 +1,5 @@
-import { esc, fmtTimeCourse, scoreToVerdict } from "../../../shared/utils.js";
+import { roundClock } from "../rounds/editRound.js";
+import { esc, scoreToVerdict } from "../../../shared/utils.js";
 import { renderAlertList } from "./AlertsView.js";
 
 function formatChecked(ms) {
@@ -38,7 +39,7 @@ function historyLine(pair) {
 }
 
 function editForm(round) {
-  const time = Number.isFinite(round.teeTime) ? fmtTimeCourse(round.teeTime, 0) : "08:00";
+  const time = Number.isFinite(round.teeTime) ? roundClock(round) : "08:00";
   return `
     <form class="fw-form fw-round-edit" data-edit-form="${esc(round.id)}">
       <label class="fw-field">
@@ -46,7 +47,7 @@ function editForm(round) {
         <input class="fw-search-input" type="date" name="date" value="${esc(round.date || "")}" />
       </label>
       <label class="fw-field">
-        <span>Tee time</span>
+        <span>Tee time (${round.timeZone || round.timezoneOffset != null ? "course local" : "UTC"})</span>
         <input class="fw-search-input" type="time" name="tee" value="${esc(time)}" />
       </label>
       <label class="fw-field">
@@ -66,13 +67,13 @@ function editForm(round) {
 function roundCard(round, { past = false, summaries, history, editing = false, showExtended = false } = {}) {
   const course = round.course || {};
   const info = liveOrMeta(round, summaries);
-  const time = Number.isFinite(round.teeTime) ? fmtTimeCourse(round.teeTime, 0) : "—";
+  const time = Number.isFinite(round.teeTime) ? roundClock(round) : "—";
   const holes = round.holes === 9 ? "9 holes" : "18 holes";
   return `
     <li class="fw-round-card">
       <div class="fw-round-card-body">
         <strong>${esc(course.name || "Course")}</strong>
-        <p class="fw-round-card-meta">${esc(round.date || "")} · ${esc(time)} · ${esc(holes)}</p>
+        <p class="fw-round-card-meta">${esc(round.date || "")} · ${esc(time)}${round.timeZone || round.timezoneOffset != null ? "" : " UTC"} · ${esc(holes)}</p>
         ${
           info.unavailable
             ? `<p class="fw-round-card-msg">Forecast unavailable</p>${info.savedScore != null ? `<p class="fw-muted">Saved forecast: ${esc(scoreToVerdict(info.savedScore))} · ${esc(String(info.savedScore))}</p>` : ""}`

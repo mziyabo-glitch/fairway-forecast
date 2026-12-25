@@ -182,6 +182,7 @@ export function getValidTeeTimesForDate(date, norm, windowHours, stepMinutes = 8
     if (slot < forecastMin || slot > forecastMax) continue;
     const roundEnd = slot + windowHours * 3600;
     if (roundEnd > sunset) continue;
+    if (!scorable(getWindowData(hourly, slot, windowHours))) continue;
 
     const p = courseLocalParts(slot, tzOffset);
     const hours = p.hours.toString().padStart(2, "0");
@@ -220,11 +221,44 @@ export function getAvailableDates(norm, windowHours) {
   return dates;
 }
 
+// OpenWeather supplies hourly or three-hour blocks. A single observation
+// cannot establish a multi-hour cadence. Never extend a block across a gap.
+function forecastStep(rows) {
+  if (rows.length < 2) return 3600;
+  for (let i = 1; i < rows.length; i++) {
+    if (rows[i].dt - rows[i - 1].dt < 10800) return 3600;
+  }
+  return rows.some((row, i) => i && row.dt - rows[i - 1].dt === 10800) ? 10800 : 3600;
+}
+
+function scorable(rows) {
+  return rows?.length && rows.every(row => Number.isFinite(row.temp) && Number.isFinite(row.wind_speed));
+}
+
+function coversRound(rows, start, hours, step) {
+  if (!rows?.length || !Number.isFinite(start) || !(hours > 0)) return false;
+  let through = start;
+  for (const row of rows) {
+    if (!Number.isFinite(row?.dt) || row.dt > through) return false;
+    through = Math.max(through, (row.blockStart ?? row.dt) + step);
+  }
+  return through >= start + hours * 3600;
+}
+
 export function getWindowData(hourly, teeTimeUnix, windowHours) {
-  const windowEnd = teeTimeUnix + windowHours * 3600;
-  return (hourly || []).filter(
-    (h) => typeof h?.dt === "number" && h.dt >= teeTimeUnix && h.dt < windowEnd
-  );
+  if (!hourly?.length) return [];
+  const step = forecastStep(hourly);
+  const end = teeTimeUnix + windowHours * 3600;
+  const rows = hourly.filter(h => h.dt + step > teeTimeUnix && h.dt < end);
+  if (!coversRound(rows, teeTimeUnix, windowHours, step)) return [];
+  // Clip partial blocks so the timeline starts at the tee and rain totals
+  // reflect only the portion of each interval spent playing.
+  return rows.map(row => {
+    const dt = Math.max(row.dt, teeTimeUnix);
+    const fraction = (Math.min(row.dt + step, end) - dt) / step;
+    if (fraction === 1) return row;
+    return { ...row, blockStart: row.dt, dt, rain_mm: row.rain_mm == null ? null : row.rain_mm * fraction };
+  });
 }
 
 function extractWindowMetrics(windowData, units = "metric") {
@@ -402,7 +436,7 @@ function findDryUntilHour(windowData, teeTimeUnix, tzOffset) {
       return fmtTimeCourse(h.dt, tzOffset);
     }
   }
-  return fmtTimeCourse(windowData[windowData.length - 1].dt, tzOffset);
+  return null;
 }
 
 function findRainStartHour(windowData, teeTimeUnix, windowHours, tzOffset) {
@@ -435,7 +469,8 @@ export function computeGolfVerdict(
   countryCode = "gb",
   tzOffset = 0
 ) {
-  if (!windowData?.length || windowData.some(hour => !Number.isFinite(hour.temp) || !Number.isFinite(hour.wind_speed))) {
+  const step = forecastStep(hourlyForecast?.length ? hourlyForecast : windowData || []);
+  if (!scorable(windowData) || !coversRound(windowData, teeTimeUnix, windowHours, step)) {
     return {
       score: null,
       status: null,
