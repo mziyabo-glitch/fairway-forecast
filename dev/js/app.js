@@ -1,3 +1,4 @@
+import { favouriteNotice } from "../../shared/round-brief.js";
 import {
   renderAppShell,
   wireBottomNav,
@@ -640,6 +641,7 @@ export class FairwayApp {
       days: dates,
       selectedDateKey: this.selectedDateKey,
       dayScores: this.dayScores,
+      stale: Boolean(this.weatherMeta?.stale),
       verdict,
       scoreResult: verdict
         ? { score: verdict.score, factors: verdict.factors, status: verdict.status }
@@ -694,6 +696,8 @@ export class FairwayApp {
       selectedTeeTime: this.selectedTeeTime,
       tzOffset: forecast.tzOffset,
       bestDay: forecast.bestDay,
+      days: forecast.days,
+      dayScores: forecast.dayScores,
       holes: this.holes,
       isFavourite: this.persistence.isFavourite(this.selectedCourse),
       favouriteCards,
@@ -723,7 +727,13 @@ export class FairwayApp {
         const raw = await fetchWeather(this.apiBase, course.lat, course.lon, this.units);
         const norm = normalizeWeather(raw);
         const summary = summarizeCoursePlayability(norm, this.units, course.datasetCountry || course.country || this.courseService.getCountry());
-        if (summary && !getWeatherMeta(raw).stale) this.favouriteSummaries.set(key, summary);
+        if (summary && !getWeatherMeta(raw).stale) {
+          const day = getAvailableDates(norm, 4).find(d => d.hasValidTimes);
+          try {
+            summary.notice = favouriteNotice([course.lat, course.lon].join(","), summary, day?.dateKey, localStorage);
+          } catch { /* Storage can be unavailable in private browsing. */ }
+          this.favouriteSummaries.set(key, summary);
+        }
         else this.favouriteSummaries.delete(key);
       } catch {
         this.favouriteSummaries.delete(key);
