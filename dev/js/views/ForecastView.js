@@ -1,3 +1,4 @@
+import { whatsappLink } from "../../../shared/round-brief.js";
 import { renderDayForecastStrip, wireDayForecastStrip } from "../components/DayForecastStrip.js";
 import {
   renderGolfVerdictHero,
@@ -19,6 +20,7 @@ import { esc, fmtTimeCourse } from "../../../shared/utils.js";
 import { wireEveningPractice } from "../components/EveningPractice.js";
 
 export function renderForecastView(state) {
+  const whatsapp = whatsappLink(state);
   const {
     weatherLoading,
     error,
@@ -170,6 +172,7 @@ export function renderForecastView(state) {
       </div>`
           : ""
       }
+      ${whatsapp ? `<a class="fw-btn fw-btn-secondary" href="${esc(whatsapp)}" target="_blank" rel="noopener noreferrer">Share forecast on WhatsApp</a>` : ""}
       <div id="fwRainMount">${rainHtml}</div>
       <div id="fwImpactMount">${impactHtml}</div>
       ${eveningHtml ? `<div id="fwEveningMount">${eveningHtml}</div>` : ""}

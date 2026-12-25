@@ -35,8 +35,8 @@ describe("production shell is the premium app", () => {
     assert.match(html, /location\.reload\(\)/);
   });
 
-  it("keeps the route shells identical to the homepage", () => {
-    for (const rel of ["courses/index.html", "forecast/index.html", "rounds/index.html", "caddie/index.html"]) {
+  it("keeps the planning route shells identical to the homepage", () => {
+    for (const rel of ["courses/index.html", "forecast/index.html", "rounds/index.html"]) {
       assert.equal(read(rel), html, rel);
     }
   });

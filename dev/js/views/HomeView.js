@@ -1,3 +1,4 @@
+import { weekSummary } from "../../../shared/round-brief.js";
 import { esc, fmtTimeCourse, scoreToVerdict } from "../../../shared/utils.js";
 import { renderFavouriteStar, wireFavouriteStars } from "../components/FavouriteStar.js";
 import { renderShareButton, wireShareButtons } from "../components/ShareCourseButton.js";
@@ -39,6 +40,7 @@ function renderFavCard(card) {
           <strong class="fw-status-text-${esc(s.status?.key || "playable")}">${esc(s.verdict || "PLAYABLE")}</strong>
           ${s.score != null ? `<span class="fw-fav-score">${esc(String(s.score))}</span>` : ""}
         </p>
+        ${s.notice ? `<p role="status"><strong>${esc(s.notice)}</strong></p>` : ""}
         <p class="fw-fav-card-meta">
           ${s.hint ? `${esc(s.hint)}` : "Check the forecast for this course."}
           ${s.bestTeeTime ? ` · Best tee ${esc(s.bestTeeTime)}` : ""}
@@ -72,6 +74,7 @@ export function renderHomeView(state = {}) {
       <div class="fw-view fw-view-home fw-home-first-run">
         ${renderFirstRunIntro()}
         ${state.coursesHtml || ""}
+        <nav class="fw-region-filters" aria-label="Golf guides"><p><a href="/golf-weather/courses/">UK course forecasts</a> · <a href="/caddie/">Shot Caddie</a> · <a href="/wind/">Wind calculator</a></p></nav>
       </div>`;
   }
 
@@ -132,6 +135,7 @@ export function renderHomeView(state = {}) {
             </span>
             <span class="fw-home-best-cta">Open recommended tee</span>
           </button>
+          ${weekSummary(state.days, state.dayScores)}
         </section>`
           : ""
       }
@@ -140,6 +144,7 @@ export function renderHomeView(state = {}) {
         showFavourites
           ? `<section class="fw-home-favs" aria-label="Favourite courses">
         <h2 class="fw-section-title">Favourite courses</h2>
+        ${favouriteCards.length ? `<p class="fw-muted">When you open Home, we flag changes of 10 points or more in the best 18-hole score for the same day.</p>` : ""}
         ${
           favouriteCards.length
             ? `<ul class="fw-fav-list">${favouriteCards.map(renderFavCard).join("")}</ul>`
@@ -149,6 +154,7 @@ export function renderHomeView(state = {}) {
           : ""
       }
 
+      <nav class="fw-region-filters" aria-label="Golf guides"><p><a href="/golf-weather/courses/">UK course forecasts</a> · <a href="/caddie/">Shot Caddie</a> · <a href="/wind/">Wind calculator</a></p></nav>
       ${renderPremiumLocks()}
     </div>`;
 }
