@@ -7,7 +7,7 @@ import {
 
 const tools = [
   "unlimitedSavedRounds", "weatherAlerts", "radar", "extendedOutlook",
-  "eveningPractice", "society", "advancedNotifications",
+  "eveningPractice", "society", "advancedNotifications", "caddies",
 ];
 
 describe("all golf-planning tools are free", () => {

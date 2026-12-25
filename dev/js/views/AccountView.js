@@ -1,7 +1,7 @@
-/** Planning stays free. Caddies has a separate premium launch. */
 import { esc } from "../../../shared/utils.js";
 
 const INCLUDED = [
+  "Shot Caddie and Wind Caddie",
   "Unlimited saved rounds",
   "In-app round weather change alerts",
   "Extended outlook when forecast data is available",
@@ -18,8 +18,6 @@ export function renderAccountView() {
       <ul class="fw-access-list">
         ${INCLUDED.map(feature => `<li><span>${esc(feature)}</span><span>Included</span></li>`).join("")}
       </ul>
-      <h2 class="fw-section-title">Caddies · Premium coming soon</h2>
-      <p>Only Shot Caddie and Wind Caddie are premium. Subscriptions are not available to purchase yet.</p>
       <p class="fw-muted">Saved courses, preferences and rounds remain on this device.</p>
       <p class="fw-muted">Radar is currently an illustrative preview, not live radar. Weather alerts appear inside the app when forecasts are checked; push and email delivery are not yet available.</p>
     </div>`;

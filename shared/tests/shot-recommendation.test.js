@@ -140,13 +140,16 @@ describe("Shot Caddie aim UI", () => {
 });
 
 describe("Shot Caddie is in the primary shell", () => {
-  it("marks Caddies as premium in navigation and below the verdict", () => {
+  it("offers free Caddies in navigation and below the verdict", () => {
     const shell = read("dev/js/components/AppShell.js");
     const forecast = read("dev/js/views/ForecastView.js");
     const router = read("dev/js/router.js");
     assert.match(shell, /label: "Caddies"/);
-    assert.match(shell, /icon: "lock-keyhole"/);
-    assert.match(forecast, /Explore Caddies · Premium/);
+    assert.doesNotMatch(shell, /lock-keyhole|premium coming soon/i);
+    for (const file of ["dev/js/app.js", "dev/js/wind-caddie-app.js"]) {
+      assert.doesNotMatch(read(file), /renderCaddiesGate|wireOwnerLogin|restoreOwnerSession/);
+    }
+    assert.match(forecast, /Explore Caddies<\/button>/);
     assert.match(forecast, /id="fwPlanShot"/);
     assert.match(router, /"caddie"/);
     assert.doesNotMatch(forecast, /Wind Caddie/);

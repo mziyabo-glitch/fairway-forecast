@@ -13,7 +13,7 @@ import {
   wireBestTeeTimeCard,
 } from "../components/ScoreExplanation.js";
 import { renderHourlyForecast, wireHourlyForecast } from "../components/HourlyForecast.js";
-import { renderPremiumLocks, wirePremiumLocks } from "../components/PremiumLock.js?v=20261005-owner-google";
+import { renderPremiumLocks, wirePremiumLocks } from "../components/PremiumLock.js?v=20261006-free-caddies";
 import { openSheet } from "../components/AppShell.js?v=20261005-round-flow";
 import { esc, fmtTimeCourse } from "../../../shared/utils.js";
 import { wireEveningPractice } from "../components/EveningPractice.js";
@@ -155,7 +155,7 @@ export function renderForecastView(state) {
         ${
           showSkeleton || !verdict
             ? ""
-            : `<button type="button" class="fw-btn fw-btn-secondary fw-shot-plan" id="fwPlanShot">Explore Caddies · Premium</button>`
+            : `<button type="button" class="fw-btn fw-btn-secondary fw-shot-plan" id="fwPlanShot">Explore Caddies</button>`
         }
       </div>
       ${dimensionsHtml ? `<div id="fwDimensionsMount">${dimensionsHtml}</div>` : ""}
