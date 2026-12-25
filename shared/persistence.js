@@ -242,6 +242,8 @@ function normalizeSavedRound(round) {
       const n = Number(round.teeTime);
       return Number.isFinite(n) && n > 0 ? n : null;
     })(),
+    timezoneOffset: Number.isFinite(round.timezoneOffset) ? round.timezoneOffset : null,
+    timeZone: typeof round.timeZone === "string" ? round.timeZone : null,
     holes: round.holes === 9 ? 9 : 18,
     createdAt: Number.isFinite(Number(round.createdAt)) ? Number(round.createdAt) : Date.now(),
     lastKnownForecast: normalizeLastKnownForecast(round.lastKnownForecast),
@@ -377,6 +379,8 @@ export class PersistenceService {
       course,
       date: input.date || null,
       teeTime: Number.isFinite(Number(input.teeTime)) ? Number(input.teeTime) : null,
+      timezoneOffset: Number.isFinite(input.timezoneOffset) ? input.timezoneOffset : null,
+      timeZone: typeof input.timeZone === "string" ? input.timeZone : null,
       holes: input.holes === 9 ? 9 : 18,
       createdAt: input.createdAt || Date.now(),
       lastKnownForecast: normalizeLastKnownForecast(

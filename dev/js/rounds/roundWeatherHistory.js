@@ -7,17 +7,23 @@ function readAll() {
   return raw && typeof raw === "object" && !Array.isArray(raw) ? raw : {};
 }
 
+function knownNumber(value) {
+  if (value == null || (typeof value === "string" && !value.trim())) return null;
+  const number = Number(value);
+  return Number.isFinite(number) ? number : null;
+}
+
 export function snapshotFromKnown(known) {
   if (!known || typeof known !== "object") return null;
   return {
-    score: Number.isFinite(Number(known.score)) ? Number(known.score) : null,
-    rainProbability: Number.isFinite(Number(known.rainProbability)) ? Number(known.rainProbability) : null,
-    rainMm: Number.isFinite(Number(known.rainMm)) ? Number(known.rainMm) : null,
-    wind: Number.isFinite(Number(known.wind)) ? Number(known.wind) : null,
-    gust: Number.isFinite(Number(known.gust)) ? Number(known.gust) : null,
-    tempC: Number.isFinite(Number(known.tempC)) ? Number(known.tempC) : null,
-    rainStartUnix: Number.isFinite(Number(known.rainStartUnix)) ? Number(known.rainStartUnix) : null,
-    checkedAt: Number.isFinite(Number(known.checkedAt)) ? Number(known.checkedAt) : null,
+    score: knownNumber(known.score),
+    rainProbability: knownNumber(known.rainProbability),
+    rainMm: knownNumber(known.rainMm),
+    wind: knownNumber(known.wind),
+    gust: knownNumber(known.gust),
+    tempC: knownNumber(known.tempC),
+    rainStartUnix: knownNumber(known.rainStartUnix),
+    checkedAt: knownNumber(known.checkedAt),
   };
 }
 

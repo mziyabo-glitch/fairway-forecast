@@ -1,8 +1,9 @@
-import { esc, fmtTimeCourse, scoreToVerdict } from "../../../shared/utils.js";
+import { roundClock } from "../rounds/editRound.js";
+import { esc, scoreToVerdict } from "../../../shared/utils.js";
 import { renderAlertList } from "./AlertsView.js";
 
 function formatChecked(ms) {
-  if (!Number.isFinite(Number(ms))) return "";
+  if (ms == null || !Number.isFinite(Number(ms))) return "";
   const d = new Date(Number(ms));
   const hh = String(d.getHours()).padStart(2, "0");
   const mm = String(d.getMinutes()).padStart(2, "0");
@@ -12,12 +13,15 @@ function formatChecked(ms) {
 function liveOrMeta(round, summaries) {
   const live = summaries instanceof Map ? summaries.get(round.id) : summaries?.[round.id];
   const snap = round.lastKnownForecast || {};
-  const score = live?.score ?? snap.score;
-  const verdict = live?.verdict || (Number.isFinite(score) ? scoreToVerdict(score) : "");
-  const rain = live?.rainProbability ?? snap.rainProbability;
+  const current = live || snap;
+  const score = Number.isFinite(current.score) ? current.score : null;
+  const unavailable = Boolean(live) && score === null;
+  const verdict = score === null ? "" : (live?.verdict || scoreToVerdict(score));
+  const rain = current.rainProbability ?? null;
   const message = live?.message || "";
   const freshness = live?.freshness || null;
-  return { score, verdict, rain, message, freshness, live: Boolean(live) };
+  const savedScore = Number.isFinite(snap.score) ? snap.score : null;
+  return { score, verdict, rain, message, freshness, live: Boolean(live), unavailable, savedScore };
 }
 
 function historyLine(pair) {
@@ -35,7 +39,7 @@ function historyLine(pair) {
 }
 
 function editForm(round) {
-  const time = Number.isFinite(round.teeTime) ? fmtTimeCourse(round.teeTime, 0) : "08:00";
+  const time = Number.isFinite(round.teeTime) ? roundClock(round) : "08:00";
   return `
     <form class="fw-form fw-round-edit" data-edit-form="${esc(round.id)}">
       <label class="fw-field">
@@ -43,7 +47,7 @@ function editForm(round) {
         <input class="fw-search-input" type="date" name="date" value="${esc(round.date || "")}" />
       </label>
       <label class="fw-field">
-        <span>Tee time</span>
+        <span>Tee time (${round.timeZone || round.timezoneOffset != null ? "course local" : "UTC"})</span>
         <input class="fw-search-input" type="time" name="tee" value="${esc(time)}" />
       </label>
       <label class="fw-field">
@@ -63,17 +67,19 @@ function editForm(round) {
 function roundCard(round, { past = false, summaries, history, editing = false, showExtended = false } = {}) {
   const course = round.course || {};
   const info = liveOrMeta(round, summaries);
-  const time = Number.isFinite(round.teeTime) ? fmtTimeCourse(round.teeTime, 0) : "—";
+  const time = Number.isFinite(round.teeTime) ? roundClock(round) : "—";
   const holes = round.holes === 9 ? "9 holes" : "18 holes";
   return `
     <li class="fw-round-card">
       <div class="fw-round-card-body">
         <strong>${esc(course.name || "Course")}</strong>
-        <p class="fw-round-card-meta">${esc(round.date || "")} · ${esc(time)} · ${esc(holes)}</p>
+        <p class="fw-round-card-meta">${esc(round.date || "")} · ${esc(time)}${round.timeZone || round.timezoneOffset != null ? "" : " UTC"} · ${esc(holes)}</p>
         ${
-          info.verdict || info.score != null
-            ? `<p class="fw-round-card-verdict">${esc(info.verdict || "")}${info.score != null ? ` · ${esc(String(info.score))}` : ""}</p>`
-            : ""
+          info.unavailable
+            ? `<p class="fw-round-card-msg">Forecast unavailable</p>${info.savedScore != null ? `<p class="fw-muted">Saved forecast: ${esc(scoreToVerdict(info.savedScore))} · ${esc(String(info.savedScore))}</p>` : ""}`
+            : info.verdict || info.score != null
+              ? `<p class="fw-round-card-verdict">${info.live ? "" : "Saved forecast: "}${esc(info.verdict || "")}${info.score != null ? ` · ${esc(String(info.score))}` : ""}</p>`
+              : ""
         }
         ${info.rain != null ? `<p class="fw-round-card-msg">Rain ${esc(String(info.rain))}%</p>` : ""}
         ${info.message ? `<p class="fw-round-card-msg">${esc(info.message)}</p>` : ""}
@@ -82,9 +88,11 @@ function roundCard(round, { past = false, summaries, history, editing = false, s
         <p class="fw-muted fw-round-refresh-note">${
           past
             ? "Past round — weather is historical context only."
-            : info.live
-              ? "Latest weather for this tee window."
-              : "Opening the forecast always recalculates with latest weather."
+            : info.unavailable
+              ? "Current weather could not be scored. Open the forecast to check again."
+              : info.live
+                ? "Latest weather for this tee window."
+                : "Opening the forecast always recalculates with latest weather."
         }</p>
         ${editing ? editForm(round) : ""}
       </div>

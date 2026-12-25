@@ -15,6 +15,7 @@ const WIND_UP_MPH = 5;
 const GUST_UP_MPH = 8;
 
 function num(value) {
+  if (value == null || (typeof value === "string" && !value.trim())) return null;
   const n = Number(value);
   return Number.isFinite(n) ? n : null;
 }
@@ -34,19 +35,21 @@ export function compareRoundWeather(original = {}, latest = {}, context = {}) {
   const roundId = context.roundId || "";
   const alerts = [];
 
-  const oRainMm = num(original?.rainMm) ?? 0;
-  const lRainMm = num(latest?.rainMm) ?? 0;
-  const oPop = num(original?.rainProbability) ?? 0;
-  const lPop = num(latest?.rainProbability) ?? 0;
-  const wasDry = oRainMm < 0.2 && oPop < 30;
-  const nowWet = lRainMm >= 0.3 || lPop >= 40;
-  if (wasDry && nowWet && (lRainMm - oRainMm >= 0.3 || lPop - oPop >= 20)) {
+  const oRainMm = num(original?.rainMm);
+  const lRainMm = num(latest?.rainMm);
+  const oPop = num(original?.rainProbability);
+  const lPop = num(latest?.rainProbability);
+  const wasDry = (oRainMm != null || oPop != null) && (oRainMm == null || oRainMm < 0.2) && (oPop == null || oPop < 30);
+  const nowWet = (lRainMm != null && lRainMm >= 0.3) || (lPop != null && lPop >= 40);
+  const mmIncrease = oRainMm != null && lRainMm != null && lRainMm - oRainMm >= 0.3;
+  const popIncrease = oPop != null && lPop != null && lPop - oPop >= 20;
+  if (wasDry && nowWet && (mmIncrease || popIncrease)) {
     alerts.push(
       makeAlert(
         ALERT_TYPES.RAIN_ADDED,
         roundId,
         "Rain added",
-        `Rain risk is now ${Math.round(lPop)}%${lRainMm ? ` (${lRainMm} mm)` : ""}.`,
+        lPop != null ? `Rain risk is now ${Math.round(lPop)}%${lRainMm ? ` (${lRainMm} mm)` : ""}.` : `Forecast rain is now ${lRainMm} mm.`,
         `${ALERT_TYPES.RAIN_ADDED}:${roundId}:${Math.round(lPop / 10)}`
       )
     );
