@@ -105,5 +105,19 @@ describe("Privacy and terms", () => {
   });
 });
 
+describe("link previews", () => {
+  it("uses a 1200x630 share image on the homepage and main shells", () => {
+    for (const path of ["index.html", "forecast/index.html", "about/index.html", "privacy/index.html", "terms/index.html"]) {
+      const html = read(path);
+      assert.match(html, /icons\/og-image\.png/);
+      assert.match(html, /og:image:width" content="1200"/);
+      assert.match(html, /og:image:height" content="630"/);
+      assert.match(html, /twitter:card" content="summary_large_image"/);
+      assert.match(html, /apple-touch-icon/);
+    }
+  });
+});
+
+
 
 
