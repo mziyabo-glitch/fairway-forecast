@@ -64,6 +64,20 @@ function fillRoundRect(ctx, x, y, w, h, r) {
   ctx.fill();
 }
 
+export function scoreCardLayout(sizeKey = "post", nameLineCount = 1) {
+  const story = sizeKey === "story";
+  const lines = Math.max(1, Math.min(4, nameLineCount));
+  const nameStart = story ? 360 : 280;
+  const nameStep = story ? 76 : 64;
+  const nameEnd = nameStart + lines * nameStep;
+  const textBottom = nameEnd + 74;
+  const scoreSize = story ? 220 : 180;
+  const scoreY = Math.max(story ? 1180 : 760, textBottom + scoreSize + 28);
+  const footerY = (story ? 1920 : 1080) - (story ? 140 : 110);
+  const bestY = Math.min(Math.max(story ? 1320 : 860, scoreY + 72), footerY - 56);
+  return { nameStart, nameStep, textBottom, scoreSize, scoreY, bestY, footerY };
+}
+
 export function drawScoreCard(canvas, data = {}, sizeKey = "post") {
   const size = SCORE_CARD_SIZES[sizeKey] || SCORE_CARD_SIZES.post;
   canvas.width = size.width;
@@ -88,11 +102,12 @@ export function drawScoreCard(canvas, data = {}, sizeKey = "post") {
 
   ctx.fillStyle = "#FFFFFF";
   ctx.font = "700 64px Inter, system-ui, sans-serif";
-  const nameLines = wrapText(data.courseName, maxText, (value) => ctx.measureText(value).width);
-  let y = story ? 360 : 300;
-  for (const line of nameLines.slice(0, 4)) {
+  const nameLines = wrapText(data.courseName, maxText, (value) => ctx.measureText(value).width).slice(0, 4);
+  const layout = scoreCardLayout(sizeKey, nameLines.length);
+  let y = layout.nameStart;
+  for (const line of nameLines) {
     ctx.fillText(line, pad, y);
-    y += 76;
+    y += layout.nameStep;
   }
 
   ctx.font = "500 34px Inter, system-ui, sans-serif";
@@ -102,25 +117,27 @@ export function drawScoreCard(canvas, data = {}, sizeKey = "post") {
 
   const score = Number.isFinite(data.score) ? String(data.score) : "—";
   ctx.fillStyle = "#FFFFFF";
-  ctx.font = story ? "700 220px Inter, system-ui, sans-serif" : "700 180px Inter, system-ui, sans-serif";
-  ctx.fillText(score, pad, story ? 1180 : 760);
+  ctx.font = `700 ${layout.scoreSize}px Inter, system-ui, sans-serif`;
+  ctx.fillText(score, pad, layout.scoreY);
+  const scoreWidth = ctx.measureText(score).width;
   ctx.font = "600 40px Inter, system-ui, sans-serif";
   ctx.fillStyle = "#C5DDD4";
-  ctx.fillText("/ 100", pad + (story ? 280 : 230), story ? 1180 : 760);
+  ctx.fillText("/ 100", pad + scoreWidth + 18, layout.scoreY);
 
   ctx.fillStyle = "#F7F9F4";
   ctx.font = "600 36px Inter, system-ui, sans-serif";
   const best = data.bestWindow || "Best window unavailable";
   const bestLines = wrapText(best, maxText, (value) => ctx.measureText(value).width);
-  let bestY = story ? 1320 : 860;
-  for (const line of bestLines.slice(0, 3)) {
+  let bestY = layout.bestY;
+  const maxBestLines = Math.max(1, Math.floor((layout.footerY - 40 - layout.bestY) / 48) + 1);
+  for (const line of bestLines.slice(0, Math.min(3, maxBestLines))) {
     ctx.fillText(line, pad, bestY);
     bestY += 48;
   }
 
   ctx.font = "500 30px Inter, system-ui, sans-serif";
   ctx.fillStyle = "#C5DDD4";
-  ctx.fillText("FairwayWeather.com", pad, size.height - (story ? 140 : 110));
+  ctx.fillText("FairwayWeather.com", pad, layout.footerY);
   return canvas;
 }
 

@@ -251,12 +251,44 @@ describe("day score strip", () => {
     assert.match(ds.bestWindowLabel, /–/);
     assert.equal(ds.bestReason, "Driest and lightest wind");
   });
+
+  it("keeps a best-window range inside one contiguous run of top scores", () => {
+    const base = Date.UTC(2027, 5, 22) / 1000;
+    const hourly = Array.from({ length: 14 }, (_, i) =>
+      hourlyPoint({
+        dt: base + 7 * 3600 + i * 3600,
+        rain_mm: i === 6 ? 8 : 0,
+        pop: i === 6 ? 0.9 : 0,
+        wind_speed: 2,
+        temp: 16,
+      })
+    );
+    const norm = {
+      timezoneOffset: 0,
+      sunrise: base + 6 * 3600,
+      sunset: base + 20 * 3600,
+      hourly,
+    };
+    const ds = calculateDayScore(norm, new Date(Date.UTC(2027, 5, 22)), "metric", 4, "gb");
+    assert.equal(ds.bestWindowLabel, "07:02–08:54");
+    assert.doesNotMatch(String(ds.bestWindowLabel), /16:54/);
+  });
 });
 
 describe("best window reason", () => {
-  it("uses plain words from the existing verdict metrics", () => {
+  it("only claims a day-level comparison when peer windows are supplied", () => {
     assert.equal(
       bestWindowReason({ metrics: { totalPrecipMm: 0, avgWind: 6, maxPrecipProb: 10 }, factors: [] }),
+      "Dry with light wind"
+    );
+    assert.equal(
+      bestWindowReason(
+        { metrics: { totalPrecipMm: 0, avgWind: 6, maxPrecipProb: 10 }, factors: [] },
+        [
+          { rain: 0, wind: 6, pop: 10 },
+          { rain: 1.2, wind: 14, pop: 40 },
+        ]
+      ),
       "Driest and lightest wind"
     );
   });

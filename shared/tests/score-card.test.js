@@ -1,6 +1,6 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
-import { wrapText } from "../score-card.js";
+import { scoreCardLayout, wrapText } from "../score-card.js";
 
 describe("score card text wrap", () => {
   const measure = (value) => value.length * 10;
@@ -19,5 +19,14 @@ describe("score card text wrap", () => {
     const lines = wrapText("SupercalifragilisticexpialidociousGolfClub", 80, measure);
     assert.ok(lines.length > 1);
     for (const line of lines) assert.ok(measure(line) <= 80);
+  });
+});
+
+describe("score card layout", () => {
+  it("keeps a four-line square name clear of the score and footer", () => {
+    const layout = scoreCardLayout("post", 4);
+    assert.ok(layout.scoreY >= layout.textBottom + layout.scoreSize);
+    assert.ok(layout.bestY > layout.scoreY);
+    assert.ok(layout.bestY < layout.footerY - 40);
   });
 });

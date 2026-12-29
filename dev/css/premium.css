@@ -149,12 +149,22 @@
   color: var(--text-secondary);
 }
 
-html[data-home-boot="fav"] .fw-how-it-works:not(.is-short),
-html:not([data-home-boot="fav"]) .fw-how-it-works.is-short,
+html[data-home-boot="fav"] .fw-boot-first-run .fw-how-it-works:not(.is-short),
+html[data-home-boot]:not([data-home-boot="fav"]) .fw-boot-first-run .fw-how-it-works.is-short,
 html[data-home-boot="course"] .fw-boot-first-run,
-html:not([data-home-boot="course"]) .fw-boot-course,
-html:not([data-home-boot="fav"]) .fw-boot-fav-slot {
+html[data-home-boot]:not([data-home-boot="course"]) .fw-boot-course,
+html[data-home-boot]:not([data-home-boot="fav"]) .fw-boot-fav-slot,
+html[data-route]:not([data-route="home"]) .fw-boot-first-run,
+html[data-route]:not([data-route="home"]) .fw-boot-course {
   display: none;
+}
+
+.fw-boot-route {
+  display: none;
+}
+
+html[data-route]:not([data-route="home"]) .fw-boot-route {
+  display: block;
 }
 
 .fw-boot-fav-slot {

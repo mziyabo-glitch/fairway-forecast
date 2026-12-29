@@ -100,6 +100,19 @@
         }
       } catch (e) {}
       document.documentElement.setAttribute("data-home-boot", boot);
+      var path = (location.pathname || "/").replace(/\/+$/, "") || "/";
+      var first = path.split("/").filter(Boolean)[0] || "";
+      var route = "home";
+      if (first === "wind") route = "caddie";
+      else if (["courses", "forecast", "caddie", "rounds", "alerts", "society", "settings", "account"].indexOf(first) >= 0) route = first;
+      document.documentElement.setAttribute("data-route", route);
+      document.addEventListener("DOMContentLoaded", function () {
+        document.querySelectorAll(".fw-nav-item").forEach(function (btn) {
+          var active = btn.getAttribute("data-tab") === route;
+          btn.classList.toggle("is-active", active);
+          btn.setAttribute("aria-current", active ? "page" : "false");
+        });
+      });
     })();
   </script>
 </head><body class="fw-production">
@@ -119,12 +132,16 @@
           </div>
           <div class="fw-course-header-actions">
             <button type="button" class="fw-btn-text fw-more-btn fw-header-icon-btn" id="fwMoreBtn" aria-haspopup="dialog" aria-label="More">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>
               <span class="fw-header-action-label">More</span>
             </button>
           </div>
         </div>
       </header>
       <main id="fwMain" class="fw-main" tabindex="-1">
+        <div class="fw-boot-route">
+          <p class="fw-muted">Loading…</p>
+        </div>
         <div class="fw-view fw-view-home fw-home-first-run fw-boot-first-run">
           <div class="fw-brand-intro">
             <p class="fw-brand-intro-tagline">Know before<br>you tee.</p>
@@ -232,6 +249,15 @@
         <button type="button" class="fw-nav-item" data-tab="caddie" aria-current="false"><span class="fw-nav-label">Caddies</span></button>
         <button type="button" class="fw-nav-item" data-tab="rounds" aria-current="false"><span class="fw-nav-label">Rounds</span></button>
       </nav>
+    </div>
+    <div id="fwSheetBackdrop" class="fw-sheet-backdrop" hidden></div>
+    <div id="fwSheet" class="fw-sheet" role="dialog" aria-modal="true" aria-labelledby="fwSheetTitle" hidden>
+      <div class="fw-sheet-handle" aria-hidden="true"></div>
+      <div class="fw-sheet-header">
+        <h2 id="fwSheetTitle" class="fw-sheet-title"></h2>
+        <button type="button" id="fwSheetClose" class="fw-sheet-close" aria-label="Close dialog">×</button>
+      </div>
+      <div id="fwSheetBody" class="fw-sheet-body"></div>
     </div>
   </div>
   <script src="/dev/js/asset-reload.js"></script>
