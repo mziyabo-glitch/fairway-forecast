@@ -491,8 +491,7 @@ export class FairwayApp {
     return null;
   }
 
-  async renderSharePreview(sizeKey = "post") {
-    const canvas = document.getElementById("fwShareCanvas");
+  async renderSharePreview(sizeKey = "post", canvas = document.getElementById("fwShareCanvas")) {
     if (!canvas) return null;
     await waitForShareFonts();
     drawScoreCard(canvas, this.shareCardData(), sizeKey);
@@ -508,23 +507,39 @@ export class FairwayApp {
     openSheet("Share score", renderShareScoreSheet({ courseName: course.name, canShareFiles }), document.querySelector("[data-action='share-course']"));
     let sizeKey = "post";
     let shareFile = null;
+    let prepareSeq = 0;
+    let prepareQueue = Promise.resolve();
     const nativeBtn = document.getElementById("fwShareNative");
     const downloadBtn = document.getElementById("fwShareDownload");
     const status = document.getElementById("fwShareStatus");
     if (nativeBtn) nativeBtn.disabled = true;
     if (downloadBtn) downloadBtn.disabled = true;
 
-    const prepare = async () => {
-      if (openId !== this.shareOpenId) return null;
+    const prepare = () => {
+      const seq = ++prepareSeq;
+      const requestedSize = sizeKey;
+      shareFile = null;
       if (nativeBtn) nativeBtn.disabled = true;
       if (downloadBtn) downloadBtn.disabled = true;
-      const canvas = await this.renderSharePreview(sizeKey);
-      if (openId !== this.shareOpenId || !canvas) return null;
-      shareFile = await canvasToPngFile(canvas, `fairwayweather-${sizeKey}.png`);
-      if (openId !== this.shareOpenId) return null;
-      if (nativeBtn) nativeBtn.disabled = false;
-      if (downloadBtn) downloadBtn.disabled = false;
-      return shareFile;
+      prepareQueue = prepareQueue.catch(() => {}).then(async () => {
+        if (openId !== this.shareOpenId || seq !== prepareSeq) return null;
+        const canvas = document.createElement("canvas");
+        await this.renderSharePreview(requestedSize, canvas);
+        if (openId !== this.shareOpenId || seq !== prepareSeq) return null;
+        const preview = document.getElementById("fwShareCanvas");
+        if (preview) {
+          preview.width = canvas.width;
+          preview.height = canvas.height;
+          preview.getContext("2d")?.drawImage(canvas, 0, 0);
+        }
+        const file = await canvasToPngFile(canvas, `fairwayweather-${requestedSize}.png`);
+        if (openId !== this.shareOpenId || seq !== prepareSeq) return null;
+        shareFile = file;
+        if (nativeBtn) nativeBtn.disabled = false;
+        if (downloadBtn) downloadBtn.disabled = false;
+        return file;
+      });
+      return prepareQueue;
     };
 
     document.querySelectorAll("[data-share-size]").forEach((btn) => {
@@ -542,7 +557,7 @@ export class FairwayApp {
 
     downloadBtn?.addEventListener("click", async () => {
       if (openId !== this.shareOpenId) return;
-      const file = shareFile || (await prepare());
+      const file = shareFile || (await prepareQueue);
       if (!file) {
         if (status) status.textContent = "Could not create the image.";
         return;
