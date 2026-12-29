@@ -26,7 +26,12 @@ export function renderAlertsView({ alerts = [], lockedHtml = "" } = {}) {
   return `
     <div class="fw-view fw-view-alerts">
       <h1 class="fw-page-title">Alerts</h1>
-      <p class="fw-muted">In-app only. Push delivery is off.</p>
+      <div class="fw-alerts-help">
+        <p>An alert is a note that the weather for a saved round has changed, for example more rain, stronger wind, or a lower Playability Score.</p>
+        <p>You see alerts here, and on Rounds, when you open FairwayWeather and the latest forecast is checked. They are in-app only.</p>
+        <p>Alerts do not need browser notification permission, an email address, or a phone number, because push, email, and text messages are not sent.</p>
+        <p>To turn an alert off, tap Dismiss. To stop checks for a round, delete that saved round. Clearing site data on this device also removes saved rounds and dismissed alerts.</p>
+      </div>
       ${lockedHtml || renderAlertList(alerts)}
     </div>`;
 }

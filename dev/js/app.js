@@ -1553,7 +1553,7 @@ export class FairwayApp {
   moreItems() {
     const items = [];
     items.push({ id: "caddie", label: "Caddies", hint: "Shot and wind tools" });
-    if (featureOn("weatherAlerts")) items.push({ id: "alerts", label: "Alerts", hint: "In-app weather changes" });
+    if (featureOn("weatherAlerts")) items.push({ id: "alerts", label: "Alerts", hint: "In-app notes when a saved round's weather changes" });
     if (featureOn("societyWeather")) items.push({ id: "society", label: "Society", hint: "Score a run of tee times" });
 
     items.push({
