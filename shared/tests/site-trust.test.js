@@ -59,3 +59,23 @@ describe("Contact us link", () => {
   });
 });
 
+describe("About page", () => {
+  it("explains the product, score copy, sources, and operator", () => {
+    const html = read("about/index.html");
+    assert.match(html, /GodsChild, based in Swindon, UK/);
+    assert.match(html, /hello@fairwayweather.com/);
+    assert.match(html, /rain, wind, and temperature during your round/);
+    assert.match(html, /90\+ Excellent/);
+    assert.match(html, /openweather/);
+    assert.match(html, /Open-Meteo/);
+    assert.match(html, /OpenStreetMap/);
+    assert.match(html, /Cloudflare Web\s+Analytics/);
+  });
+
+  it("links About from the footer and More menu", () => {
+    assert.match(renderSiteFooter(), /href="\/about\/"/);
+    assert.match(read("dev/js/app.js"), /\/about\//);
+  });
+});
+
+

@@ -1460,6 +1460,11 @@ export class FairwayApp {
       label: "Contact us",
       hint: "Email hello@fairwayweather.com",
     });
+    items.push({
+      href: "/about/",
+      label: "About / How it works",
+      hint: "Playability Score, data sources, and who runs the site",
+    });
     return items;
   }
 

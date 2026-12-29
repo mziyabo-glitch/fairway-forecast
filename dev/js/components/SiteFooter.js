@@ -9,6 +9,7 @@ export function renderSiteFooter() {
     <footer class="fw-site-footer" aria-label="Site links">
       <a class="fw-site-footer-link" href="${INSTAGRAM_URL}" target="_blank" rel="noopener">Follow @fairwayweather.golf on Instagram</a>
       <a class="fw-site-footer-link" href="${CONTACT_MAILTO}">Contact us</a>
+      <a class="fw-site-footer-link" href="/about/">About / How it works</a>
       <p class="fw-site-footer-osm">Course data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors</p>
     </footer>`;
 }

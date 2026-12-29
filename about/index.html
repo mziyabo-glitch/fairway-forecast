@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <script defer src="/traffic.js"></script>
+  <title>About FairwayWeather — How the Playability Score works</title>
+  <meta name="description" content="FairwayWeather helps golfers pick a course and tee time, then shows a Playability Score for the round. Run by GodsChild in Swindon, UK." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://www.fairwayweather.com/about/" />
+  <link rel="icon" href="/icons/favicon.ico" />
+  <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/pages.css" />
+</head>
+<body>
+  <main class="fw-static-wrap">
+    <div class="fw-static-top">
+      <img src="/icons/icon-192.png" alt="" />
+      <a class="fw-static-brand" href="/">FairwayWeather</a>
+    </div>
+    <a class="fw-static-back" href="/">&larr; Back to FairwayWeather</a>
+    <article class="fw-static-card">
+      <h1>About FairwayWeather</h1>
+      <p class="fw-static-updated">How it works</p>
+
+      <h2>What FairwayWeather is</h2>
+      <p>
+        FairwayWeather is a golf weather site. You pick a course and a tee time, then see a
+        Playability Score for the whole round, not just the weather right now.
+      </p>
+      <p>
+        The site is run by GodsChild, based in Swindon, UK.
+      </p>
+
+      <h2>How it works</h2>
+      <ol>
+        <li>Pick a golf course.</li>
+        <li>Pick a tee time.</li>
+        <li>Get your Playability Score for that round.</li>
+      </ol>
+
+      <h2>Why this score?</h2>
+      <p>
+        Your score reflects rain, wind, and temperature during your round — not just right now.
+      </p>
+      <p>
+        The “Why this score?” panel on the forecast groups the same factors the score already uses:
+        conditions working in your favour, and conditions to watch out for.
+      </p>
+      <p>
+        Score guide: 90+ Excellent · 80–89 Good · 65–79 Playable · 50–64 Risky · 30–49 Poor · below 30 Avoid.
+      </p>
+      <p>
+        Higher is better · 65+ playable · 50–64 risky · below 50 poor or avoid.
+      </p>
+      <p>
+        Country settings can change what feels cold, tough, windy, or wet. Hard-stop safety rules
+        still override the score for freezing conditions, wind chill, snow or ice, and thunderstorms
+        in the tee-time window.
+      </p>
+
+      <h2>Where the data comes from</h2>
+      <p>These are the sources the site actually calls:</p>
+      <ul>
+        <li>
+          <strong>Golf courses.</strong> Search uses FairwayWeather’s own course lists at
+          <code>/data/courses</code>. Those lists are built from
+          <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>
+          data, © OpenStreetMap contributors.
+        </li>
+        <li>
+          <strong>Round forecast.</strong> The browser asks FairwayWeather for
+          <code>/weather</code> (or the FairwayWeather weather service). The live service reports
+          provider <code>openweather</code> and schema <code>forecast5</code>, which is OpenWeather
+          forecast data for the course coordinates.
+        </li>
+        <li>
+          <strong>Sunrise, sunset, and recent rain.</strong> When the forecast payload does not
+          already include per-day daylight times, or recent rain for ground conditions, the site
+          asks <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>
+          for those extra fields.
+        </li>
+        <li>
+          <strong>Your location.</strong> The browser location prompt appears only after you tap
+          “Courses near me”. Search by name still works if you decline.
+        </li>
+        <li>
+          <strong>Site measurement.</strong> On fairwayweather.com the site can load Cloudflare Web
+          Analytics. It does not load if the browser sends Do Not Track or Global Privacy Control.
+        </li>
+        <li>
+          <strong>Page helpers.</strong> Pages load the Inter font from Google Fonts, icons from
+          Lucide on unpkg, and course-name search uses Fuse.js from jsDelivr.
+        </li>
+      </ul>
+      <p>
+        Rain radar on the forecast is not live. Those layers are placeholders only.
+      </p>
+
+      <h2>Who runs the site</h2>
+      <p>GodsChild, based in Swindon, UK.</p>
+      <div class="fw-static-contact">
+        <p>
+          Contact us at
+          <a href="mailto:hello@fairwayweather.com">hello@fairwayweather.com</a>.
+        </p>
+      </div>
+
+      <nav class="fw-static-nav" aria-label="Site pages">
+        <a href="/">Home</a>
+        <a href="https://www.instagram.com/fairwayweather.golf" target="_blank" rel="noopener">Follow @fairwayweather.golf on Instagram</a>
+      </nav>
+    </article>
+  </main>
+</body>
+</html>

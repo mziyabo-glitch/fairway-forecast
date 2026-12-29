@@ -1,0 +1,102 @@
+/* Shared static pages: About, Privacy, Terms */
+:root {
+  --brand: #175c4d;
+  --brand-ink: #13211b;
+  --muted: #617069;
+  --surface: #ffffff;
+  --surface-2: #eef3ed;
+  --border: rgba(23, 92, 77, 0.12);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--brand-ink);
+  background: #f4f7f2;
+  line-height: 1.6;
+}
+
+.fw-static-wrap {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+}
+
+.fw-static-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.fw-static-top img {
+  width: 40px;
+  height: 40px;
+}
+
+.fw-static-brand {
+  font-weight: 700;
+  color: var(--brand);
+  text-decoration: none;
+}
+
+.fw-static-back {
+  display: inline-block;
+  margin-bottom: 16px;
+  color: var(--brand);
+  text-decoration: none;
+}
+
+.fw-static-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 20px 18px 28px;
+}
+
+.fw-static-card h1 {
+  margin: 0 0 8px;
+  font-size: 1.6rem;
+}
+
+.fw-static-card h2 {
+  margin: 28px 0 8px;
+  font-size: 1.1rem;
+  color: var(--brand);
+}
+
+.fw-static-card p,
+.fw-static-card li {
+  font-size: 0.98rem;
+}
+
+.fw-static-card ul {
+  padding-left: 1.2rem;
+}
+
+.fw-static-updated {
+  color: var(--muted);
+  font-size: 0.85rem;
+  margin: 0 0 20px;
+}
+
+.fw-static-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 16px;
+  margin-top: 24px;
+  font-size: 0.95rem;
+}
+
+.fw-static-nav a,
+.fw-static-card a {
+  color: var(--brand);
+}
+
+.fw-static-contact {
+  background: var(--surface-2);
+  border-radius: 12px;
+  padding: 14px 16px;
+}
