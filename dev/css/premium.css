@@ -137,11 +137,37 @@
 
 .fw-how-it-works {
   margin: 0 0 20px;
+  min-height: 428px;
+}
+
+.fw-how-it-works.is-short {
+  min-height: 44px;
 }
 
 .fw-how-it-works.is-short p {
   margin: 0 0 12px;
   color: var(--text-secondary);
+}
+
+html[data-home-boot="fav"] .fw-how-it-works:not(.is-short),
+html:not([data-home-boot="fav"]) .fw-how-it-works.is-short,
+html[data-home-boot="course"] .fw-boot-first-run,
+html:not([data-home-boot="course"]) .fw-boot-course,
+html:not([data-home-boot="fav"]) .fw-boot-fav-slot {
+  display: none;
+}
+
+.fw-boot-fav-slot {
+  min-height: 91px;
+}
+
+.fw-boot-course .fw-home-primary {
+  min-height: 220px;
+}
+
+.fw-brand-intro svg {
+  aspect-ratio: 2 / 1;
+  height: auto;
 }
 
 .fw-how-steps {
@@ -150,6 +176,7 @@
   padding: 0;
   display: grid;
   gap: 10px;
+  min-height: 224px;
 }
 
 .fw-how-steps li {

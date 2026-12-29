@@ -240,7 +240,12 @@ export class FairwayApp {
 
     this.registerPwa();
 
-    root.innerHTML = renderAppShell(this.activeTab);
+    if (!document.getElementById("fwMain")) {
+      root.innerHTML = renderAppShell(this.activeTab);
+    }
+    const bootCourseName = document.documentElement.getAttribute("data-boot-course-name");
+    const bootCourseEl = document.getElementById("fwBootCourseName");
+    if (bootCourseName && bootCourseEl) bootCourseEl.textContent = bootCourseName;
     wireSheet();
     document.getElementById("fwMoreBtn")?.addEventListener("click", () => this.openMore());
     wireBottomNav((tab) => this.navigate(tab));

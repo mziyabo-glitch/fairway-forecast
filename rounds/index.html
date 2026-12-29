@@ -81,8 +81,159 @@
   <link rel="stylesheet" href="/dev/css/premium.css?v=20261006-free-caddies" />
 
   <meta name="fw-asset-version" content="20261006-free-caddies" />
+  <script>
+    /* Choose the homepage variant before first paint so How it works does not swap after load. */
+    (function () {
+      var boot = "first";
+      try {
+        var prefs = JSON.parse(localStorage.getItem("fw_rebuild_prefs") || "null") || {};
+        var favs = Array.isArray(prefs.favourites) ? prefs.favourites : [];
+        if (!favs.length) {
+          var legacy = JSON.parse(localStorage.getItem("ff_favourites_v1") || "[]");
+          if (Array.isArray(legacy) && legacy.length) favs = legacy;
+        }
+        var last = prefs.lastCourse;
+        if (last && (last.id || last.lat != null || last.lon != null)) boot = "course";
+        else if (favs.length) boot = "fav";
+        if (boot === "course" && last && last.name) {
+          document.documentElement.setAttribute("data-boot-course-name", String(last.name));
+        }
+      } catch (e) {}
+      document.documentElement.setAttribute("data-home-boot", boot);
+    })();
+  </script>
 </head><body class="fw-production">
-  <div id="app"></div>
+  <div id="app">
+    <div class="fw-app">
+      <header id="fwCourseHeaderMount" class="fw-course-header-mount" aria-live="polite">
+        <div class="fw-course-header fw-course-header--brand">
+          <div class="fw-course-header-identity">
+            <svg class="fw-shell-mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" focusable="false">
+              <path d="M6.4 3.2V28.8" fill="none" stroke="currentColor" stroke-width="3.25" stroke-linecap="round"/>
+              <path d="M8 6L16.8 8.9L8 11.9Z" fill="currentColor" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round"/>
+              <path d="M6.4 16.7C12.2 16.1 18.6 17.5 27 13" fill="none" stroke="currentColor" stroke-width="3.25" stroke-linecap="round"/>
+            </svg>
+            <div class="fw-course-header-text">
+              <p class="fw-shell-wordmark"><span class="fw-shell-wordmark-fairway">Fairway</span><span class="fw-shell-wordmark-weather">Weather</span></p>
+            </div>
+          </div>
+          <div class="fw-course-header-actions">
+            <button type="button" class="fw-btn-text fw-more-btn fw-header-icon-btn" id="fwMoreBtn" aria-haspopup="dialog" aria-label="More">
+              <span class="fw-header-action-label">More</span>
+            </button>
+          </div>
+        </div>
+      </header>
+      <main id="fwMain" class="fw-main" tabindex="-1">
+        <div class="fw-view fw-view-home fw-home-first-run fw-boot-first-run">
+          <div class="fw-brand-intro">
+            <p class="fw-brand-intro-tagline">Know before<br>you tee.</p>
+            <svg viewBox="0 0 400 200" aria-hidden="true" focusable="false" preserveAspectRatio="xMaxYMax meet">
+              <defs>
+                <linearGradient id="fwSunrise" x2="0" y2="1">
+                  <stop stop-color="#ccebe4"/><stop offset=".65" stop-color="#fff4ce"/>
+                </linearGradient>
+                <path id="fwPine" d="M0 0l-7 22 4-2-7 15 6-3-9 18h11v6h4v-6h11L4 32l6 3-7-15 4 2Z"/>
+              </defs>
+              <path fill="url(#fwSunrise)" d="M0 0h400v200H0z"/>
+              <circle cx="305" cy="67" r="35" fill="#ffce68"/>
+              <path d="M337 54h68M365 46h24M222 82h58" stroke="#fff9e8" stroke-width="4" stroke-linecap="round"/>
+              <path d="M217 50q6-1 10 4 2-6 9-7m5-9q4-1 7 3 2-5 7-5" stroke="#38685e" fill="none" stroke-linecap="round" stroke-width="2"/>
+              <path fill="#8cbcaf" d="M0 115Q59 99 119 119C203 148 257 66 330 91Q364 104 400 73V200H0Z"/>
+              <path fill="#50947a" d="M0 107C130 150 166 79 272 113Q350 136 400 89V200H0Z"/>
+              <g fill="#215e50">
+                <use href="#fwPine" transform="translate(374 72) scale(.8)"/>
+                <use href="#fwPine" transform="translate(393 48) scale(1.1)"/>
+                <use href="#fwPine" transform="translate(355 88) scale(.59)"/>
+                <use href="#fwPine" transform="translate(151 92) scale(.5)"/>
+                <use href="#fwPine" transform="translate(138 83) scale(.7)"/>
+                <path d="M0 132Q119 99 216 128T400 104V200H0Z"/>
+              </g>
+              <path fill="#90be71" d="M0 112C138 114 144 174 279 139Q355 116 400 130V200H0Z"/>
+              <path fill="#44875a" d="M0 130C170 129 162 184 400 146V200H0Z"/>
+              <path fill="#e9dbac" d="M145 155c19-5 25 4 51 3s42 7 5 8-81-5-56-11Z"/>
+              <path fill="#c5dd83" d="M252 141c49-16 143-12 159 1s-58 8-77 13c-40 10-130 1-82-14Z"/>
+              <ellipse cx="306" cy="145" rx="7" ry="2" fill="#164b40"/>
+              <path stroke="#164b40" stroke-width="2.5" d="M306 145V75"/>
+              <path fill="#de5835" d="M307 75l33 10-33 10Z"/>
+              <path fill="#175c4d" d="M0 147Q81 149 189 180T400 156V200H0Z"/>
+              <path fill="#103f35" d="M0 163Q98 177 140 200H0ZM217 200Q329 163 400 178V200Z"/>
+            </svg>
+          </div>
+          <section class="fw-how-it-works" aria-label="How it works">
+            <h2 class="fw-section-title">How it works</h2>
+            <ol class="fw-how-steps">
+              <li><strong>Pick a course</strong><span>Search by name or use Courses near me.</span></li>
+              <li><strong>Pick a tee time</strong><span>Choose the day and time you plan to play.</span></li>
+              <li><strong>Get your score</strong><span>See the Playability Score for the whole round.</span></li>
+            </ol>
+            <article class="fw-sample-score" aria-label="Sample score card">
+              <p class="fw-sample-kicker">Sample score card</p>
+              <p class="fw-sample-course">Sample golf course</p>
+              <p class="fw-sample-meta">Saturday · Tee time 09:30</p>
+              <p class="fw-sample-scoreline"><strong>82</strong> / 100 · Good</p>
+              <p class="fw-sample-best">Best window 09:30 · drier and lighter wind</p>
+              <p class="fw-sample-note">This is an example, not a live forecast.</p>
+            </article>
+          </section>
+          <section class="fw-how-it-works is-short" aria-label="How it works">
+            <p>Pick a course, pick a tee time, get your Playability Score.</p>
+          </section>
+          <div class="fw-view fw-view-courses">
+            <h1 class="fw-page-title fw-page-title--prompt">Find your golf course</h1>
+            <p class="fw-planning-intro">Pick a course and tee time to see the weather for your whole round.</p>
+            <div class="fw-search-input-wrap fw-search-input-wrap--hero">
+              <svg class="fw-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+              <input id="fwCourseSearch" class="fw-search-input" type="search" placeholder="Search golf courses…" value="" autocomplete="off" aria-label="Search golf courses" />
+            </div>
+            <button type="button" class="fw-btn fw-btn-secondary fw-nearby-btn" id="fwNearbyBtn">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg> Courses near me
+            </button>
+            <details class="fw-region-filters">
+              <summary>Search region: United Kingdom</summary>
+              <div class="fw-search-row">
+                <div class="fw-region-field"><label for="fwCountrySelect">Country</label>
+                  <select id="fwCountrySelect" class="fw-select" aria-label="Country">
+                    <option value="gb" selected>United Kingdom</option>
+                  </select>
+                </div>
+              </div>
+            </details>
+            <section class="fw-courses-favourites fw-boot-fav-slot" aria-hidden="true">
+              <h2 class="fw-section-title fw-section-title--subtle">Favourites</h2>
+              <ul class="fw-course-results"><li class="fw-course-row"><span class="fw-course-result-name">Favourite course</span></li></ul>
+            </section>
+            <ul class="fw-course-results" aria-live="polite"></ul>
+            <p class="fw-osm-credit">Course data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a></p>
+          </div>
+        </div>
+        <div class="fw-view fw-view-home fw-boot-course">
+          <div class="fw-home-greeting">
+            <h1 class="fw-home-title">Your course</h1>
+          </div>
+          <section class="fw-home-primary" aria-label="Your course">
+            <strong class="fw-home-course-name" id="fwBootCourseName">Loading your course…</strong>
+            <p class="fw-muted">Loading weather…</p>
+          </section>
+        </div>
+      </main>
+      <footer class="fw-site-footer" aria-label="Site links">
+        <a class="fw-site-footer-link" href="https://www.instagram.com/fairwayweather.golf" target="_blank" rel="noopener">Follow @fairwayweather.golf on Instagram</a>
+        <a class="fw-site-footer-link" href="mailto:hello@fairwayweather.com">Contact us</a>
+        <a class="fw-site-footer-link" href="/about/">About / How it works</a>
+        <a class="fw-site-footer-link" href="/privacy/">Privacy</a>
+        <a class="fw-site-footer-link" href="/terms/">Terms</a>
+        <p class="fw-site-footer-osm">Course data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors</p>
+      </footer>
+      <nav class="fw-bottom-nav" aria-label="Main navigation">
+        <button type="button" class="fw-nav-item is-active" data-tab="home" aria-current="page"><span class="fw-nav-label">Home</span></button>
+        <button type="button" class="fw-nav-item" data-tab="courses" aria-current="false"><span class="fw-nav-label">Courses</span></button>
+        <button type="button" class="fw-nav-item" data-tab="forecast" aria-current="false"><span class="fw-nav-label">Forecast</span></button>
+        <button type="button" class="fw-nav-item" data-tab="caddie" aria-current="false"><span class="fw-nav-label">Caddies</span></button>
+        <button type="button" class="fw-nav-item" data-tab="rounds" aria-current="false"><span class="fw-nav-label">Rounds</span></button>
+      </nav>
+    </div>
+  </div>
   <script src="/dev/js/asset-reload.js"></script>
   <script type="module" src="/dev/js/app.js?v=20261006-free-caddies"></script>
 </body>
