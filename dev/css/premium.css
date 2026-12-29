@@ -76,6 +76,66 @@
   margin: 0;
 }
 
+.fw-how-it-works {
+  margin: 0 0 20px;
+}
+
+.fw-how-it-works.is-short p {
+  margin: 0 0 12px;
+  color: var(--text-secondary);
+}
+
+.fw-how-steps {
+  list-style: none;
+  margin: 0 0 16px;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.fw-how-steps li {
+  background: var(--surface);
+  border: 1px solid var(--border-card);
+  border-radius: 14px;
+  padding: 12px 14px;
+}
+
+.fw-how-steps strong,
+.fw-how-steps span {
+  display: block;
+}
+
+.fw-how-steps span {
+  color: var(--text-secondary);
+  font-size: var(--text-caption);
+  margin-top: 2px;
+}
+
+.fw-sample-score {
+  background: #175C4D;
+  color: #F7F9F4;
+  border-radius: 18px;
+  padding: 16px 18px;
+}
+
+.fw-sample-kicker,
+.fw-sample-note,
+.fw-sample-meta,
+.fw-sample-best {
+  margin: 0;
+  color: #C5DDD4;
+  font-size: var(--text-caption);
+}
+
+.fw-sample-course,
+.fw-sample-scoreline {
+  margin: 6px 0 0;
+}
+
+.fw-sample-scoreline strong {
+  font-size: 2rem;
+}
+
 .fw-home-verdict--skeleton {
   display: flex;
   flex-direction: column;

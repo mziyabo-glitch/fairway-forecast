@@ -805,6 +805,7 @@ export class FairwayApp {
       weatherIcon: weatherIdToIcon(currentId),
       distanceUnits: this.distanceUnits(),
       showFavourites: featureOn("favouriteCourses"),
+      hasFavourite: this.persistence.getFavourites().length > 0,
     };
   }
 

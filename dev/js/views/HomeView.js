@@ -11,6 +11,32 @@ function greeting() {
   return "Good evening";
 }
 
+function renderHowItWorks(state = {}) {
+  if (state.hasFavourite) {
+    return `
+      <section class="fw-how-it-works is-short" aria-label="How it works">
+        <p>Pick a course, pick a tee time, get your Playability Score.</p>
+      </section>`;
+  }
+  return `
+    <section class="fw-how-it-works" aria-label="How it works">
+      <h2 class="fw-section-title">How it works</h2>
+      <ol class="fw-how-steps">
+        <li><strong>Pick a course</strong><span>Search by name or use Courses near me.</span></li>
+        <li><strong>Pick a tee time</strong><span>Choose the day and time you plan to play.</span></li>
+        <li><strong>Get your score</strong><span>See the Playability Score for the whole round.</span></li>
+      </ol>
+      <article class="fw-sample-score" aria-label="Sample score card">
+        <p class="fw-sample-kicker">Sample score card</p>
+        <p class="fw-sample-course">Sample golf course</p>
+        <p class="fw-sample-meta">Saturday · Tee time 09:30</p>
+        <p class="fw-sample-scoreline"><strong>82</strong> / 100 · Good</p>
+        <p class="fw-sample-best">Best window 09:30 · drier and lighter wind</p>
+        <p class="fw-sample-note">This is an example, not a live forecast.</p>
+      </article>
+    </section>`;
+}
+
 function renderFavCard(card) {
   const course = card.course;
   const s = card.summary;
@@ -71,6 +97,7 @@ export function renderHomeView(state = {}) {
     return `
       <div class="fw-view fw-view-home fw-home-first-run">
         ${renderFirstRunIntro()}
+        ${renderHowItWorks(state)}
         ${state.coursesHtml || ""}
       </div>`;
   }
