@@ -33,7 +33,7 @@ import { tabFromPath, syncHistory, wireHistory } from "./router.js?v=20261004-ca
 import { featureOn, isAdvancedDev } from "./features/gates.js?v=20261003-free";
 import { closeSheet, openSheet } from "./components/AppShell.js?v=20261006-free-caddies";
 import { renderMoreMenu } from "./components/MoreMenu.js";
-import { INSTAGRAM_URL } from "./components/SiteFooter.js";
+import { CONTACT_MAILTO, INSTAGRAM_URL } from "./components/SiteFooter.js";
 import { renderSoftGate, wireSoftGate } from "./components/SoftGate.js";
 import { renderExtendedOutlook } from "./components/ExtendedOutlook.js";
 import { loadRadarFoundation, renderRadarPanel } from "./components/RadarPanel.js";
@@ -1454,6 +1454,11 @@ export class FairwayApp {
       hint: "Opens Instagram in a new tab",
       external: true,
       rel: "noopener",
+    });
+    items.push({
+      href: CONTACT_MAILTO,
+      label: "Contact us",
+      hint: "Email hello@fairwayweather.com",
     });
     return items;
   }

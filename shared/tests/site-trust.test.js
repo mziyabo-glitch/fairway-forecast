@@ -2,7 +2,7 @@ import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { renderMoreMenu } from "../../dev/js/components/MoreMenu.js";
-import { INSTAGRAM_URL, renderSiteFooter } from "../../dev/js/components/SiteFooter.js";
+import { CONTACT_EMAIL, CONTACT_MAILTO, INSTAGRAM_URL, renderSiteFooter } from "../../dev/js/components/SiteFooter.js";
 
 const root = new URL("../../", import.meta.url);
 const read = (path) => readFileSync(new URL(path, root), "utf8");
@@ -40,3 +40,22 @@ describe("Instagram trust link", () => {
     assert.match(read("dev/js/app.js"), /fairwayweather\.golf/);
   });
 });
+
+describe("Contact us link", () => {
+  it("uses the live hello@ address", () => {
+    assert.equal(CONTACT_EMAIL, "hello@fairwayweather.com");
+    assert.equal(CONTACT_MAILTO, "mailto:hello@fairwayweather.com");
+  });
+
+  it("shows Contact us in the footer", () => {
+    const html = renderSiteFooter();
+    assert.match(html, />Contact us</);
+    assert.match(html, /href="mailto:hello@fairwayweather.com"/);
+  });
+
+  it("adds Contact us to the More menu", () => {
+    assert.match(read("dev/js/app.js"), /Contact us/);
+    assert.match(read("dev/js/app.js"), /mailto:hello@fairwayweather.com|CONTACT_MAILTO/);
+  });
+});
+
