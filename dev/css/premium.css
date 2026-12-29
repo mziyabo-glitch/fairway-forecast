@@ -1109,6 +1109,44 @@
   font-size: var(--text-caption);
 }
 
+.fw-share-sheet {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.fw-share-sheet-lead {
+  margin: 0;
+}
+
+.fw-share-size,
+.fw-share-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.fw-share-size .fw-btn,
+.fw-share-actions .fw-btn {
+  flex: 1 1 140px;
+}
+
+.fw-share-size span {
+  display: block;
+  font-weight: 500;
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+.fw-share-canvas {
+  width: 100%;
+  height: auto;
+  border-radius: 16px;
+  background: #f4f7f2;
+  border: 1px solid var(--border-card);
+}
+
+
 .fw-more-item-label {
   font-weight: 600;
   color: var(--brand-ink);

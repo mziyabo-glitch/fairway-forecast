@@ -75,8 +75,10 @@ import {
   normalizeCourse,
   sameRoundPlan,
 } from "../../shared/persistence.js?v=20261002-share";
-import { encodeCourseParam, readCourseParam, shareCourseLink } from "../../shared/course-share.js?v=20261002-share";
+import { encodeCourseParam, readCourseParam, shareCourseLink, buildCourseShare } from "../../shared/course-share.js?v=20261002-share";
 import { showShareCopied } from "./components/ShareCourseButton.js?v=20261002-share";
+import { canvasToPngFile, drawScoreCard, waitForShareFonts } from "../../shared/score-card.js";
+import { renderShareScoreSheet } from "./components/ShareScoreSheet.js";
 import {
   fetchWeather,
   normalizeWeather,
@@ -99,7 +101,7 @@ import {
   summarizeCoursePlayability,
   isMaterialTeeShift,
 } from "../../shared/forecast-engine.js?v=20261005-round-flow";
-import { weatherIdToIcon, scoreToVerdict } from "../../shared/utils.js";
+import { weatherIdToIcon, scoreToVerdict, fmtTimeCourse } from "../../shared/utils.js";
 import { formatRadiusLabel } from "../../shared/geo.js";
 import { track, AnalyticsEvents } from "../../shared/analytics.js";
 import { noteShotCaddieOpened, trackShotCaddieEvent, ShotCaddieEvents } from "../../shared/shot-caddie-analytics.js?v=20261004-caddie";
@@ -402,16 +404,117 @@ export class FairwayApp {
     });
   }
 
-  async onShareCourse() {
+  sharePayload() {
     const course = this.selectedCourse;
-    if (!course?.id) return;
-    const result = await shareCourseLink({
+    if (!course?.id) return null;
+    return buildCourseShare({
       id: course.id,
       name: course.name,
       country: course.datasetCountry || course.country,
       state: course.datasetState || "",
     });
-    if (result.method === "copy") showShareCopied(document);
+  }
+
+  shareCardData() {
+    const forecast = this.getForecastState();
+    const day = forecast.dayScores?.[this.selectedDateKey] || {};
+    const dateLabel =
+      forecast.days?.find((item) => item.dateKey === this.selectedDateKey)?.dayLabel ||
+      this.selectedDateKey ||
+      "";
+    return {
+      courseName: this.selectedCourse?.name || "Golf course",
+      dateLabel,
+      teeTime: this.selectedTeeTime ? fmtTimeCourse(this.selectedTeeTime, forecast.tzOffset) : "",
+      score: forecast.verdict?.score,
+      bestWindow: day.bestWindowLabel || (day.bestTeeTime ? `Best window ${day.bestTeeTime}` : "Best window unavailable"),
+    };
+  }
+
+  canShareCardFiles() {
+    try {
+      if (typeof navigator === "undefined" || typeof navigator.share !== "function" || typeof navigator.canShare !== "function") {
+        return false;
+      }
+      const file = new File(["x"], "fairwayweather-score.png", { type: "image/png" });
+      return navigator.canShare({ files: [file] });
+    } catch {
+      return false;
+    }
+  }
+
+  async renderSharePreview(sizeKey = "post") {
+    const canvas = document.getElementById("fwShareCanvas");
+    if (!canvas) return null;
+    await waitForShareFonts();
+    drawScoreCard(canvas, this.shareCardData(), sizeKey);
+    return canvas;
+  }
+
+  async onShareCourse() {
+    const course = this.selectedCourse;
+    if (!course?.id) return;
+    const canShareFiles = this.canShareCardFiles();
+    openSheet("Share score", renderShareScoreSheet({ courseName: course.name, canShareFiles }), document.querySelector("[data-action='share-course']"));
+    let sizeKey = "post";
+    await this.renderSharePreview(sizeKey);
+
+    document.querySelectorAll("[data-share-size]").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        sizeKey = btn.getAttribute("data-share-size") === "story" ? "story" : "post";
+        document.querySelectorAll("[data-share-size]").forEach((other) => {
+          other.classList.toggle("is-selected", other === btn);
+          other.classList.toggle("fw-btn-secondary", other === btn);
+          other.classList.toggle("fw-btn-ghost", other !== btn);
+        });
+        await this.renderSharePreview(sizeKey);
+      });
+    });
+
+    const status = document.getElementById("fwShareStatus");
+    document.getElementById("fwShareDownload")?.addEventListener("click", async () => {
+      const canvas = await this.renderSharePreview(sizeKey);
+      if (!canvas) return;
+      const file = await canvasToPngFile(canvas, `fairwayweather-${sizeKey}.png`);
+      const href = URL.createObjectURL(file);
+      const link = document.createElement("a");
+      link.href = href;
+      link.download = file.name;
+      link.click();
+      URL.revokeObjectURL(href);
+      if (status) status.textContent = "Image downloaded.";
+    });
+
+    document.getElementById("fwShareCopy")?.addEventListener("click", async () => {
+      const result = await shareCourseLink(
+        {
+          id: course.id,
+          name: course.name,
+          country: course.datasetCountry || course.country,
+          state: course.datasetState || "",
+        },
+        { share: null }
+      );
+      if (status) status.textContent = result.method === "copy" ? "Link copied." : "Could not copy the link.";
+      if (result.method === "copy") showShareCopied(document);
+    });
+
+    document.getElementById("fwShareNative")?.addEventListener("click", async () => {
+      const canvas = await this.renderSharePreview(sizeKey);
+      const payload = this.sharePayload();
+      if (!canvas || !payload) return;
+      try {
+        const file = await canvasToPngFile(canvas, `fairwayweather-${sizeKey}.png`);
+        if (navigator.canShare?.({ files: [file] })) {
+          await navigator.share({ files: [file], title: payload.title, text: payload.text, url: payload.url });
+          if (status) status.textContent = "Shared.";
+          return;
+        }
+      } catch (err) {
+        if (err?.name === "AbortError") return;
+      }
+      if (status) status.textContent = "Sharing is unavailable. Download the image or copy the link.";
+    });
   }
 
   async selectCourse(courseOrId, { source = "search" } = {}) {
