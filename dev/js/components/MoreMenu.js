@@ -7,13 +7,23 @@ export function renderMoreMenu(items = []) {
   return `
     <nav class="fw-more-menu" aria-label="More">
       ${items
-        .map(
-          (item) => `
+        .map((item) => {
+          if (item.href) {
+            const external = item.external
+              ? ` target="_blank" rel="${esc(item.rel || "noopener")}"`
+              : "";
+            return `
+        <a class="fw-more-item" href="${esc(item.href)}"${external}>
+          <span class="fw-more-item-label">${esc(item.label)}</span>
+          <span class="fw-more-item-hint">${esc(item.hint || "")}</span>
+        </a>`;
+          }
+          return `
         <button type="button" class="fw-more-item" data-more-tab="${esc(item.id)}">
           <span class="fw-more-item-label">${esc(item.label)}</span>
           <span class="fw-more-item-hint">${esc(item.hint || "")}</span>
-        </button>`
-        )
+        </button>`;
+        })
         .join("")}
     </nav>`;
 }

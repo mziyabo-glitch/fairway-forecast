@@ -33,6 +33,7 @@ import { tabFromPath, syncHistory, wireHistory } from "./router.js?v=20261004-ca
 import { featureOn, isAdvancedDev } from "./features/gates.js?v=20261003-free";
 import { closeSheet, openSheet } from "./components/AppShell.js?v=20261006-free-caddies";
 import { renderMoreMenu } from "./components/MoreMenu.js";
+import { INSTAGRAM_URL } from "./components/SiteFooter.js";
 import { renderSoftGate, wireSoftGate } from "./components/SoftGate.js";
 import { renderExtendedOutlook } from "./components/ExtendedOutlook.js";
 import { loadRadarFoundation, renderRadarPanel } from "./components/RadarPanel.js";
@@ -1431,6 +1432,9 @@ export class FairwayApp {
         this.navigate(target === "wind" ? "caddie" : target);
       });
     });
+    document.querySelectorAll(".fw-more-item[href]").forEach((link) => {
+      link.addEventListener("click", () => closeSheet());
+    });
   }
 
   moreItems() {
@@ -1443,6 +1447,13 @@ export class FairwayApp {
       id: "settings",
       label: "Settings",
       hint: featureOn("golferPreferences") ? "Preferences, disclosure, and offline" : "Disclosure and offline",
+    });
+    items.push({
+      href: INSTAGRAM_URL,
+      label: "Follow @fairwayweather.golf on Instagram",
+      hint: "Opens Instagram in a new tab",
+      external: true,
+      rel: "noopener",
     });
     return items;
   }

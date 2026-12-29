@@ -1,0 +1,11 @@
+/** Site-wide trust links. Production and /dev share this footer. */
+
+export const INSTAGRAM_URL = "https://www.instagram.com/fairwayweather.golf";
+
+export function renderSiteFooter() {
+  return `
+    <footer class="fw-site-footer" aria-label="Site links">
+      <a class="fw-site-footer-link" href="${INSTAGRAM_URL}" target="_blank" rel="noopener">Follow @fairwayweather.golf on Instagram</a>
+      <p class="fw-site-footer-osm">Course data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors</p>
+    </footer>`;
+}

@@ -1,0 +1,42 @@
+import { describe, it } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { renderMoreMenu } from "../../dev/js/components/MoreMenu.js";
+import { INSTAGRAM_URL, renderSiteFooter } from "../../dev/js/components/SiteFooter.js";
+
+const root = new URL("../../", import.meta.url);
+const read = (path) => readFileSync(new URL(path, root), "utf8");
+
+describe("Instagram trust link", () => {
+  it("points at the public Instagram profile", () => {
+    assert.equal(INSTAGRAM_URL, "https://www.instagram.com/fairwayweather.golf");
+  });
+
+  it("renders the footer Instagram link with a new tab and noopener", () => {
+    const html = renderSiteFooter();
+    assert.match(html, /Follow @fairwayweather\.golf on Instagram/);
+    assert.match(html, /href="https:\/\/www\.instagram\.com\/fairwayweather\.golf"/);
+    assert.match(html, /target="_blank"/);
+    assert.match(html, /rel="noopener"/);
+  });
+
+  it("renders More menu links as anchors", () => {
+    const html = renderMoreMenu([
+      {
+        href: INSTAGRAM_URL,
+        label: "Follow @fairwayweather.golf on Instagram",
+        hint: "Opens Instagram in a new tab",
+        external: true,
+        rel: "noopener",
+      },
+    ]);
+    assert.match(html, /<a class="fw-more-item"/);
+    assert.match(html, /rel="noopener"/);
+    assert.doesNotMatch(html, /data-more-tab/);
+  });
+
+  it("keeps the Instagram link in the production app shell and More menu", () => {
+    assert.match(read("dev/js/components/AppShell.js"), /renderSiteFooter/);
+    assert.match(read("dev/js/app.js"), /fairwayweather\.golf/);
+  });
+});
