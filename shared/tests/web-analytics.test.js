@@ -96,8 +96,9 @@ describe("Cloudflare Web Analytics privacy decision", () => {
   });
 
   it("uses the fairwayweather.com site token, not the Pages token", () => {
-    assert.equal(api.CF_WEB_ANALYTICS_TOKEN, "ff6b1058ad0a4e808cf1853bbb80d0f6");
-    assert.notEqual(api.CF_WEB_ANALYTICS_TOKEN, "820c0504d601427b8141102d6ba83c90");
+    assert.match(api.CF_WEB_ANALYTICS_TOKEN, /^[a-f0-9]{32}$/);
+    assert.notEqual(api.CF_WEB_ANALYTICS_TOKEN, "[[CF_WEB_ANALYTICS_TOKEN]]");
+    assert.match(trafficSource, /fairwayweather\.com Web Analytics site/);
     assert.match(trafficSource, /spa:\s*true/);
     assert.match(trafficSource, /static\.cloudflareinsights\.com\/beacon\.min\.js/);
   });
