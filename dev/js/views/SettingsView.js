@@ -75,6 +75,11 @@ function preferencesSection(preferences) {
     </section>`;
 }
 
+function notificationLabel(mode) {
+  if (mode === "in_app_only") return "In-app only";
+  return "In-app only";
+}
+
 export function renderSettingsView({ notificationMode = "in_app_only", showPreferences = false, preferences = null } = {}) {
   const flags = Object.entries(devFeatures)
     .map(([key, value]) => `<li><span>${esc(key)}</span><span>${value ? "On" : "Off"}</span></li>`)
@@ -84,13 +89,13 @@ export function renderSettingsView({ notificationMode = "in_app_only", showPrefe
       <h1 class="fw-page-title">Settings</h1>
       ${showPreferences ? preferencesSection(preferences) : ""}
       <section class="fw-settings-block" aria-label="Affiliate disclosure">
-        <h2 class="fw-section-title">Affiliate disclosure</h2>
-        <p>FairwayWeather may later show one sponsored golf card below the forecast verdict, rain timeline, and tee selector. Sponsored cards are off in this preview, so nothing is rendered. If a partner link is enabled later, it will use <span class="fw-code">rel="sponsored noopener"</span>.</p>
-        <p class="fw-muted">Advertising slots are off. Ad scripts and sponsored offers remain disabled until approved and configured.</p>
+        <h2 class="fw-section-title">Partner links</h2>
+        <p>Shows partner links when a sponsored golf card is enabled. Those cards are off at the moment, so none are shown. If a partner link is added later, it will be marked as paid or sponsored.</p>
+        <p class="fw-muted">Advertising is off.</p>
       </section>
       <section class="fw-settings-block" aria-label="Notifications">
         <h2 class="fw-section-title">Notifications</h2>
-        <p>Delivery mode: ${esc(notificationMode)}. Push and email are not sent.</p>
+        <p>${esc(notificationLabel(notificationMode))}. Weather notes appear in the app. Push, email, and text messages are not sent.</p>
       </section>
       <section class="fw-settings-block" aria-label="Offline">
         <h2 class="fw-section-title">On this device</h2>
