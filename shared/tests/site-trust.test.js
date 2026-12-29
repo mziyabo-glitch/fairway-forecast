@@ -78,4 +78,32 @@ describe("About page", () => {
   });
 });
 
+describe("Privacy and terms", () => {
+  it("covers device storage, location, weather services, and paid links", () => {
+    const html = read("privacy/index.html");
+    assert.match(html, /local storage/);
+    assert.match(html, /Favourites, recent courses/);
+    assert.match(html, /Courses near me/);
+    assert.match(html, /OpenWeather/);
+    assert.match(html, /Open-Meteo/);
+    assert.match(html, /paid link or\s+sponsored/);
+    assert.match(html, /UK GDPR/);
+    assert.match(html, /hello@fairwayweather.com/);
+    assert.doesNotMatch(html, /Golf Society Hub/);
+    assert.doesNotMatch(html, /support@fairwayweather.com/);
+  });
+
+  it("adds a terms page and links both from the footer and More menu", () => {
+    const terms = read("terms/index.html");
+    assert.match(terms, /Terms of use/);
+    assert.match(terms, /Playability Score/);
+    const footer = renderSiteFooter();
+    assert.match(footer, /href="\/privacy\/"/);
+    assert.match(footer, /href="\/terms\/"/);
+    assert.match(read("dev/js/app.js"), /\/privacy\//);
+    assert.match(read("dev/js/app.js"), /\/terms\//);
+  });
+});
+
+
 

@@ -1465,6 +1465,16 @@ export class FairwayApp {
       label: "About / How it works",
       hint: "Playability Score, data sources, and who runs the site",
     });
+    items.push({
+      href: "/privacy/",
+      label: "Privacy",
+      hint: "Device storage, location, and weather services",
+    });
+    items.push({
+      href: "/terms/",
+      label: "Terms",
+      hint: "How to use FairwayWeather",
+    });
     return items;
   }
 
