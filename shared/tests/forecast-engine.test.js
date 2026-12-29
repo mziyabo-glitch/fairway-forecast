@@ -5,6 +5,7 @@ import {
   analyzeRainDuringRound,
   calculateDayScore,
   todayTeeNote,
+  bestWindowReason,
   getWindowData,
   isMaterialTeeShift,
   teeShiftMinutes,
@@ -228,6 +229,36 @@ describe("day score strip", () => {
     const ds = calculateDayScore(norm, date, "metric", 4, "gb");
     assert.ok(ds.bestScore >= 0);
     assert.ok(ds.bestTeeTime != null || ds.score > 0);
+  });
+
+  it("shows a best-window range when several tee times share the top score", () => {
+    const base = Date.UTC(2027, 5, 21) / 1000;
+    const norm = {
+      timezoneOffset: 0,
+      sunrise: base + 6 * 3600,
+      sunset: base + 20 * 3600,
+      hourly: Array.from({ length: 14 }, (_, i) =>
+        hourlyPoint({
+          dt: base + 7 * 3600 + i * 3600,
+          rain_mm: 0,
+          wind_speed: 2,
+          temp: 16,
+        })
+      ),
+    };
+    const date = new Date(Date.UTC(2027, 5, 21));
+    const ds = calculateDayScore(norm, date, "metric", 4, "gb");
+    assert.match(ds.bestWindowLabel, /–/);
+    assert.equal(ds.bestReason, "Driest and lightest wind");
+  });
+});
+
+describe("best window reason", () => {
+  it("uses plain words from the existing verdict metrics", () => {
+    assert.equal(
+      bestWindowReason({ metrics: { totalPrecipMm: 0, avgWind: 6, maxPrecipProb: 10 }, factors: [] }),
+      "Driest and lightest wind"
+    );
   });
 });
 

@@ -153,10 +153,11 @@ export function renderHomeView(state = {}) {
           <button type="button" class="fw-home-best-card" data-action="best-week">
             <span class="fw-home-best-line">
               ${esc(bestDay.dayLabel || "This week")}
-              ${bestDay.bestTeeTime ? ` · ${esc(bestDay.bestTeeTime)}` : ""}
+              ${bestDay.bestWindowLabel || bestDay.bestTeeTime ? ` · ${esc(bestDay.bestWindowLabel || bestDay.bestTeeTime)}` : ""}
               ${bestDay.score != null ? ` · ${esc(String(bestDay.score))}` : ""}
               ${bestDay.verdict ? ` · ${esc(bestDay.verdict)}` : ""}
             </span>
+            ${bestDay.bestReason ? `<span class="fw-home-best-reason">${esc(bestDay.bestReason)}</span>` : ""}
             <span class="fw-home-best-cta">Open recommended tee</span>
           </button>
         </section>`

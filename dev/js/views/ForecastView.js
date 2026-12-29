@@ -150,6 +150,11 @@ export function renderForecastView(state) {
         ${todayNote ? `<p class="fw-today-note" role="status">${esc(todayNote)}</p>` : ""}
         <h3 class="fw-round-date-label">Date</h3>
         <div id="fwDayStripMount">${dayStripHtml}</div>
+        ${
+          dayScores?.[selectedDateKey]?.bestReason
+            ? `<p class="fw-best-reason">${esc(dayScores[selectedDateKey].bestReason)}</p>`
+            : ""
+        }
         <div id="fwRoundMount">${roundHtml}</div>
       </section>
       <div class="fw-verdict-stack">

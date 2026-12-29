@@ -428,7 +428,11 @@ export class FairwayApp {
       dateLabel,
       teeTime: this.selectedTeeTime ? fmtTimeCourse(this.selectedTeeTime, forecast.tzOffset) : "",
       score: forecast.verdict?.score,
-      bestWindow: day.bestWindowLabel || (day.bestTeeTime ? `Best window ${day.bestTeeTime}` : "Best window unavailable"),
+      bestWindow: day.bestWindowLabel
+        ? `Best window ${day.bestWindowLabel}${day.bestReason ? ` · ${day.bestReason}` : ""}`
+        : day.bestTeeTime
+          ? `Best window ${day.bestTeeTime}`
+          : "Best window unavailable",
     };
   }
 

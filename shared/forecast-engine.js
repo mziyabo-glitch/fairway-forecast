@@ -697,6 +697,9 @@ export function calculateDayScore(norm, date, units = "metric", windowHours = 4,
   let bestScore = -1;
   let bestTeeTime = null;
   let bestWindow = null;
+  let bestVerdict = null;
+  let bestWindowStart = null;
+  let bestWindowEnd = null;
   let totalScore = 0;
   let scoredTimes = 0;
 
@@ -710,20 +713,46 @@ export function calculateDayScore(norm, date, units = "metric", windowHours = 4,
       bestScore = v.score;
       bestTeeTime = t;
       bestWindow = windowData;
+      bestVerdict = v;
+      bestWindowStart = t;
+      bestWindowEnd = t;
+    } else if (v.score === bestScore) {
+      bestWindowEnd = t;
     }
   }
 
-  if (!scoredTimes) return { score: null, bestScore: null, representativeScore: null, status: null, weatherIcon: "☁️", bestTeeTime: null, bestTeeTimeUnix: null };
+  if (!scoredTimes) return { score: null, bestScore: null, representativeScore: null, status: null, weatherIcon: "☁️", bestTeeTime: null, bestTeeTimeUnix: null, bestWindowLabel: null, bestReason: null };
   const representativeScore = Math.round(totalScore / scoredTimes);
+  const bestWindowLabel =
+    bestWindowStart && bestWindowEnd && bestWindowStart.label !== bestWindowEnd.label
+      ? `${bestWindowStart.label}–${bestWindowEnd.label}`
+      : bestTeeTime?.label ?? null;
   return {
     score: bestScore,
     bestScore,
     representativeScore,
     bestTeeTime: bestTeeTime?.label ?? null,
     bestTeeTimeUnix: bestTeeTime?.value ?? null,
+    bestWindowLabel,
+    bestReason: bestWindowReason(bestVerdict),
     status: scoreToStatus(bestScore),
     weatherIcon: pickRepresentativeIcon(bestWindow || []),
   };
+}
+
+export function bestWindowReason(verdict) {
+  if (!verdict) return "";
+  const rain = Number(verdict.metrics?.totalPrecipMm ?? verdict.totalRain ?? 0);
+  const wind = Number(verdict.metrics?.avgWind ?? verdict.avgWind ?? 0);
+  const pop = Number(verdict.metrics?.maxPrecipProb ?? verdict.maxPop ?? 0);
+  if (rain < 0.2 && pop < 30 && wind > 0 && wind < 12) return "Driest and lightest wind";
+  if (rain < 0.2 && pop < 30) return "Driest window of the day";
+  if (wind > 0 && wind < 12) return "Lightest wind of the day";
+  const factors = [...(verdict.factors || [])].sort((a, b) => (a.impact ?? 0) - (b.impact ?? 0));
+  if (factors[0]?.key === "rain") return "Least rain among the playable tee times";
+  if (factors[0]?.key === "wind") return "Least wind among the playable tee times";
+  if (factors[0]?.key === "temp") return "Most comfortable temperature of the day";
+  return "Best mix of rain, wind, and temperature";
 }
 
 function pickRepresentativeIcon(windowData) {
@@ -997,6 +1026,8 @@ export function getBestDayThisWeek(dayScores, days) {
         score: ds.bestScore,
         bestTeeTime: ds.bestTeeTime,
         bestTeeTimeUnix: ds.bestTeeTimeUnix ?? null,
+        bestWindowLabel: ds.bestWindowLabel ?? ds.bestTeeTime,
+        bestReason: ds.bestReason ?? "",
         verdict: scoreToVerdict(ds.bestScore),
         status: ds.status || scoreToStatus(ds.bestScore),
       };

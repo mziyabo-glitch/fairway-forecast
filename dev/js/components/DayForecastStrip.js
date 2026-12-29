@@ -16,7 +16,9 @@ export function renderDayForecastStrip(days, selectedDateKey, dayScores = {}) {
             const isActive = d.dateKey === selectedDateKey;
             const disabled = !d.hasValidTimes;
             const icon = ds.weatherIcon || "☁️";
-            const bestHint = ds.bestTeeTime ? `<span class="fw-day-best">Best ${esc(ds.bestTeeTime)}</span>` : "";
+            const bestHint = ds.bestWindowLabel || ds.bestTeeTime
+              ? `<span class="fw-day-best">Best ${esc(ds.bestWindowLabel || ds.bestTeeTime)}</span>`
+              : "";
             return `
               <button type="button" role="tab" aria-selected="${isActive}"
                 class="fw-day-chip ${isActive ? "is-active" : ""} ${disabled ? "is-disabled" : ""}"
