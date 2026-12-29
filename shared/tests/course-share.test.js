@@ -14,6 +14,8 @@ describe("course share links", () => {
     assert.equal(url.origin, "https://www.fairwayweather.com");
     assert.equal(url.pathname, "/forecast");
     assert.equal(url.searchParams.get("course"), "gb:static-12");
+    assert.equal(url.searchParams.get("utm_source"), "share");
+    assert.equal(url.searchParams.get("utm_medium"), "social");
     assert.equal(share.text, "Check tee-time weather at Aberfeldy Golf Club — FairwayWeather");
     assert.equal(share.title, "Aberfeldy Golf Club — FairwayWeather");
   });

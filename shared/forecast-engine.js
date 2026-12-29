@@ -697,33 +697,82 @@ export function calculateDayScore(norm, date, units = "metric", windowHours = 4,
   let bestScore = -1;
   let bestTeeTime = null;
   let bestWindow = null;
+  let bestVerdict = null;
+  let bestWindowStart = null;
+  let bestWindowEnd = null;
+  let runOpen = false;
   let totalScore = 0;
   let scoredTimes = 0;
+  const peers = [];
 
   for (const t of times) {
     const windowData = getWindowData(norm.hourly, t.value, windowHours);
     const v = computeGolfVerdict(windowData, norm.hourly, t.value, windowHours, units, countryCode);
-    if (!Number.isFinite(v.score)) continue;
+    if (!Number.isFinite(v.score)) {
+      runOpen = false;
+      continue;
+    }
     scoredTimes++;
     totalScore += v.score;
+    peers.push({
+      rain: Number(v.metrics?.totalPrecipMm ?? v.totalRain ?? 0),
+      wind: Number(v.metrics?.avgWind ?? v.avgWind ?? 0),
+      pop: Number(v.metrics?.maxPrecipProb ?? v.maxPop ?? 0),
+    });
     if (v.score > bestScore) {
       bestScore = v.score;
       bestTeeTime = t;
       bestWindow = windowData;
+      bestVerdict = v;
+      bestWindowStart = t;
+      bestWindowEnd = t;
+      runOpen = true;
+    } else if (v.score === bestScore && runOpen) {
+      bestWindowEnd = t;
+    } else {
+      runOpen = false;
     }
   }
 
-  if (!scoredTimes) return { score: null, bestScore: null, representativeScore: null, status: null, weatherIcon: "☁️", bestTeeTime: null, bestTeeTimeUnix: null };
+  if (!scoredTimes) return { score: null, bestScore: null, representativeScore: null, status: null, weatherIcon: "☁️", bestTeeTime: null, bestTeeTimeUnix: null, bestWindowLabel: null, bestReason: null };
   const representativeScore = Math.round(totalScore / scoredTimes);
+  const bestWindowLabel =
+    bestWindowStart && bestWindowEnd && bestWindowStart.label !== bestWindowEnd.label
+      ? `${bestWindowStart.label}–${bestWindowEnd.label}`
+      : bestTeeTime?.label ?? null;
   return {
     score: bestScore,
     bestScore,
     representativeScore,
     bestTeeTime: bestTeeTime?.label ?? null,
     bestTeeTimeUnix: bestTeeTime?.value ?? null,
+    bestWindowLabel,
+    bestReason: bestWindowReason(bestVerdict, peers),
     status: scoreToStatus(bestScore),
     weatherIcon: pickRepresentativeIcon(bestWindow || []),
   };
+}
+
+export function bestWindowReason(verdict, peers = []) {
+  if (!verdict) return "";
+  const rain = Number(verdict.metrics?.totalPrecipMm ?? verdict.totalRain ?? 0);
+  const wind = Number(verdict.metrics?.avgWind ?? verdict.avgWind ?? 0);
+  const pop = Number(verdict.metrics?.maxPrecipProb ?? verdict.maxPop ?? 0);
+  const others = Array.isArray(peers) ? peers : [];
+  const driest = others.length
+    ? others.every((peer) => rain <= peer.rain && pop <= peer.pop)
+    : rain < 0.2 && pop < 30;
+  const lightest = others.length
+    ? wind > 0 && others.every((peer) => wind <= peer.wind)
+    : wind > 0 && wind < 12;
+  if (driest && lightest) return others.length ? "Driest and lightest wind" : "Dry with light wind";
+  if (driest) return others.length ? "Driest window of the day" : "Dry during this window";
+  if (lightest) return others.length ? "Lightest wind of the day" : "Light wind during this window";
+  const factors = [...(verdict.factors || [])].sort((a, b) => (a.impact ?? 0) - (b.impact ?? 0));
+  if (factors[0]?.key === "rain") return others.length ? "Least rain among the playable tee times" : "Rain is the main factor in this window";
+  if (factors[0]?.key === "wind") return others.length ? "Least wind among the playable tee times" : "Wind is the main factor in this window";
+  if (factors[0]?.key === "temp") return "Temperature is the main factor in this window";
+  return "Best mix of rain, wind, and temperature";
 }
 
 function pickRepresentativeIcon(windowData) {
@@ -974,6 +1023,16 @@ export function getDefaultTeeTime(date, norm, windowHours) {
   return best.value;
 }
 
+export function todayTeeNote(dates, selectedDateKey) {
+  const today = dates?.[0];
+  if (!today || today.index !== 0 || today.hasValidTimes) return "";
+  const next = dates.find((day) => day.hasValidTimes);
+  if (!next) return "No more tee times today.";
+  if (selectedDateKey && selectedDateKey !== next.dateKey) return "No more tee times today.";
+  if (next.index === 1) return "No more tee times today, showing tomorrow";
+  return `No more tee times today, showing ${next.dayLabel}`;
+}
+
 export function getBestDayThisWeek(dayScores, days) {
   if (!days?.length) return null;
   let best = null;
@@ -987,6 +1046,8 @@ export function getBestDayThisWeek(dayScores, days) {
         score: ds.bestScore,
         bestTeeTime: ds.bestTeeTime,
         bestTeeTimeUnix: ds.bestTeeTimeUnix ?? null,
+        bestWindowLabel: ds.bestWindowLabel ?? ds.bestTeeTime,
+        bestReason: ds.bestReason ?? "",
         verdict: scoreToVerdict(ds.bestScore),
         status: ds.status || scoreToStatus(ds.bestScore),
       };

@@ -43,6 +43,7 @@ export function renderForecastView(state) {
     hourlyExpanded = false,
     roundSaved = false,
     teeAdjusted = null,
+    todayNote = "",
     weatherIcon = "🌤️",
     showSaveRound = true,
     roundLimitNote = "",
@@ -146,8 +147,14 @@ export function renderForecastView(state) {
       <section class="fw-round-setup" aria-label="Plan your round">
         <h2 class="fw-section-title">Plan your round</h2>
         <p class="fw-planning-intro">Set your date, tee time and round length.</p>
+        ${todayNote ? `<p class="fw-today-note" role="status">${esc(todayNote)}</p>` : ""}
         <h3 class="fw-round-date-label">Date</h3>
         <div id="fwDayStripMount">${dayStripHtml}</div>
+        ${
+          dayScores?.[selectedDateKey]?.bestReason
+            ? `<p class="fw-best-reason">${esc(dayScores[selectedDateKey].bestReason)}</p>`
+            : ""
+        }
         <div id="fwRoundMount">${roundHtml}</div>
       </section>
       <div class="fw-verdict-stack">

@@ -40,7 +40,9 @@ export function readCourseParam(search = "") {
 export function buildCourseShare({ id, name, country, state } = {}) {
   const courseName = String(name || "").trim() || "this course";
   const course = encodeCourseParam({ id, country, state });
-  const url = course ? `${SHARE_ORIGIN}/forecast?course=${encodeURIComponent(course)}` : "";
+  const url = course
+    ? `${SHARE_ORIGIN}/forecast?course=${encodeURIComponent(course)}&utm_source=share&utm_medium=social`
+    : "";
   return {
     url,
     title: `${courseName} — FairwayWeather`,

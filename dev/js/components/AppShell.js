@@ -1,4 +1,5 @@
 import { esc } from "../../../shared/utils.js";
+import { renderSiteFooter } from "./SiteFooter.js";
 
 function isDevPreview() {
   try {
@@ -32,6 +33,7 @@ export function renderAppShell(activeTab = "home") {
     <div class="fw-app">
       <header id="fwCourseHeaderMount" class="fw-course-header-mount" aria-live="polite"></header>
       <main id="fwMain" class="fw-main" tabindex="-1"></main>
+      ${renderSiteFooter()}
       <nav class="fw-bottom-nav" aria-label="Main navigation">
         ${NAV_ITEMS.map(
           (item) => `

@@ -16,12 +16,15 @@ export function renderDayForecastStrip(days, selectedDateKey, dayScores = {}) {
             const isActive = d.dateKey === selectedDateKey;
             const disabled = !d.hasValidTimes;
             const icon = ds.weatherIcon || "☁️";
-            const bestHint = ds.bestTeeTime ? `<span class="fw-day-best">Best ${esc(ds.bestTeeTime)}</span>` : "";
+            const bestHint = ds.bestWindowLabel || ds.bestTeeTime
+              ? `<span class="fw-day-best">Best ${esc(ds.bestWindowLabel || ds.bestTeeTime)}</span>`
+              : "";
             return `
               <button type="button" role="tab" aria-selected="${isActive}"
                 class="fw-day-chip ${isActive ? "is-active" : ""} ${disabled ? "is-disabled" : ""}"
                 data-date-key="${esc(d.dateKey)}" ${disabled ? "disabled" : ""}
-                aria-label="${esc(d.dayLabel)} score ${score}">
+                aria-label="${esc(d.dayLabel)} score ${score}${disabled ? ". No tee times left" : ""}"
+                ${disabled ? `title="No more tee times ${d.dayLabel === "Today" ? "today" : "on this day"}"` : ""}>
                 <span class="fw-day-chip-label">${esc(d.dayLabel)}</span>
                 <span class="fw-day-chip-icon" aria-hidden="true">${icon}</span>
                 <span class="fw-day-chip-score fw-status-text-${statusKey}">${esc(String(score))}</span>

@@ -33,6 +33,7 @@ import { tabFromPath, syncHistory, wireHistory } from "./router.js?v=20261004-ca
 import { featureOn, isAdvancedDev } from "./features/gates.js?v=20261003-free";
 import { closeSheet, openSheet } from "./components/AppShell.js?v=20261006-free-caddies";
 import { renderMoreMenu } from "./components/MoreMenu.js";
+import { CONTACT_MAILTO, INSTAGRAM_URL } from "./components/SiteFooter.js";
 import { renderSoftGate, wireSoftGate } from "./components/SoftGate.js";
 import { renderExtendedOutlook } from "./components/ExtendedOutlook.js";
 import { loadRadarFoundation, renderRadarPanel } from "./components/RadarPanel.js";
@@ -74,8 +75,10 @@ import {
   normalizeCourse,
   sameRoundPlan,
 } from "../../shared/persistence.js?v=20261002-share";
-import { encodeCourseParam, readCourseParam, shareCourseLink } from "../../shared/course-share.js?v=20261002-share";
+import { encodeCourseParam, readCourseParam, shareCourseLink, buildCourseShare } from "../../shared/course-share.js?v=20261002-share";
 import { showShareCopied } from "./components/ShareCourseButton.js?v=20261002-share";
+import { canvasToPngFile, drawScoreCard, waitForShareFonts } from "../../shared/score-card.js";
+import { renderShareScoreSheet } from "./components/ShareScoreSheet.js";
 import {
   fetchWeather,
   normalizeWeather,
@@ -93,12 +96,13 @@ import {
   findBetterTeeTime,
   findNearestValidTime,
   getDefaultTeeTime,
+  todayTeeNote,
   getBestDayThisWeek,
   getWindowData,
   summarizeCoursePlayability,
   isMaterialTeeShift,
 } from "../../shared/forecast-engine.js?v=20261005-round-flow";
-import { weatherIdToIcon, scoreToVerdict } from "../../shared/utils.js";
+import { weatherIdToIcon, scoreToVerdict, fmtTimeCourse } from "../../shared/utils.js";
 import { formatRadiusLabel } from "../../shared/geo.js";
 import { track, AnalyticsEvents } from "../../shared/analytics.js";
 import { noteShotCaddieOpened, trackShotCaddieEvent, ShotCaddieEvents } from "../../shared/shot-caddie-analytics.js?v=20261004-caddie";
@@ -236,7 +240,26 @@ export class FairwayApp {
 
     this.registerPwa();
 
-    root.innerHTML = renderAppShell(this.activeTab);
+    if (!document.getElementById("fwMain")) {
+      root.innerHTML = renderAppShell(this.activeTab);
+    }
+    if (!document.getElementById("fwSheet") || !document.getElementById("fwSheetBackdrop")) {
+      root.insertAdjacentHTML(
+        "beforeend",
+        `<div id="fwSheetBackdrop" class="fw-sheet-backdrop" hidden></div>
+        <div id="fwSheet" class="fw-sheet" role="dialog" aria-modal="true" aria-labelledby="fwSheetTitle" hidden>
+          <div class="fw-sheet-handle" aria-hidden="true"></div>
+          <div class="fw-sheet-header">
+            <h2 id="fwSheetTitle" class="fw-sheet-title"></h2>
+            <button type="button" id="fwSheetClose" class="fw-sheet-close" aria-label="Close dialog">×</button>
+          </div>
+          <div id="fwSheetBody" class="fw-sheet-body"></div>
+        </div>`
+      );
+    }
+    const bootCourseName = document.documentElement.getAttribute("data-boot-course-name");
+    const bootCourseEl = document.getElementById("fwBootCourseName");
+    if (bootCourseName && bootCourseEl) bootCourseEl.textContent = bootCourseName;
     wireSheet();
     document.getElementById("fwMoreBtn")?.addEventListener("click", () => this.openMore());
     wireBottomNav((tab) => this.navigate(tab));
@@ -284,7 +307,14 @@ export class FairwayApp {
       this.activeTab = "home";
     }
 
+    const earlySearch = document.getElementById("fwCourseSearch")?.value?.trim();
+    if (earlySearch) {
+      this.searchQuery = earlySearch;
+      this.searchResults = this.courseService.search(earlySearch);
+    }
+
     this.render();
+    document.documentElement.removeAttribute("data-home-boot");
     this.maybeTrackHome();
     this.loadFavouriteSummaries();
     if (this.activeTab === "rounds") this.loadRoundSummaries();
@@ -401,16 +431,182 @@ export class FairwayApp {
     });
   }
 
-  async onShareCourse() {
+  sharePayload() {
     const course = this.selectedCourse;
-    if (!course?.id) return;
-    const result = await shareCourseLink({
+    if (!course?.id) return null;
+    return buildCourseShare({
       id: course.id,
       name: course.name,
       country: course.datasetCountry || course.country,
       state: course.datasetState || "",
     });
-    if (result.method === "copy") showShareCopied(document);
+  }
+
+  shareCardData() {
+    const forecast = this.getForecastState();
+    const day = forecast.dayScores?.[this.selectedDateKey] || {};
+    const dateLabel =
+      forecast.days?.find((item) => item.dateKey === this.selectedDateKey)?.dayLabel ||
+      this.selectedDateKey ||
+      "";
+    return {
+      courseName: this.selectedCourse?.name || "Golf course",
+      dateLabel,
+      teeTime: this.selectedTeeTime ? fmtTimeCourse(this.selectedTeeTime, forecast.tzOffset) : "",
+      score: forecast.verdict?.score,
+      bestWindow: day.bestWindowLabel
+        ? `Best window ${day.bestWindowLabel}${day.bestReason ? ` · ${day.bestReason}` : ""}`
+        : day.bestTeeTime
+          ? `Best window ${day.bestTeeTime}`
+          : "Best window unavailable",
+    };
+  }
+
+  canShareCardFiles() {
+    try {
+      if (typeof navigator === "undefined" || typeof navigator.share !== "function" || typeof navigator.canShare !== "function") {
+        return false;
+      }
+      const file = new File(["x"], "fairwayweather-score.png", { type: "image/png" });
+      const payload = this.sharePayload();
+      return Boolean(
+        navigator.canShare({ files: [file], title: payload?.title, text: payload?.text, url: payload?.url }) ||
+          navigator.canShare({ files: [file] })
+      );
+    } catch {
+      return false;
+    }
+  }
+
+  shareDataForFile(file) {
+    const payload = this.sharePayload();
+    if (!file || !payload) return null;
+    const full = { files: [file], title: payload.title, text: payload.text, url: payload.url };
+    try {
+      if (navigator.canShare?.(full)) return full;
+      if (navigator.canShare?.({ files: [file] })) return { files: [file] };
+    } catch {
+      return null;
+    }
+    return null;
+  }
+
+  async renderSharePreview(sizeKey = "post", canvas = document.getElementById("fwShareCanvas")) {
+    if (!canvas) return null;
+    await waitForShareFonts();
+    drawScoreCard(canvas, this.shareCardData(), sizeKey);
+    return canvas;
+  }
+
+  async onShareCourse() {
+    const course = this.selectedCourse;
+    if (!course?.id) return;
+    this.shareOpenId = (this.shareOpenId || 0) + 1;
+    const openId = this.shareOpenId;
+    const canShareFiles = this.canShareCardFiles();
+    openSheet("Share score", renderShareScoreSheet({ courseName: course.name, canShareFiles }), document.querySelector("[data-action='share-course']"));
+    let sizeKey = "post";
+    let shareFile = null;
+    let prepareSeq = 0;
+    let prepareQueue = Promise.resolve();
+    const nativeBtn = document.getElementById("fwShareNative");
+    const downloadBtn = document.getElementById("fwShareDownload");
+    const status = document.getElementById("fwShareStatus");
+    if (nativeBtn) nativeBtn.disabled = true;
+    if (downloadBtn) downloadBtn.disabled = true;
+
+    const prepare = () => {
+      const seq = ++prepareSeq;
+      const requestedSize = sizeKey;
+      shareFile = null;
+      if (nativeBtn) nativeBtn.disabled = true;
+      if (downloadBtn) downloadBtn.disabled = true;
+      prepareQueue = prepareQueue.catch(() => {}).then(async () => {
+        if (openId !== this.shareOpenId || seq !== prepareSeq) return null;
+        const canvas = document.createElement("canvas");
+        await this.renderSharePreview(requestedSize, canvas);
+        if (openId !== this.shareOpenId || seq !== prepareSeq) return null;
+        const preview = document.getElementById("fwShareCanvas");
+        if (preview) {
+          preview.width = canvas.width;
+          preview.height = canvas.height;
+          preview.getContext("2d")?.drawImage(canvas, 0, 0);
+        }
+        const file = await canvasToPngFile(canvas, `fairwayweather-${requestedSize}.png`);
+        if (openId !== this.shareOpenId || seq !== prepareSeq) return null;
+        shareFile = file;
+        if (nativeBtn) nativeBtn.disabled = false;
+        if (downloadBtn) downloadBtn.disabled = false;
+        return file;
+      });
+      return prepareQueue;
+    };
+
+    document.querySelectorAll("[data-share-size]").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        if (openId !== this.shareOpenId) return;
+        sizeKey = btn.getAttribute("data-share-size") === "story" ? "story" : "post";
+        document.querySelectorAll("[data-share-size]").forEach((other) => {
+          other.classList.toggle("is-selected", other === btn);
+          other.classList.toggle("fw-btn-secondary", other === btn);
+          other.classList.toggle("fw-btn-ghost", other !== btn);
+        });
+        await prepare();
+      });
+    });
+
+    downloadBtn?.addEventListener("click", async () => {
+      if (openId !== this.shareOpenId) return;
+      const file = shareFile || (await prepareQueue);
+      if (!file) {
+        if (status) status.textContent = "Could not create the image.";
+        return;
+      }
+      const href = URL.createObjectURL(file);
+      const link = document.createElement("a");
+      link.href = href;
+      link.download = file.name;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      window.setTimeout(() => URL.revokeObjectURL(href), 1500);
+      if (status) status.textContent = "Image downloaded.";
+    });
+
+    document.getElementById("fwShareCopy")?.addEventListener("click", async () => {
+      if (openId !== this.shareOpenId) return;
+      const result = await shareCourseLink(
+        {
+          id: course.id,
+          name: course.name,
+          country: course.datasetCountry || course.country,
+          state: course.datasetState || "",
+        },
+        { share: null }
+      );
+      if (status) status.textContent = result.method === "copy" ? "Link copied." : "Could not copy the link.";
+      if (result.method === "copy") showShareCopied(document);
+    });
+
+    nativeBtn?.addEventListener("click", () => {
+      if (openId !== this.shareOpenId) return;
+      const data = this.shareDataForFile(shareFile);
+      if (!data) {
+        if (status) status.textContent = "Sharing is unavailable. Download the image or copy the link.";
+        return;
+      }
+      navigator.share(data).then(
+        () => {
+          if (status) status.textContent = "Shared.";
+        },
+        (err) => {
+          if (err?.name === "AbortError") return;
+          if (status) status.textContent = "Sharing is unavailable. Download the image or copy the link.";
+        }
+      );
+    });
+
+    await prepare();
   }
 
   async selectCourse(courseOrId, { source = "search" } = {}) {
@@ -537,7 +733,10 @@ export class FairwayApp {
         this.selectedTeeTime = requested;
         if (restoringRound) this.teeAdjusted = null;
       } else if (teeTimes.length) {
-        const nearest = findNearestValidTime(teeTimes, requested, tzOffset);
+        const useNextToday = dateInfo.index === 0 && !requested;
+        const nearest = useNextToday
+          ? getDefaultTeeTime(dateInfo.date, this.norm, windowHours)
+          : findNearestValidTime(teeTimes, requested, tzOffset);
         this.selectedTeeTime = nearest;
         if (restoringRound) {
           const material = isMaterialTeeShift(requested, nearest, tzOffset);
@@ -668,6 +867,7 @@ export class FairwayApp {
       hourlyExpanded: this.hourlyExpanded,
       roundSaved: this.roundJustSaved,
       teeAdjusted: this.teeAdjusted,
+      todayNote: todayTeeNote(dates, this.selectedDateKey),
       isFavourite: this.persistence.isFavourite(this.selectedCourse),
       weatherIcon: weatherIdToIcon(
         this.norm?.hourly?.find((h) => h.dt >= (this.selectedTeeTime || 0))?.weather?.[0]?.id ??
@@ -701,6 +901,7 @@ export class FairwayApp {
       weatherIcon: weatherIdToIcon(currentId),
       distanceUnits: this.distanceUnits(),
       showFavourites: featureOn("favouriteCourses"),
+      hasFavourite: this.persistence.getFavourites().length > 0,
     };
   }
 
@@ -1431,18 +1632,48 @@ export class FairwayApp {
         this.navigate(target === "wind" ? "caddie" : target);
       });
     });
+    document.querySelectorAll(".fw-more-item[href]").forEach((link) => {
+      link.addEventListener("click", () => closeSheet());
+    });
   }
 
   moreItems() {
     const items = [];
     items.push({ id: "caddie", label: "Caddies", hint: "Shot and wind tools" });
-    if (featureOn("weatherAlerts")) items.push({ id: "alerts", label: "Alerts", hint: "In-app weather changes" });
+    if (featureOn("weatherAlerts")) items.push({ id: "alerts", label: "Alerts", hint: "In-app notes when a saved round's weather changes" });
     if (featureOn("societyWeather")) items.push({ id: "society", label: "Society", hint: "Score a run of tee times" });
 
     items.push({
       id: "settings",
       label: "Settings",
       hint: featureOn("golferPreferences") ? "Preferences, disclosure, and offline" : "Disclosure and offline",
+    });
+    items.push({
+      href: INSTAGRAM_URL,
+      label: "Follow @fairwayweather.golf on Instagram",
+      hint: "Opens Instagram in a new tab",
+      external: true,
+      rel: "noopener",
+    });
+    items.push({
+      href: CONTACT_MAILTO,
+      label: "Contact us",
+      hint: "Email hello@fairwayweather.com",
+    });
+    items.push({
+      href: "/about/",
+      label: "About / How it works",
+      hint: "Playability Score, data sources, and who runs the site",
+    });
+    items.push({
+      href: "/privacy/",
+      label: "Privacy",
+      hint: "Device storage, location, and weather services",
+    });
+    items.push({
+      href: "/terms/",
+      label: "Terms",
+      hint: "How to use FairwayWeather",
     });
     return items;
   }
