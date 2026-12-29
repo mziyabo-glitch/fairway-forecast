@@ -18,7 +18,7 @@ export function renderCourseHeader(course, { onChange, isFavourite = false, show
           <p class="fw-shell-wordmark">${renderWordmark()}</p>
           ${
             course
-              ? `<h1 class="fw-course-name">${esc(course.name)}</h1>
+              ? `<h1 class="fw-course-name" title="${esc(course.name)}">${esc(course.name)}</h1>
                  <p class="fw-course-location">${esc(location)}</p>`
               : ""
           }

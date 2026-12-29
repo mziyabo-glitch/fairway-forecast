@@ -65,8 +65,30 @@
 }
 
 @media (max-width: 430px) {
+  .fw-course-header--has-course {
+    flex-wrap: wrap;
+    align-items: flex-start;
+  }
+
+  .fw-course-header--has-course .fw-course-header-identity {
+    flex: 1 1 100%;
+  }
+
+  .fw-course-header--has-course .fw-course-header-actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+
   .fw-course-header--has-course .fw-shell-wordmark {
     display: none;
+  }
+
+  .fw-course-header--has-course .fw-course-name {
+    white-space: normal;
+    overflow: visible;
+    text-overflow: unset;
+    display: block;
+    -webkit-line-clamp: unset;
   }
 
   .fw-course-header-actions .fw-header-action-label,
@@ -1226,6 +1248,12 @@
 .fw-share-size .fw-btn,
 .fw-share-actions .fw-btn {
   flex: 1 1 140px;
+}
+
+.fw-share-size .is-selected {
+  border-color: var(--brand);
+  background: var(--brand-soft);
+  color: var(--brand-ink);
 }
 
 .fw-share-size span {
