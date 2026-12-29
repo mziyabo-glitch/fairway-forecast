@@ -4,6 +4,7 @@ import {
   computeGolfVerdict,
   analyzeRainDuringRound,
   calculateDayScore,
+  todayTeeNote,
   getWindowData,
   isMaterialTeeShift,
   teeShiftMinutes,
@@ -227,6 +228,26 @@ describe("day score strip", () => {
     const ds = calculateDayScore(norm, date, "metric", 4, "gb");
     assert.ok(ds.bestScore >= 0);
     assert.ok(ds.bestTeeTime != null || ds.score > 0);
+  });
+});
+
+describe("today tee note", () => {
+  it("explains when today has no remaining tee times", () => {
+    const note = todayTeeNote(
+      [
+        { index: 0, dateKey: "2026-12-29", dayLabel: "Today", hasValidTimes: false },
+        { index: 1, dateKey: "2026-12-30", dayLabel: "Tomorrow", hasValidTimes: true },
+      ],
+      "2026-12-30"
+    );
+    assert.equal(note, "No more tee times today, showing tomorrow");
+  });
+
+  it("stays quiet when today still has tee times", () => {
+    assert.equal(
+      todayTeeNote([{ index: 0, dateKey: "2026-12-29", dayLabel: "Today", hasValidTimes: true }], "2026-12-29"),
+      ""
+    );
   });
 });
 

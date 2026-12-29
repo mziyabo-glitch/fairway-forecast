@@ -974,6 +974,16 @@ export function getDefaultTeeTime(date, norm, windowHours) {
   return best.value;
 }
 
+export function todayTeeNote(dates, selectedDateKey) {
+  const today = dates?.[0];
+  if (!today || today.index !== 0 || today.hasValidTimes) return "";
+  const next = dates.find((day) => day.hasValidTimes);
+  if (!next) return "No more tee times today.";
+  if (selectedDateKey && selectedDateKey !== next.dateKey) return "No more tee times today.";
+  if (next.index === 1) return "No more tee times today, showing tomorrow";
+  return `No more tee times today, showing ${next.dayLabel}`;
+}
+
 export function getBestDayThisWeek(dayScores, days) {
   if (!days?.length) return null;
   let best = null;

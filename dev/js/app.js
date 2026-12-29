@@ -96,6 +96,7 @@ import {
   findBetterTeeTime,
   findNearestValidTime,
   getDefaultTeeTime,
+  todayTeeNote,
   getBestDayThisWeek,
   getWindowData,
   summarizeCoursePlayability,
@@ -641,7 +642,10 @@ export class FairwayApp {
         this.selectedTeeTime = requested;
         if (restoringRound) this.teeAdjusted = null;
       } else if (teeTimes.length) {
-        const nearest = findNearestValidTime(teeTimes, requested, tzOffset);
+        const useNextToday = dateInfo.index === 0 && !requested;
+        const nearest = useNextToday
+          ? getDefaultTeeTime(dateInfo.date, this.norm, windowHours)
+          : findNearestValidTime(teeTimes, requested, tzOffset);
         this.selectedTeeTime = nearest;
         if (restoringRound) {
           const material = isMaterialTeeShift(requested, nearest, tzOffset);
@@ -772,6 +776,7 @@ export class FairwayApp {
       hourlyExpanded: this.hourlyExpanded,
       roundSaved: this.roundJustSaved,
       teeAdjusted: this.teeAdjusted,
+      todayNote: todayTeeNote(dates, this.selectedDateKey),
       isFavourite: this.persistence.isFavourite(this.selectedCourse),
       weatherIcon: weatherIdToIcon(
         this.norm?.hourly?.find((h) => h.dt >= (this.selectedTeeTime || 0))?.weather?.[0]?.id ??
