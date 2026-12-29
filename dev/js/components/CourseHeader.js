@@ -31,10 +31,16 @@ export function renderCourseHeader(course, { onChange, isFavourite = false, show
         ${course ? renderShareButton(course) : ""}
         ${
           course && onChange
-            ? `<button type="button" class="fw-btn-text" id="fwChangeCourse">Change</button>`
+            ? `<button type="button" class="fw-btn-text fw-header-icon-btn" id="fwChangeCourse" aria-label="Change course">
+                <i data-lucide="refresh-cw" aria-hidden="true"></i>
+                <span class="fw-header-action-label">Change</span>
+              </button>`
             : ""
         }
-        ${showMore ? `<button type="button" class="fw-btn-text fw-more-btn" id="fwMoreBtn" aria-haspopup="dialog">More</button>` : ""}
+        ${showMore ? `<button type="button" class="fw-btn-text fw-more-btn fw-header-icon-btn" id="fwMoreBtn" aria-haspopup="dialog" aria-label="More">
+                <i data-lucide="ellipsis" aria-hidden="true"></i>
+                <span class="fw-header-action-label">More</span>
+              </button>` : ""}
       </div>`
           : ""
       }

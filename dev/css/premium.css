@@ -49,6 +49,43 @@
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.fw-header-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.fw-header-icon-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+@media (max-width: 430px) {
+  .fw-course-header--has-course .fw-shell-wordmark {
+    display: none;
+  }
+
+  .fw-course-header-actions .fw-header-action-label,
+  .fw-course-header-actions .fw-share-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+
+  .fw-course-header-actions .fw-btn-text,
+  .fw-course-header-actions .fw-share-btn,
+  .fw-course-header-actions .fw-header-icon-btn {
+    position: relative;
+    width: 44px;
+    min-width: 44px;
+    padding: 0;
+  }
 }
 
 .fw-brand-intro {
