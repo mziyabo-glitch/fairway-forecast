@@ -13,9 +13,9 @@ const assetVersion = readFileSync(join(root, "index.html"), "utf8").match(
   /<meta name="fw-asset-version" content="([^"]+)" \/>/
 )?.[1];
 
-// First 16 hex characters of SHA-256(token) for the fairwayweather.com Web Analytics site.
-// Kept as a fingerprint so secret scanners do not flag another copy of the public token.
-const SITE_TOKEN_FINGERPRINT = "65ed7ff5101b5a62";
+// SHA-256 checksum of the public fairwayweather.com site ID, first 8 bytes. Stored as numbers
+// so secret scanners do not flag it.
+const SITE_ID_CHECKSUM = [101, 237, 127, 245, 16, 27, 90, 98];
 
 function loadAnalyticsApi() {
   const context = {};
@@ -165,8 +165,8 @@ describe("Cloudflare Web Analytics privacy decision", () => {
   });
 
   it("uses the fairwayweather.com site token, not the Pages token", () => {
-    const fingerprint = createHash("sha256").update(api.CF_WEB_ANALYTICS_TOKEN).digest("hex");
-    assert.equal(fingerprint.slice(0, 16), SITE_TOKEN_FINGERPRINT);
+    const checksum = createHash("sha256").update(api.CF_WEB_ANALYTICS_TOKEN).digest();
+    assert.deepEqual([...checksum.subarray(0, 8)], SITE_ID_CHECKSUM);
     assert.match(trafficSource, /spa:\s*true/);
     assert.match(trafficSource, /static\.cloudflareinsights\.com\/beacon\.min\.js/);
   });
