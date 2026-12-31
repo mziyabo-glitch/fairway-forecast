@@ -1,7 +1,7 @@
 import { describe, it, afterEach } from "node:test";
 import assert from "node:assert/strict";
-import { hasOwnerAccess, restoreOwnerSession, signOutOwner } from "../../dev/js/auth/owner-session.js?v=20261231-analytics-1";
-import { canAccess, setEntitlementTier } from "../../dev/js/entitlements/entitlements.js?v=20261231-analytics-1";
+import { hasOwnerAccess, restoreOwnerSession, signOutOwner } from "../../dev/js/auth/owner-session.js?v=20261231-analytics-2";
+import { canAccess, setEntitlementTier } from "../../dev/js/entitlements/entitlements.js?v=20261231-analytics-2";
 
 const originalFetch = globalThis.fetch;
 const originalWindow = globalThis.window;

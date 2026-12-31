@@ -21,8 +21,9 @@ The `/dev` folder contains a standalone version of Fairway Forecast that uses **
 ### Cloudflare Web Analytics
 
 - **Single source:** `/traffic.js` loads the beacon on `www.fairwayweather.com` and `fairwayweather.com`, and not at all under Do Not Track or Global Privacy Control. Do not paste a second snippet into any page.
-- **Dashboard setting it depends on:** Web Analytics > fairwayweather.com > Manage site must be **Enable with JS Snippet installation**. Automatic setup would inject a beacon that ignores DNT/GPC.
-- **If data stops:** check Rules > Overview for a Configuration Rule with **Disable Real User Monitoring (RUM)**. One was added on 29 September 2026 and collection stopped that day. In browser dev tools, a POST to `cloudflareinsights.com/cdn-cgi/rum` should return 204; a rejected site shows as a 404 with a CORS error.
+- **Endpoint:** the loader sets `send.to` to `https://cloudflareinsights.com/cdn-cgi/rum`. A zone-injected beacon that sets `version` posts to the page's own `/cdn-cgi/rum`, which 404s on GitHub Pages; `traffic.js` removes that injected script before it runs.
+- **Dashboard:** Web Analytics > fairwayweather.com > Manage site should stay on **Enable with JS Snippet installation**. Rules > Overview must not enable **Disable Real User Monitoring (RUM)**. If the zone still injects a beacon at the end of HTML, that is OK — `/traffic.js` replaces it — but turning injection off reduces wasted same-origin 404s before our defer script runs.
+- **Do not** put the pages.dev Web Analytics token on `www`; that host is rejected for that site.
 - **Limits:** Cloudflare records the referrer host but not query strings, so `utm_*` values never appear.
 - Ad blockers may prevent events, and data can take up to about 30 minutes to appear.
 

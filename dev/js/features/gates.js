@@ -1,4 +1,4 @@
-import { isDevFeatureEnabled } from "../config/devFeatures.js?v=20261231-analytics-1";
+import { isDevFeatureEnabled } from "../config/devFeatures.js?v=20261231-analytics-2";
 
 /**
  * The rebuilt app powers both /dev and production.

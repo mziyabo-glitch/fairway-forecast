@@ -1,8 +1,8 @@
-import { esc } from "../../../shared/utils.js?v=20261231-analytics-1";
-import { displayCarry } from "../../../shared/shot-clubs.js?v=20261231-analytics-1";
-import { recommendShot } from "../../../shared/shot-recommendation.js?v=20261231-analytics-1";
-import { cardinal } from "../../../shared/wind-caddie.js?v=20261231-analytics-1";
-import { renderShotWindDialMarkup } from "../shot-wind-dial.js?v=20261231-analytics-1";
+import { esc } from "../../../shared/utils.js?v=20261231-analytics-2";
+import { displayCarry } from "../../../shared/shot-clubs.js?v=20261231-analytics-2";
+import { recommendShot } from "../../../shared/shot-recommendation.js?v=20261231-analytics-2";
+import { cardinal } from "../../../shared/wind-caddie.js?v=20261231-analytics-2";
+import { renderShotWindDialMarkup } from "../shot-wind-dial.js?v=20261231-analytics-2";
 
 const WIND_OPTIONS = [
   ["head", "Headwind"],

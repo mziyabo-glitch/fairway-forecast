@@ -1,22 +1,22 @@
-import { renderDayForecastStrip, wireDayForecastStrip } from "../components/DayForecastStrip.js?v=20261231-analytics-1";
+import { renderDayForecastStrip, wireDayForecastStrip } from "../components/DayForecastStrip.js?v=20261231-analytics-2";
 import {
   renderGolfVerdictHero,
   renderVerdictHeroSkeleton,
   wireGolfVerdictHero,
-} from "../components/GolfVerdictHero.js?v=20261231-analytics-1";
-import { renderRoundSelector, wireRoundSelector } from "../components/RoundSelector.js?v=20261231-analytics-1";
-import { renderRainTimeline, renderRainTimelineSkeleton } from "../components/RainTimeline.js?v=20261231-analytics-1";
-import { renderWeatherImpactCards } from "../components/WeatherImpactCard.js?v=20261231-analytics-1";
+} from "../components/GolfVerdictHero.js?v=20261231-analytics-2";
+import { renderRoundSelector, wireRoundSelector } from "../components/RoundSelector.js?v=20261231-analytics-2";
+import { renderRainTimeline, renderRainTimelineSkeleton } from "../components/RainTimeline.js?v=20261231-analytics-2";
+import { renderWeatherImpactCards } from "../components/WeatherImpactCard.js?v=20261231-analytics-2";
 import {
   renderBestTeeTimeCard,
   renderScoreExplanationBody,
   wireBestTeeTimeCard,
-} from "../components/ScoreExplanation.js?v=20261231-analytics-1";
-import { renderHourlyForecast, wireHourlyForecast } from "../components/HourlyForecast.js?v=20261231-analytics-1";
-import { renderPremiumLocks, wirePremiumLocks } from "../components/PremiumLock.js?v=20261231-analytics-1";
-import { openSheet } from "../components/AppShell.js?v=20261231-analytics-1";
-import { esc, fmtTimeCourse } from "../../../shared/utils.js?v=20261231-analytics-1";
-import { wireEveningPractice } from "../components/EveningPractice.js?v=20261231-analytics-1";
+} from "../components/ScoreExplanation.js?v=20261231-analytics-2";
+import { renderHourlyForecast, wireHourlyForecast } from "../components/HourlyForecast.js?v=20261231-analytics-2";
+import { renderPremiumLocks, wirePremiumLocks } from "../components/PremiumLock.js?v=20261231-analytics-2";
+import { openSheet } from "../components/AppShell.js?v=20261231-analytics-2";
+import { esc, fmtTimeCourse } from "../../../shared/utils.js?v=20261231-analytics-2";
+import { wireEveningPractice } from "../components/EveningPractice.js?v=20261231-analytics-2";
 
 export function renderForecastView(state) {
   const {

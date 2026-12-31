@@ -31,18 +31,60 @@ function runPage({
   navigator = {},
   windowProps = {},
   readyState = "interactive",
-  existingBeacon = false,
+  injectedBeacons = [],
 } = {}) {
   const beacons = [];
+  const removed = [];
   const loadHandlers = [];
+  const scripts = injectedBeacons.map((beacon) => {
+    const node = {
+      src: beacon.src || "https://static.cloudflareinsights.com/beacon.min.js/injected",
+      type: "module",
+      attributes: {
+        "data-cf-beacon": JSON.stringify(
+          beacon.config || { version: "2024.11.0", token: "injected" }
+        ),
+      },
+      getAttribute(name) {
+        return this.attributes[name];
+      },
+      remove() {
+        removed.push(this);
+        const index = scripts.indexOf(this);
+        if (index >= 0) scripts.splice(index, 1);
+      },
+    };
+    return node;
+  });
   const document = {
     readyState,
-    querySelector: () => (existingBeacon || beacons.length ? {} : null),
+    querySelector(selector) {
+      return this.querySelectorAll(selector)[0] || null;
+    },
+    querySelectorAll(selector) {
+      if (!/data-cf-beacon|cloudflareinsights/.test(selector)) return [];
+      return scripts.filter(
+        (script) =>
+          script.getAttribute("data-cf-beacon") || /cloudflareinsights/.test(script.src || "")
+      );
+    },
     createElement: () => {
       const attributes = {};
-      return { attributes, setAttribute: (name, value) => (attributes[name] = value) };
+      return {
+        attributes,
+        setAttribute: (name, value) => (attributes[name] = value),
+        remove() {
+          const index = scripts.indexOf(this);
+          if (index >= 0) scripts.splice(index, 1);
+        },
+      };
     },
-    head: { appendChild: (script) => beacons.push(script) },
+    head: {
+      appendChild(script) {
+        scripts.push(script);
+        beacons.push(script);
+      },
+    },
   };
   const context = {
     ...windowProps,
@@ -51,10 +93,15 @@ function runPage({
     location: { hostname },
     addEventListener: (type, handler) => type === "load" && loadHandlers.push(handler),
   };
+  if (injectedBeacons.length) {
+    context.__cfBeacon = { version: "2024.11.0", token: "injected" };
+  }
   context.window = context;
   vm.runInNewContext(trafficSource, context);
   return {
     beacons,
+    removed,
+    context,
     fireLoad() {
       document.readyState = "complete";
       loadHandlers.splice(0).forEach((handler) => handler());
@@ -169,6 +216,8 @@ describe("Cloudflare Web Analytics privacy decision", () => {
     assert.deepEqual([...checksum.subarray(0, 8)], SITE_ID_CHECKSUM);
     assert.match(trafficSource, /spa:\s*true/);
     assert.match(trafficSource, /static\.cloudflareinsights\.com\/beacon\.min\.js/);
+    assert.match(trafficSource, /cloudflareinsights\.com\/cdn-cgi\/rum/);
+    assert.notEqual(api.CF_WEB_ANALYTICS_TOKEN, "820c0504d601427b8141102d6ba83c90");
   });
 });
 
@@ -184,6 +233,7 @@ describe("Cloudflare Web Analytics beacon on a page load", () => {
     assert.deepEqual(JSON.parse(beacon.attributes["data-cf-beacon"]), {
       token: loadAnalyticsApi().CF_WEB_ANALYTICS_TOKEN,
       spa: true,
+      send: { to: "https://cloudflareinsights.com/cdn-cgi/rum" },
     });
   });
 
@@ -204,8 +254,36 @@ describe("Cloudflare Web Analytics beacon on a page load", () => {
     }
   });
 
-  it("does not add a second beacon next to an existing one", () => {
-    const page = runPage({ existingBeacon: true });
+  it("forces RUM posts to cloudflareinsights.com, not the page origin", () => {
+    const api = loadAnalyticsApi();
+    assert.equal(api.RUM_ENDPOINT, "https://cloudflareinsights.com/cdn-cgi/rum");
+    assert.equal(api.beaconConfig().send.to, api.RUM_ENDPOINT);
+  });
+
+  it("removes an edge-injected beacon and replaces it with the cookieless loader", () => {
+    const page = runPage({
+      injectedBeacons: [
+        {
+          src: "https://static.cloudflareinsights.com/beacon.min.js/v-injected",
+          config: { version: "2024.11.0", token: "injected", spa: 2 },
+        },
+      ],
+    });
+    assert.equal(page.removed.length, 1, "defer traffic.js must strip the injected module before it runs");
+    assert.equal(page.context.__cfBeacon, undefined);
+    page.fireLoad();
+    assert.equal(page.beacons.length, 1);
+    assert.deepEqual(JSON.parse(page.beacons[0].attributes["data-cf-beacon"]).send, {
+      to: "https://cloudflareinsights.com/cdn-cgi/rum",
+    });
+  });
+
+  it("strips an injected beacon under DNT without installing ours", () => {
+    const page = runPage({
+      navigator: { doNotTrack: "1" },
+      injectedBeacons: [{ config: { version: "2024.11.0", token: "injected" } }],
+    });
+    assert.equal(page.removed.length, 1);
     page.fireLoad();
     assert.equal(page.beacons.length, 0);
   });
