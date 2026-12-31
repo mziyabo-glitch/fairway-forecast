@@ -20,12 +20,11 @@ The `/dev` folder contains a standalone version of Fairway Forecast that uses **
 
 ### Cloudflare Web Analytics
 
-- **Manual beacon snippet installed** (to avoid unreliable “auto-injected” behavior):
-  - Production: `index.html` (root) — inserted **just before `</head>`**
-  - DEV: `dev/index.html` — inserted **just before `</head>`**
-- **Notes**:
-  - Ad blockers/privacy tools may prevent events from appearing.
-  - Expect up to **~30 minutes** delay before data shows in the Cloudflare dashboard.
+- **Single source:** `/traffic.js` loads the beacon on `www.fairwayweather.com` and `fairwayweather.com`, and not at all under Do Not Track or Global Privacy Control. Do not paste a second snippet into any page.
+- **Dashboard setting it depends on:** Web Analytics > fairwayweather.com > Manage site must be **Enable with JS Snippet installation**. Automatic setup would inject a beacon that ignores DNT/GPC.
+- **If data stops:** check Rules > Overview for a Configuration Rule with **Disable Real User Monitoring (RUM)**. One was added on 29 September 2026 and collection stopped that day. In browser dev tools, a POST to `cloudflareinsights.com/cdn-cgi/rum` should return 204; a rejected site shows as a 404 with a CORS error.
+- **Limits:** Cloudflare records the referrer host but not query strings, so `utm_*` values never appear.
+- Ad blockers may prevent events, and data can take up to about 30 minutes to appear.
 
 ### Dataset improvements (recent)
 

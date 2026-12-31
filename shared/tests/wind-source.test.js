@@ -1,6 +1,6 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
-import { selectWindReading, loadWindEstimate } from "../../shared/wind-source.js?v=20261231-augusta-3";
+import { selectWindReading, loadWindEstimate } from "../../shared/wind-source.js?v=20261231-analytics-1";
 
 const now = 1760000000;
 function raw({ current, list, stale = false } = {}) {

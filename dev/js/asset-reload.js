@@ -7,7 +7,15 @@
   var STORE = "fw-asset-version";
   var RELOAD = "fw-asset-reload";
   try {
-    if (localStorage.getItem(STORE) === version) return;
+    var stored = localStorage.getItem(STORE);
+    if (stored === version) return;
+    /* A first visit has no older modules to drop, and reloading would replace the
+       external referrer (an ad or social link) with our own URL. */
+    var controlled = "serviceWorker" in navigator && navigator.serviceWorker.controller;
+    if (stored === null && !controlled) {
+      localStorage.setItem(STORE, version);
+      return;
+    }
     if (sessionStorage.getItem(RELOAD) === version) {
       localStorage.setItem(STORE, version);
       return;

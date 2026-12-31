@@ -1,4 +1,4 @@
-import { esc } from "../../../shared/utils.js?v=20261231-augusta-3";
+import { esc } from "../../../shared/utils.js?v=20261231-analytics-1";
 
 /** Renders nothing unless placement selection returned a card. */
 export function renderSponsoredGolfCard(selection) {

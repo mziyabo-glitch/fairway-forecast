@@ -1,4 +1,4 @@
-import { esc } from "../../../shared/utils.js?v=20261231-augusta-3";
+import { esc } from "../../../shared/utils.js?v=20261231-analytics-1";
 
 function buildTeeCarousel(teeTimes, selectedTeeTime) {
   if (!teeTimes?.length) {

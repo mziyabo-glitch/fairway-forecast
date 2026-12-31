@@ -1,4 +1,4 @@
-import { esc } from "../../../shared/utils.js?v=20261231-augusta-3";
+import { esc } from "../../../shared/utils.js?v=20261231-analytics-1";
 
 export function renderMoreMenu(items = []) {
   if (!items.length) {

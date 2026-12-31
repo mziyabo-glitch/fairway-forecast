@@ -1,5 +1,6 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { dirname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -7,6 +8,14 @@ import vm from "node:vm";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "../..");
 const trafficSource = readFileSync(join(root, "traffic.js"), "utf8");
+const assetReloadSource = readFileSync(join(root, "dev/js/asset-reload.js"), "utf8");
+const assetVersion = readFileSync(join(root, "index.html"), "utf8").match(
+  /<meta name="fw-asset-version" content="([^"]+)" \/>/
+)?.[1];
+
+// SHA-256 checksum of the public fairwayweather.com site ID, first 8 bytes. Stored as numbers
+// so secret scanners do not flag it.
+const SITE_ID_CHECKSUM = [101, 237, 127, 245, 16, 27, 90, 98];
 
 function loadAnalyticsApi() {
   const context = {};
@@ -14,6 +23,66 @@ function loadAnalyticsApi() {
   context.globalThis = context;
   vm.runInNewContext(trafficSource, context);
   return context.FairwayWebAnalytics;
+}
+
+/** Run traffic.js as a page would, with just enough DOM to observe the beacon script. */
+function runPage({
+  hostname = "www.fairwayweather.com",
+  navigator = {},
+  windowProps = {},
+  readyState = "interactive",
+  existingBeacon = false,
+} = {}) {
+  const beacons = [];
+  const loadHandlers = [];
+  const document = {
+    readyState,
+    querySelector: () => (existingBeacon || beacons.length ? {} : null),
+    createElement: () => {
+      const attributes = {};
+      return { attributes, setAttribute: (name, value) => (attributes[name] = value) };
+    },
+    head: { appendChild: (script) => beacons.push(script) },
+  };
+  const context = {
+    ...windowProps,
+    document,
+    navigator,
+    location: { hostname },
+    addEventListener: (type, handler) => type === "load" && loadHandlers.push(handler),
+  };
+  context.window = context;
+  vm.runInNewContext(trafficSource, context);
+  return {
+    beacons,
+    fireLoad() {
+      document.readyState = "complete";
+      loadHandlers.splice(0).forEach((handler) => handler());
+    },
+  };
+}
+
+function runAssetReload({ stored = null, reloading = null, controller = null }) {
+  const local = new Map(stored === null ? [] : [["fw-asset-version", stored]]);
+  const session = new Map(reloading === null ? [] : [["fw-asset-reload", reloading]]);
+  const storage = (map) => ({
+    getItem: (key) => (map.has(key) ? map.get(key) : null),
+    setItem: (key, value) => map.set(key, String(value)),
+  });
+  let reloads = 0;
+  const context = {
+    document: { querySelector: () => ({ getAttribute: () => "current" }) },
+    localStorage: storage(local),
+    sessionStorage: storage(session),
+    navigator: { serviceWorker: { controller } },
+    location: { reload: () => (reloads += 1) },
+    Promise,
+  };
+  context.window = context;
+  vm.runInNewContext(assetReloadSource, context);
+  return new Promise((resolve) => {
+    setImmediate(() => resolve({ reloads, stored: local.get("fw-asset-version") }));
+  });
 }
 
 function walkHtml(dir, files = []) {
@@ -96,24 +165,99 @@ describe("Cloudflare Web Analytics privacy decision", () => {
   });
 
   it("uses the fairwayweather.com site token, not the Pages token", () => {
-    assert.match(api.CF_WEB_ANALYTICS_TOKEN, /^[a-f0-9]{32}$/);
-    assert.notEqual(api.CF_WEB_ANALYTICS_TOKEN, "[[CF_WEB_ANALYTICS_TOKEN]]");
-    assert.match(trafficSource, /fairwayweather\.com Web Analytics site/);
+    const checksum = createHash("sha256").update(api.CF_WEB_ANALYTICS_TOKEN).digest();
+    assert.deepEqual([...checksum.subarray(0, 8)], SITE_ID_CHECKSUM);
     assert.match(trafficSource, /spa:\s*true/);
     assert.match(trafficSource, /static\.cloudflareinsights\.com\/beacon\.min\.js/);
   });
 });
 
+describe("Cloudflare Web Analytics beacon on a page load", () => {
+  it("adds one correctly configured beacon, and only after the load event", () => {
+    const page = runPage();
+    assert.equal(page.beacons.length, 0, "beacon must not start while the app is booting");
+    page.fireLoad();
+    assert.equal(page.beacons.length, 1);
+    const [beacon] = page.beacons;
+    assert.equal(beacon.type, "module");
+    assert.equal(beacon.src, "https://static.cloudflareinsights.com/beacon.min.js");
+    assert.deepEqual(JSON.parse(beacon.attributes["data-cf-beacon"]), {
+      token: loadAnalyticsApi().CF_WEB_ANALYTICS_TOKEN,
+      spa: true,
+    });
+  });
+
+  it("adds the beacon straight away when the page has already loaded", () => {
+    assert.equal(runPage({ readyState: "complete" }).beacons.length, 1);
+  });
+
+  it("never adds a beacon under Do Not Track or Global Privacy Control", () => {
+    for (const options of [
+      { navigator: { doNotTrack: "1" } },
+      { navigator: { msDoNotTrack: "1" } },
+      { windowProps: { doNotTrack: "1" } },
+      { navigator: { globalPrivacyControl: true } },
+    ]) {
+      const page = runPage(options);
+      page.fireLoad();
+      assert.equal(page.beacons.length, 0, JSON.stringify(options));
+    }
+  });
+
+  it("does not add a second beacon next to an existing one", () => {
+    const page = runPage({ existingBeacon: true });
+    page.fireLoad();
+    assert.equal(page.beacons.length, 0);
+  });
+
+  it("stays off the pages.dev and local hosts", () => {
+    for (const hostname of ["fairwayweather.pages.dev", "localhost", "fairwayweather.com.example"]) {
+      const page = runPage({ hostname });
+      page.fireLoad();
+      assert.equal(page.beacons.length, 0, hostname);
+    }
+  });
+});
+
+describe("asset reload keeps the external referrer on a first visit", () => {
+  it("stores the version without reloading when nothing older can be cached", async () => {
+    assert.deepEqual(await runAssetReload({}), { reloads: 0, stored: "current" });
+  });
+
+  it("still reloads once for a returning visitor on an older version", async () => {
+    assert.deepEqual(await runAssetReload({ stored: "older" }), { reloads: 1, stored: "current" });
+    assert.deepEqual(await runAssetReload({ stored: "older", reloading: "current" }), {
+      reloads: 0,
+      stored: "current",
+    });
+  });
+
+  it("still reloads when a service worker controls an unversioned visitor", async () => {
+    assert.equal((await runAssetReload({ controller: {} })).reloads, 1);
+  });
+});
+
 describe("Cloudflare Web Analytics beacon loader on public pages", () => {
-  it("includes the beacon loader on every public HTML page", () => {
+  it("has traffic.js as the only beacon source on public pages", () => {
+    for (const path of walkHtml(root)) {
+      assert.doesNotMatch(
+        readFileSync(path, "utf8"),
+        /cloudflareinsights|data-cf-beacon/i,
+        `${relative(root, path)} embeds its own beacon`
+      );
+    }
+  });
+
+  it("includes the current versioned beacon loader once on every public HTML page", () => {
     const pages = walkHtml(root).filter((path) => relative(root, path) !== "404.html");
     assert.ok(pages.length >= 15, "expected the public HTML pages to be present");
     for (const path of pages) {
       const html = readFileSync(path, "utf8");
-      assert.match(
-        html,
-        /<script[^>]*src=["']\/traffic\.js["'][^>]*>/,
-        `${relative(root, path)} is missing /traffic.js`
+      const loaders = html.match(/<script[^>]*src=["']\/traffic\.js[^"']*["'][^>]*>/g) || [];
+      assert.deepEqual(
+        loaders,
+        [`<script defer src="/traffic.js?v=${assetVersion}">`],
+        `${relative(root, path)} must load the current /traffic.js once`
       );
     }
   });

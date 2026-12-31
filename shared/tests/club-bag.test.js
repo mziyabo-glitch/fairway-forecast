@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 import {
  BAG_KEY,CLUB_CATALOG,MAX_CLUBS,defaultBag,loadBag,saveBag,normalizeBag,
  toDisplay,toYards,updateCarry,addClub,removeClub,reorderClub,closestCarry
-} from "../club-bag.js?v=20261231-augusta-3";
+} from "../club-bag.js?v=20261231-analytics-1";
 const read=p=>readFileSync(new URL("../../"+p,import.meta.url),"utf8");
 const mockStore=()=>{const m=new Map();return {getItem:k=>m.get(k)||null,setItem:(k,v)=>m.set(k,v)};};
 describe("My Golf Bag",()=>{
@@ -81,7 +81,7 @@ describe("My Golf Bag",()=>{
    assert.match(html,/<dialog id="clubBag"/);
    assert.match(html,/id="bagOpen"/);
    assert.match(html,/id="bagQuickOpen"/);
-   assert.match(html,/20261231-augusta-3/);
+   assert.match(html,/20261231-analytics-1/);
    assert.doesNotMatch(html,/id="competition"/);
    assert.ok(html.indexOf('id="shotPlanner"') < html.indexOf('id="windHeading"'));
   }

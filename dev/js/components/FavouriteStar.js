@@ -1,4 +1,4 @@
-import { esc } from "../../../shared/utils.js?v=20261231-augusta-3";
+import { esc } from "../../../shared/utils.js?v=20261231-analytics-1";
 
 export function renderFavouriteStar(isFav, { courseId = "", compact = false } = {}) {
   const label = isFav ? "Remove from favourites" : "Add to favourites";

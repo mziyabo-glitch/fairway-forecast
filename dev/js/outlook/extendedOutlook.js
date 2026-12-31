@@ -1,11 +1,11 @@
-import { calculateDayScore } from "../../../shared/forecast-engine.js?v=20261231-augusta-3";
-import { scoreToVerdict } from "../../../shared/utils.js?v=20261231-augusta-3";
+import { calculateDayScore } from "../../../shared/forecast-engine.js?v=20261231-analytics-1";
+import { scoreToVerdict } from "../../../shared/utils.js?v=20261231-analytics-1";
 import {
   courseDateKey,
   courseDayStartSec,
   formatDayLabelCourse,
   getTodayCourseYMD,
-} from "../../../shared/timezone.js?v=20261231-augusta-3";
+} from "../../../shared/timezone.js?v=20261231-analytics-1";
 
 function confidenceFor(hourlyCount) {
   if (hourlyCount >= 8) return "high";

@@ -1,23 +1,23 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { CourseService } from "../course-service.js?v=20261231-augusta-3";
-import { applyCustomCourses } from "../course-custom.js?v=20261231-augusta-3";
+import { CourseService } from "../course-service.js?v=20261231-analytics-1";
+import { applyCustomCourses } from "../course-custom.js?v=20261231-analytics-1";
 import {
   clothingAdvice,
   rainChanceVsAmount,
   scoreGuideText,
   shareCardCopy,
   weatherIconForConditions,
-} from "../presentation.js?v=20261231-augusta-3";
-import { weatherIdToIcon } from "../utils.js?v=20261231-augusta-3";
-import { renderGolfVerdictHero } from "../../dev/js/components/GolfVerdictHero.js?v=20261231-augusta-3";
-import { renderHourlyForecast } from "../../dev/js/components/HourlyForecast.js?v=20261231-augusta-3";
-import { renderForecastDimensions } from "../../dev/js/components/ForecastDimensions.js?v=20261231-augusta-3";
-import { formatWindLine } from "../../dev/js/views/ShotCaddieView.js?v=20261231-augusta-3";
-import { renderScoreExplanationBody } from "../../dev/js/components/ScoreExplanation.js?v=20261231-augusta-3";
-import { renderSiteFooter, YOUTUBE_URL } from "../../dev/js/components/SiteFooter.js?v=20261231-augusta-3";
-import { renderRadarPanel } from "../../dev/js/components/RadarPanel.js?v=20261231-augusta-3";
+} from "../presentation.js?v=20261231-analytics-1";
+import { weatherIdToIcon } from "../utils.js?v=20261231-analytics-1";
+import { renderGolfVerdictHero } from "../../dev/js/components/GolfVerdictHero.js?v=20261231-analytics-1";
+import { renderHourlyForecast } from "../../dev/js/components/HourlyForecast.js?v=20261231-analytics-1";
+import { renderForecastDimensions } from "../../dev/js/components/ForecastDimensions.js?v=20261231-analytics-1";
+import { formatWindLine } from "../../dev/js/views/ShotCaddieView.js?v=20261231-analytics-1";
+import { renderScoreExplanationBody } from "../../dev/js/components/ScoreExplanation.js?v=20261231-analytics-1";
+import { renderSiteFooter, YOUTUBE_URL } from "../../dev/js/components/SiteFooter.js?v=20261231-analytics-1";
+import { renderRadarPanel } from "../../dev/js/components/RadarPanel.js?v=20261231-analytics-1";
 
 const gb = JSON.parse(readFileSync(new URL("../../data/courses/gb.json", import.meta.url), "utf8"));
 const custom = JSON.parse(readFileSync(new URL("../../data/courses/custom.json", import.meta.url), "utf8"));

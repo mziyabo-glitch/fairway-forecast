@@ -9,8 +9,8 @@ import {
   getWindowData,
   isMaterialTeeShift,
   teeShiftMinutes,
-} from "../forecast-engine.js?v=20261231-augusta-3";
-import { rainIntensityCategory, scoreToVerdict } from "../utils.js?v=20261231-augusta-3";
+} from "../forecast-engine.js?v=20261231-analytics-1";
+import { rainIntensityCategory, scoreToVerdict } from "../utils.js?v=20261231-analytics-1";
 
 function hourlyPoint(overrides = {}) {
   return {
