@@ -13,7 +13,7 @@ import {
   wireBestTeeTimeCard,
 } from "../components/ScoreExplanation.js";
 import { renderHourlyForecast, wireHourlyForecast } from "../components/HourlyForecast.js";
-import { renderPremiumLocks, wirePremiumLocks } from "../components/PremiumLock.js?v=20261231-boundary-lakes-2";
+import { renderPremiumLocks, wirePremiumLocks } from "../components/PremiumLock.js?v=20261231-site-review";
 import { openSheet } from "../components/AppShell.js?v=20261005-round-flow";
 import { esc, fmtTimeCourse } from "../../../shared/utils.js";
 import { wireEveningPractice } from "../components/EveningPractice.js";
@@ -54,6 +54,13 @@ export function renderForecastView(state) {
     dimensionsHtml = "",
     scoreCaption = "",
     safetyActive = false,
+    anyPlayable = true,
+    clothing = [],
+    bestTeeUnix = null,
+    nextGoodDay = null,
+    showJumpBest = false,
+    sunrise = null,
+    sunset = null,
     premiumHtml = renderPremiumLocks(),
   } = state;
 
@@ -109,6 +116,7 @@ export function renderForecastView(state) {
         scoreCaption,
         safetyActive,
         roundSummary,
+        anyPlayable,
       });
 
   const roundHtml = renderRoundSelector({
@@ -128,7 +136,7 @@ export function renderForecastView(state) {
   const betterHtml = !showSkeleton && verdict && betterTee ? renderBestTeeTimeCard(betterTee) : "";
   const hourlyHtml = showSkeleton
     ? ""
-    : renderHourlyForecast({ hourly, tzOffset, units, expanded: hourlyExpanded });
+    : renderHourlyForecast({ hourly, tzOffset, units, expanded: hourlyExpanded, sunrise, sunset });
 
   return `
     <div class="fw-view fw-view-forecast fw-forecast-column" ${weatherLoading ? 'aria-busy="true"' : ""}>
@@ -156,20 +164,41 @@ export function renderForecastView(state) {
             : ""
         }
         <div id="fwRoundMount">${roundHtml}</div>
+        ${
+          showJumpBest
+            ? `<button type="button" class="fw-btn fw-btn-secondary" id="fwJumpBestTee">Jump to best tee time</button>`
+            : ""
+        }
       </section>
       <div class="fw-verdict-stack">
         <div id="fwHeroMount">${heroHtml}</div>
         ${
           showSkeleton || !verdict
             ? ""
-            : `<button type="button" class="fw-btn fw-btn-secondary fw-shot-plan" id="fwPlanShot">Explore Caddies</button>`
+            : `<div class="fw-verdict-actions" aria-label="What to do next">
+                ${bestTeeUnix && bestTeeUnix !== selectedTeeTime ? `<button type="button" class="fw-btn fw-btn-primary" id="fwActionBestWindow">Best window</button>` : ""}
+                ${nextGoodDay ? `<button type="button" class="fw-btn fw-btn-secondary" id="fwActionNextGood" data-date-key="${esc(nextGoodDay.dateKey)}">Next better day · ${esc(nextGoodDay.dayLabel || nextGoodDay.dateKey)}</button>` : ""}
+                ${showSaveRound ? `<button type="button" class="fw-btn fw-btn-secondary" id="fwActionSave">${roundSaved ? "Round saved" : "Save this round"}</button>` : ""}
+                <button type="button" class="fw-btn fw-btn-secondary" id="fwActionShare">Share</button>
+                <button type="button" class="fw-btn fw-btn-ghost" id="fwActionAlertInterest">Get tomorrow's verdict for your course</button>
+              </div>
+              <button type="button" class="fw-btn fw-btn-secondary fw-shot-plan" id="fwPlanShot">Explore Caddies</button>`
         }
       </div>
+      ${
+        clothing.length
+          ? `<section class="fw-wear" aria-label="What to wear">
+              <h2 class="fw-section-title">What to wear</h2>
+              <ul class="fw-wear-list">${clothing.map((item) => `<li>${esc(item)}</li>`).join("")}</ul>
+            </section>`
+          : ""
+      }
       ${dimensionsHtml ? `<div id="fwDimensionsMount">${dimensionsHtml}</div>` : ""}
       <div id="fwBetterMount">${betterHtml}</div>
       ${
         showSaveRound
           ? `<div class="fw-forecast-save-row">
+        <p class="fw-save-note">Saved rounds stay on this device. No account is needed.</p>
         <button type="button" class="fw-btn fw-btn-ghost" id="fwSaveRound" aria-live="polite" ${showSkeleton || !verdict ? "disabled" : ""}>
           ${roundSaved ? "✓ Round saved" : "Save this round"}
         </button>
@@ -177,6 +206,12 @@ export function renderForecastView(state) {
       </div>`
           : ""
       }
+      <section class="fw-alert-interest" id="fwAlertInterest" hidden>
+        <h2 class="fw-section-title">Tomorrow's verdict</h2>
+        <p>Alerts are not live yet. FairwayWeather does not send push, email, or text messages. You can note interest on this device for this course and tee time. We will not ask for an email until a real alert service exists.</p>
+        <button type="button" class="fw-btn fw-btn-primary" id="fwSaveAlertInterest">Note interest on this device</button>
+        <p class="fw-muted" id="fwAlertInterestStatus" role="status"></p>
+      </section>
       <div id="fwRainMount">${rainHtml}</div>
       <div id="fwImpactMount">${impactHtml}</div>
       ${eveningHtml ? `<div id="fwEveningMount">${eveningHtml}</div>` : ""}
@@ -192,7 +227,20 @@ export function wireForecastView(container, handlers) {
   container?.querySelector("#fwGoCourses")?.addEventListener("click", () => handlers.onNavigate?.("courses"));
   container?.querySelector("#fwRetryForecast")?.addEventListener("click", () => handlers.onRetry?.());
   container?.querySelector("#fwSaveRound")?.addEventListener("click", () => handlers.onSaveRound?.());
+  container?.querySelector("#fwActionSave")?.addEventListener("click", () => handlers.onSaveRound?.());
   container?.querySelector("#fwPlanShot")?.addEventListener("click", () => handlers.onPlanShot?.());
+  container?.querySelector("#fwJumpBestTee")?.addEventListener("click", () => handlers.onJumpBest?.());
+  container?.querySelector("#fwActionBestWindow")?.addEventListener("click", () => handlers.onJumpBest?.());
+  container?.querySelector("#fwActionNextGood")?.addEventListener("click", (event) => {
+    handlers.onDaySelect?.(event.currentTarget.getAttribute("data-date-key"));
+  });
+  container?.querySelector("#fwActionShare")?.addEventListener("click", () => handlers.onShareScore?.());
+  container?.querySelector("#fwActionAlertInterest")?.addEventListener("click", () => {
+    const panel = container.querySelector("#fwAlertInterest");
+    if (panel) panel.hidden = false;
+    handlers.onAlertInterestOpen?.();
+  });
+  container?.querySelector("#fwSaveAlertInterest")?.addEventListener("click", () => handlers.onSaveAlertInterest?.());
 
   wireDayForecastStrip(container.querySelector("#fwDayStripMount"), handlers.onDaySelect);
   wireGolfVerdictHero(container.querySelector("#fwHeroMount"), () => {

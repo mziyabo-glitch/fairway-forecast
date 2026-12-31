@@ -154,7 +154,7 @@ export function renderRoundsView({
         <div class="fw-stub-card">
           <i data-lucide="flag"></i>
           <h2>No saved rounds yet</h2>
-          <p>Save a tee time from Forecast to keep a plan. Weather is always recalculated when you open it.</p>
+          <p>Save a tee time from Forecast to keep a plan. Rounds stay on this device. No account is needed. Weather is always recalculated when you open it.</p>
         </div>`
           : ""
       }

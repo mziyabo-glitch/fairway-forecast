@@ -7,6 +7,7 @@ import { clamp } from "../../../shared/utils.js";
 import { createJsonStore } from "../storage/jsonStore.js";
 
 const store = createJsonStore("fw_dev_golfer_prefs_v1");
+const SET_STORE = createJsonStore("fw_dev_golfer_prefs_set_v1");
 
 export const GOLFER_PREFERENCE_DEFAULTS = {
   rainTolerance: "light",
@@ -89,6 +90,14 @@ export function loadGolferPreferences() {
   }
 }
 
+export function golferPreferencesWereSet() {
+  try {
+    return SET_STORE.read() === true;
+  } catch {
+    return false;
+  }
+}
+
 export function saveGolferPreferences(partial) {
   try {
     const current = loadGolferPreferences();
@@ -100,7 +109,9 @@ export function saveGolferPreferences(partial) {
         ...(partial?.paceMins || {}),
       },
     });
-    return store.write(next) ? next : false;
+    if (!store.write(next)) return false;
+    SET_STORE.write(true);
+    return next;
   } catch {
     return normalizeGolferPreferences(null);
   }

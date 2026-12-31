@@ -1,9 +1,11 @@
 import { esc } from "../../../shared/utils.js";
+import { scoreGuideText, teeScoreCaption } from "../../../shared/presentation.js";
 import { renderLoadingMark } from "./BrandMark.js";
 
 const WEATHER_CUES = {
   "☀️": { icon: "sun", text: "Selected window: clear" },
   "🌤️": { icon: "cloud-sun", text: "Selected window: partly cloudy" },
+  "🌙": { icon: "moon", text: "Selected window: clear night" },
   "☁️": { icon: "cloud", text: "Selected window: cloudy" },
   "⛈️": { icon: "cloud-lightning", text: "Main consideration: thunderstorms" },
   "🌧️": { icon: "cloud-rain", text: "Main consideration: rain" },
@@ -44,6 +46,7 @@ export function renderGolfVerdictHero({
   scoreCaption = "",
   safetyActive = false,
   roundSummary = "",
+  anyPlayable = true,
 }) {
   const statusKey = safetyActive ? "avoid" : status?.key ?? verdict?.status?.key ?? "risky";
   const displayScore = Number.isFinite(score) ? score : verdict?.score ?? "—";
@@ -51,10 +54,11 @@ export function renderGolfVerdictHero({
   const displayMessage =
     message || verdict?.message || decision?.message || "Select a tee time to see your verdict.";
   const cue = getVerdictCue({ verdict, weatherIcon, safetyActive });
+  const caption = scoreCaption || teeScoreCaption();
 
   return `
     <section class="fw-verdict-hero fw-fade-in${safetyActive ? " fw-verdict-hero--safety" : ""}" aria-label="${safetyActive ? "Play verdict, safety risk" : "Play verdict"}" id="fwVerdictHero">
-      <p class="fw-round-verdict-title">Your round verdict</p>
+      <p class="fw-round-verdict-title">Your tee time</p>
       ${roundSummary ? `<p class="fw-round-summary">${esc(roundSummary)}</p>` : ""}
       <button type="button" class="fw-verdict-hero-hit" id="fwWhyScore" aria-label="Why this score? Open score explanation">
         <span class="fw-verdict-cue">
@@ -66,11 +70,11 @@ export function renderGolfVerdictHero({
           <span class="fw-verdict-score" data-score="${esc(String(displayScore))}">${esc(String(displayScore))}</span>
           <span class="fw-verdict-score-denom">/ 100</span>
         </div>
-        ${scoreCaption ? `<p class="fw-verdict-score-caption">${esc(scoreCaption)}</p>` : ""}
+        <p class="fw-verdict-score-caption">${esc(caption)}</p>
         <p class="fw-verdict-message">${esc(displayMessage)}</p>
         <span class="fw-verdict-why-link">Why this score?</span>
       </button>
-      <p class="fw-score-guide-inline">Higher is better · 65+ playable · 50–64 risky · below 50 poor or avoid</p>
+      <p class="fw-score-guide-inline">${esc(scoreGuideText({ anyPlayable }))}</p>
     </section>`;
 }
 

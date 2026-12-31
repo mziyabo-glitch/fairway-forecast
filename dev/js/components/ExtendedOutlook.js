@@ -12,7 +12,7 @@ export function renderExtendedOutlook(outlook) {
   return `
     <section class="fw-outlook" aria-label="Extended outlook">
       <h2 class="fw-section-title">Extended outlook</h2>
-      <p class="fw-muted">Days after the five-day strip. Scores use the same forecast, and only when hourly data exists.</p>
+      <p class="fw-muted">Later days from the same forecast. A score appears only when there is enough data for that day.</p>
       ${
         outlook.note
           ? `<p class="fw-outlook-note">${esc(outlook.note)}</p>`

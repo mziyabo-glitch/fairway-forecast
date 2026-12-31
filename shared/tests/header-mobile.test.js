@@ -10,6 +10,7 @@ describe("mobile course header", () => {
     );
     assert.match(html, /aria-label="Share Royal Wimbledon Golf Club Championship Course"/);
     assert.match(html, /aria-label="Change course"/);
+    assert.match(html, /Change course/);
     assert.match(html, /aria-label="More"/);
     assert.match(html, /Royal Wimbledon Golf Club Championship Course/);
   });

@@ -113,7 +113,18 @@ export function drawScoreCard(canvas, data = {}, sizeKey = "post") {
   ctx.font = "500 34px Inter, system-ui, sans-serif";
   ctx.fillStyle = "#D7EBE3";
   ctx.fillText(data.dateLabel || "", pad, y + 24);
-  ctx.fillText(data.teeTime ? `Tee time ${data.teeTime}` : "", pad, y + 74);
+  ctx.fillText(data.timeNote || (data.teeTime ? `Tee time ${data.teeTime} · course local time` : ""), pad, y + 70);
+  if (data.verdict) {
+    ctx.font = "700 36px Inter, system-ui, sans-serif";
+    ctx.fillStyle = "#FFFFFF";
+    ctx.fillText(String(data.verdict), pad, y + 116);
+  }
+  if (data.reason) {
+    ctx.font = "500 28px Inter, system-ui, sans-serif";
+    ctx.fillStyle = "#D7EBE3";
+    const reasonLines = wrapText(data.reason, maxText, (value) => ctx.measureText(value).width).slice(0, 2);
+    reasonLines.forEach((line, index) => ctx.fillText(line, pad, y + 156 + index * 34));
+  }
 
   const score = Number.isFinite(data.score) ? String(data.score) : "—";
   ctx.fillStyle = "#FFFFFF";
@@ -123,6 +134,9 @@ export function drawScoreCard(canvas, data = {}, sizeKey = "post") {
   ctx.font = "600 40px Inter, system-ui, sans-serif";
   ctx.fillStyle = "#C5DDD4";
   ctx.fillText("/ 100", pad + scoreWidth + 18, layout.scoreY);
+  ctx.font = "500 28px Inter, system-ui, sans-serif";
+  ctx.fillStyle = "#C5DDD4";
+  ctx.fillText(data.scoreCaption || "Your tee time", pad, layout.scoreY + 42);
 
   ctx.fillStyle = "#F7F9F4";
   ctx.font = "600 36px Inter, system-ui, sans-serif";

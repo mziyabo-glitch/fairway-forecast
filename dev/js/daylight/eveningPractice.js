@@ -22,7 +22,7 @@ export const LAST_PLAYABLE_LEAD_MIN = 15;
 
 const STEP_SEC = 15 * 60;
 const TIGHT_SLACK_SEC = 30 * 60;
-const EVENING_LOOKBACK_SEC = 4 * 60 * 60;
+const PRACTICE_START_HOUR = 12;
 
 export function normalizePracticeHoles(holes) {
   const n = Number(holes);
@@ -337,11 +337,23 @@ function ceilToStep(unix, step) {
 function practiceFloor(daylight, now, tzOffset) {
   const today = courseTodayKey(now, daylight?.timezone, tzOffset) === daylight?.date;
   const sunrise = Number.isFinite(daylight?.sunrise) ? daylight.sunrise : now;
-  const eveningStart = Number.isFinite(daylight?.lastPlayableLight)
-    ? daylight.lastPlayableLight - EVENING_LOOKBACK_SEC
-    : sunrise;
-  const daylightStart = Math.max(sunrise, eveningStart);
+  const noon = noonUnix(daylight, tzOffset);
+  const daylightStart = Math.max(sunrise, noon);
   return today ? Math.max(now, daylightStart) : daylightStart;
+}
+
+function noonUnix(daylight, tzOffset = 0) {
+  if (daylight?.date && /^\d{4}-\d{2}-\d{2}$/.test(daylight.date)) {
+    const [year, month, day] = daylight.date.split("-").map(Number);
+    return Math.floor(Date.UTC(year, month - 1, day, PRACTICE_START_HOUR, 0, 0) / 1000) - (tzOffset || 0);
+  }
+  if (Number.isFinite(daylight?.sunrise)) {
+    const sunrise = daylight.sunrise;
+    const local = sunrise + (tzOffset || 0);
+    const dayStart = local - (local % 86400);
+    return dayStart + PRACTICE_START_HOUR * 3600 - (tzOffset || 0);
+  }
+  return 0;
 }
 
 export function findNextSuitableEvening({ holes, upcoming = [], now, tzOffset = 0, paceMins } = {}) {
@@ -482,10 +494,14 @@ export function eveningFocusFrom({
   sunrise,
   dateIsToday = false,
 } = {}) {
-  const daylightStart = Math.max(
-    Number.isFinite(sunrise) ? sunrise : now,
-    Number.isFinite(lastPlayableLight) ? lastPlayableLight - EVENING_LOOKBACK_SEC : now
-  );
+  const noonGuess = Number.isFinite(sunrise)
+    ? (() => {
+        const local = sunrise;
+        const dayStart = local - ((local % 86400) + 86400) % 86400;
+        return dayStart + PRACTICE_START_HOUR * 3600;
+      })()
+    : now;
+  const daylightStart = Math.max(Number.isFinite(sunrise) ? sunrise : now, noonGuess);
   let from = dateIsToday ? Math.max(now, daylightStart) : daylightStart;
   if (Number.isFinite(teeTimeUnix) && Number.isFinite(lastPlayableLight)) {
     const lower = dateIsToday ? Math.max(now, daylightStart) : daylightStart;

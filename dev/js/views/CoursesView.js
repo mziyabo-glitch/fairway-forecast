@@ -89,13 +89,17 @@ export function renderCoursesView({
       }
 
       ${
-        showFavourites && favouriteCourses.length
+        showFavourites
           ? `
-        <section class="fw-courses-favourites" aria-label="Favourite courses">
+        <section class="fw-courses-favourites" aria-label="Favourite courses" id="fwFavourites">
           <h2 class="fw-section-title fw-section-title--subtle">Favourites</h2>
-          <ul class="fw-course-results">
+          ${
+            favouriteCourses.length
+              ? `<ul class="fw-course-results">
             ${favouriteCourses.slice(0, 8).map((c) => courseRow(c, { favouriteIds, showStars: showFavourites })).join("")}
-          </ul>
+          </ul>`
+              : `<p class="fw-muted">Star a course to keep it here. Favourites stay on this device. No account is needed.</p>`
+          }
         </section>`
           : ""
       }

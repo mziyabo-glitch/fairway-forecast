@@ -12,11 +12,17 @@ export function renderScoreExplanationBody({ score, factors, decision, verdict }
     else cautions.push(item);
   }
 
+  const seen = new Set(
+    [...factorList.map((f) => String(f.text || "").trim().toLowerCase())].filter(Boolean)
+  );
   const reasons = decision?.reasons || verdict?.reasons;
   if (reasons?.length) {
     for (const r of reasons) {
+      const key = String(r || "").trim().toLowerCase();
+      if (!key || seen.has(key)) continue;
+      seen.add(key);
       const item = `<li><span class="fw-factor-text">${esc(r)}</span></li>`;
-      if (!cautions.some((i) => i.includes(esc(r)))) cautions.push(item);
+      cautions.push(item);
     }
   }
 

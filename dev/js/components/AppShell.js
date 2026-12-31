@@ -17,6 +17,11 @@ const NAV_ITEMS = [
   { id: "rounds", label: "Rounds", icon: "flag" },
 ];
 
+const MORE_NAV = [
+  { id: "society", label: "Society" },
+  { id: "alerts", label: "Alerts" },
+];
+
 let sheetTrigger = null;
 
 export function renderAppShell(activeTab = "home") {
@@ -34,6 +39,12 @@ export function renderAppShell(activeTab = "home") {
       <header id="fwCourseHeaderMount" class="fw-course-header-mount" aria-live="polite"></header>
       <main id="fwMain" class="fw-main" tabindex="-1"></main>
       ${renderSiteFooter()}
+      <nav class="fw-extra-nav" aria-label="Society and alerts">
+        ${MORE_NAV.map(
+          (item) => `
+          <button type="button" class="fw-nav-item fw-extra-nav-item" data-tab="${item.id}">${esc(item.label)}</button>`
+        ).join("")}
+      </nav>
       <nav class="fw-bottom-nav" aria-label="Main navigation">
         ${NAV_ITEMS.map(
           (item) => `

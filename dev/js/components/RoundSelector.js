@@ -41,7 +41,9 @@ function buildTeeCarousel(teeTimes, selectedTeeTime) {
 export function renderRoundSelector({ teeTimes, selectedTeeTime, holes, loading = false }) {
   return `
     <section class="fw-round-selector" aria-label="Tee time and round length">
-      <div class="fw-round-tee-block"><h3 class="fw-section-title fw-section-title--subtle">Tee time</h3>${loading ? '<p class="fw-muted" role="status">Loading tee times…</p>' : buildTeeCarousel(teeTimes, selectedTeeTime)}</div>
+      <div class="fw-round-tee-block"><h3 class="fw-section-title fw-section-title--subtle">Tee time</h3>
+      <p class="fw-tee-note">Selectable times in 10-minute steps. These are planning slots, not a club booking sheet.</p>
+      ${loading ? '<p class="fw-muted" role="status">Loading tee times…</p>' : buildTeeCarousel(teeTimes, selectedTeeTime)}</div>
       <div class="fw-hole-toggle" role="group" aria-label="Round length">
         <button type="button" class="fw-hole-btn ${holes === 9 ? "is-active" : ""}" data-holes="9" aria-pressed="${holes === 9}">9 holes · ~2h</button>
         <button type="button" class="fw-hole-btn ${holes === 18 ? "is-active" : ""}" data-holes="18" aria-pressed="${holes === 18}">18 holes · ~4h</button>

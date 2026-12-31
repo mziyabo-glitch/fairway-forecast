@@ -34,7 +34,7 @@
   /* Text */
   --text-primary: var(--brand-ink);
   --text-secondary: #617069;
-  --text-muted: #8b9891;
+  --text-muted: #4f625a;
 
   /* Borders */
   --border-soft: #dde5df;
@@ -73,7 +73,7 @@
   --text-body: 1rem;
   --text-support: 0.9375rem;
   --text-meta: 0.9375rem;
-  --text-caption: 0.8125rem;
+  --text-caption: 0.875rem;
 
   /* Layout — mobile first */
   --space-xs: 4px;

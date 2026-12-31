@@ -49,6 +49,7 @@ export function renderRainTimeline(rainAnalysis) {
                 <span class="fw-rain-cell-pop">${pop > 0 ? `${pop}%` : "—"}</span>
                 <span class="fw-rain-cell-bar" aria-hidden="true"><i class="fw-rain-fill fw-rain-tone-${key}" style="--rain-fill:${level}"></i></span>
                 <span class="fw-rain-cell-intensity fw-rain-tone-${key}">${esc(label)}</span>
+                <span class="fw-rain-cell-explain">${pop}% chance</span>
               </div>`;
           })
           .join("")}
@@ -56,6 +57,7 @@ export function renderRainTimeline(rainAnalysis) {
       <div class="fw-rain-foot">
         <strong>${esc(String(rainAnalysis.totalMm))} mm expected</strong>
         <span class="fw-rain-foot-sub">${esc(summaryLine)}</span>
+        <span class="fw-rain-foot-sub">The percentage is the chance of rain. Light, Moderate, or Heavy describes how hard it would rain if it falls.</span>
       </div>
     </section>`;
 }

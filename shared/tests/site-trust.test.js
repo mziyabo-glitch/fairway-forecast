@@ -2,7 +2,7 @@ import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { renderMoreMenu } from "../../dev/js/components/MoreMenu.js";
-import { CONTACT_EMAIL, CONTACT_MAILTO, INSTAGRAM_URL, renderSiteFooter } from "../../dev/js/components/SiteFooter.js";
+import { CONTACT_EMAIL, CONTACT_MAILTO, INSTAGRAM_URL, YOUTUBE_URL, renderSiteFooter } from "../../dev/js/components/SiteFooter.js";
 
 const root = new URL("../../", import.meta.url);
 const read = (path) => readFileSync(new URL(path, root), "utf8");
@@ -16,6 +16,8 @@ describe("Instagram trust link", () => {
     const html = renderSiteFooter();
     assert.match(html, /Follow @fairwayweather\.golf on Instagram/);
     assert.match(html, /href="https:\/\/www\.instagram\.com\/fairwayweather\.golf"/);
+    assert.equal(YOUTUBE_URL, "https://www.youtube.com/@FairwayWeatherGolf");
+    assert.match(html, /href="https:\/\/www\.youtube\.com\/@FairwayWeatherGolf"/);
     assert.match(html, /target="_blank"/);
     assert.match(html, /rel="noopener"/);
   });
