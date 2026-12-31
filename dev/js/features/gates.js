@@ -1,4 +1,4 @@
-import { isDevFeatureEnabled } from "../config/devFeatures.js?v=20261231-cache-fix-1";
+import { isDevFeatureEnabled } from "../config/devFeatures.js?v=20261231-augusta-1";
 
 /**
  * The rebuilt app powers both /dev and production.

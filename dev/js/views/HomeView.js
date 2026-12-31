@@ -1,9 +1,9 @@
-import { esc, fmtTimeCourse, scoreToVerdict } from "../../../shared/utils.js?v=20261231-cache-fix-1";
-import { iconMatchingVerdict, teeScoreCaption } from "../../../shared/presentation.js?v=20261231-cache-fix-1";
-import { renderFavouriteStar, wireFavouriteStars } from "../components/FavouriteStar.js?v=20261231-cache-fix-1";
-import { renderShareButton, wireShareButtons } from "../components/ShareCourseButton.js?v=20261231-cache-fix-1";
-import { renderPremiumLocks, wirePremiumLocks } from "../components/PremiumLock.js?v=20261231-cache-fix-1";
-import { renderFirstRunIntro, renderLoadingMark } from "../components/BrandMark.js?v=20261231-cache-fix-1";
+import { esc, fmtTimeCourse, scoreToVerdict } from "../../../shared/utils.js?v=20261231-augusta-1";
+import { iconMatchingVerdict, renderWeatherGlyph, teeScoreCaption } from "../../../shared/presentation.js?v=20261231-augusta-1";
+import { renderFavouriteStar, wireFavouriteStars } from "../components/FavouriteStar.js?v=20261231-augusta-1";
+import { renderShareButton, wireShareButtons } from "../components/ShareCourseButton.js?v=20261231-augusta-1";
+import { renderPremiumLocks, wirePremiumLocks } from "../components/PremiumLock.js?v=20261231-augusta-1";
+import { renderFirstRunIntro, renderLoadingMark } from "../components/BrandMark.js?v=20261231-augusta-1";
 
 function greeting() {
   const h = new Date().getHours();
@@ -62,7 +62,7 @@ function renderFavCard(card) {
           ${renderFavouriteStar(true, { courseId: course.id, compact: true })}
         </div>
         <p class="fw-fav-card-line">
-          <span aria-hidden="true">${esc(s.icon || "🌤️")}</span>
+          ${renderWeatherGlyph(s.icon || "🌤️", "fw-fav-weather-icon")}
           <strong class="fw-status-text-${esc(s.status?.key || "playable")}">${esc(s.verdict || "PLAYABLE")}</strong>
           ${s.score != null ? `<span class="fw-fav-score">${esc(String(s.score))}</span>` : ""}
         </p>
@@ -137,7 +137,7 @@ export function renderHomeView(state = {}) {
             : verdict
               ? `
           <div class="fw-home-verdict">
-            <span class="fw-home-emoji" aria-hidden="true">${homeIcon}</span>
+            ${renderWeatherGlyph(homeIcon, "fw-home-weather-icon")}
             <div class="fw-home-verdict-body">
               <p class="fw-home-verdict-word fw-status-text-${statusKey}">${esc(verdictWord)}</p>
               <p class="fw-home-score-line">

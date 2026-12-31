@@ -1,72 +1,91 @@
-/* Fairway Weather — Premium mobile design tokens */
+/* FairwayWeather — Augusta Clubhouse design tokens */
 
 :root {
+  color-scheme: light;
+
+  /* Palette */
+  --clubhouse: #0B2E24;
+  --fairway: #1E5B47;
+  --brass: #C6A15B;
+  --cream: #F4EFE6;
+  --ink: #071A14;
+  --card: #FFFCF7;
+
   /* App */
-  --app-bg: #f4f7f2;
+  --app-bg: var(--cream);
   --bg-app: var(--app-bg);
 
   /* Surfaces */
-  --surface: #ffffff;
-  --surface-soft: #eef3ed;
-  --surface-warm: #fafbf8;
-  --surface-elevated: #ffffff;
+  --surface: var(--card);
+  --surface-soft: #EBE4D6;
+  --surface-warm: #F7F1E6;
+  --surface-elevated: var(--card);
   --surface-muted: var(--surface-soft);
+  --header-bg: var(--clubhouse);
+  --header-text: var(--cream);
+  --header-muted: #D9CBB0;
+  --nav-bg: rgba(255, 252, 247, 0.96);
 
   /* Brand */
-  --brand-primary: #175C4D;
+  --brand-primary: var(--clubhouse);
   --brand: var(--brand-primary);
-  --brand-deep: #0e3a30;
+  --brand-deep: var(--clubhouse);
   --brand-dark: var(--brand-deep);
-  --brand-hover: #124a3e;
-  --brand-surface: #E4EFEA;
+  --brand-hover: #12382C;
+  --brand-surface: #E4EDE7;
   --brand-soft: var(--brand-surface);
-  --brand-softer: #f0f5f2;
+  --brand-softer: #F3EEE4;
   --brand-light: var(--brand-soft);
-  --brand-secondary: #1f6f5c;
-  --brand-ink: #13211B;
-  --brand-accent: #B89552;
-  --brand-offwhite: #F7F9F4;
+  --brand-secondary: var(--fairway);
+  --brand-ink: var(--ink);
+  --brand-accent: var(--brass);
+  --brand-offwhite: var(--cream);
 
-  /* Premium accent (sparingly) */
-  --accent-premium: var(--brand-accent);
-  --accent-premium-soft: #f4eedf;
+  /* Brass is decorative only: rules, mark, CTA highlight, score ring. Never body text. */
+  --accent-premium: var(--fairway);
+  --accent-premium-soft: #F3EBD8;
+  --brass-rule: var(--brass);
 
-  /* Text */
-  --text-primary: var(--brand-ink);
-  --text-secondary: #617069;
-  --text-muted: #4f625a;
+  /* Text — all pairs below meet WCAG AA on cream and cards */
+  --text-primary: var(--ink);
+  --text-secondary: #2C463E;
+  --text-muted: #355048;
+  --text-on-dark: var(--cream);
+  --text-on-dark-muted: #D9CBB0;
+  --on-brand: var(--cream);
 
   /* Borders */
-  --border-soft: #dde5df;
-  --border-medium: #ccd8d0;
-  --border: rgba(23, 92, 77, 0.09);
-  --border-subtle: rgba(19, 33, 27, 0.07);
-  --border-card: rgba(19, 33, 27, 0.07);
+  --border-soft: #DDD4C4;
+  --border-medium: #CFC4B0;
+  --border: rgba(11, 46, 36, 0.12);
+  --border-subtle: rgba(7, 26, 20, 0.08);
+  --border-card: rgba(7, 26, 20, 0.10);
 
-  /* Status accents */
-  --status-excellent: #175c4d;
-  --status-good: #1f6f5c;
-  --status-playable: #7a8f3a;
-  --status-risky: #b8860b;
-  --status-poor: #c76a2a;
-  --status-avoid: #b8453a;
+  /* Verdict colours tuned for cream and deep green */
+  --status-excellent: #0B2E24;
+  --status-good: #1E5B47;
+  --status-playable: #4F5E16;
+  --status-risky: #7A4E00;
+  --status-poor: #8A4B12;
+  --status-avoid: #8E2F28;
 
-  --status-excellent-bg: rgba(23, 92, 77, 0.08);
-  --status-good-bg: rgba(31, 111, 92, 0.08);
-  --status-playable-bg: rgba(122, 143, 58, 0.1);
-  --status-risky-bg: rgba(184, 134, 11, 0.1);
-  --status-poor-bg: rgba(199, 106, 42, 0.1);
-  --status-avoid-bg: rgba(184, 69, 58, 0.1);
+  --status-excellent-bg: rgba(11, 46, 36, 0.08);
+  --status-good-bg: rgba(30, 91, 71, 0.10);
+  --status-playable-bg: rgba(79, 94, 22, 0.12);
+  --status-risky-bg: rgba(122, 78, 0, 0.12);
+  --status-poor-bg: rgba(138, 75, 18, 0.12);
+  --status-avoid-bg: rgba(142, 47, 40, 0.12);
 
   /* Rain (precipitation blues) */
-  --rain-dry: #a7b3ad;
-  --rain-drizzle: #9bc1d8;
-  --rain-light: #6fa6c8;
-  --rain-moderate: #477fa8;
-  --rain-heavy: #315f84;
+  --rain-dry: #8A9690;
+  --rain-drizzle: #7AA8C4;
+  --rain-light: #4E8AAD;
+  --rain-moderate: #2F678C;
+  --rain-heavy: #1F4A68;
 
   /* Typography */
-  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-sans: "Inter", "Inter Fallback", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Fraunces", "Fraunces Fallback", Georgia, "Times New Roman", serif;
   --text-hero: clamp(4rem, 16vw, 4.5rem);
   --text-verdict: clamp(1.375rem, 5vw, 1.625rem);
   --text-key: 1.125rem;
@@ -106,17 +125,85 @@
   --radius-full: 9999px;
 
   /* Shadows */
-  --shadow-soft: 0 1px 2px rgba(18, 42, 33, 0.03), 0 8px 24px rgba(18, 42, 33, 0.045);
-  --shadow-elevated: 0 2px 4px rgba(18, 42, 33, 0.04), 0 12px 32px rgba(18, 42, 33, 0.07);
+  --shadow-soft: 0 1px 2px rgba(11, 46, 36, 0.04), 0 8px 24px rgba(11, 46, 36, 0.06);
+  --shadow-elevated: 0 2px 4px rgba(11, 46, 36, 0.05), 0 12px 32px rgba(11, 46, 36, 0.08);
   --shadow-sm: var(--shadow-soft);
   --shadow-md: var(--shadow-soft);
   --shadow-lg: var(--shadow-elevated);
-  --shadow-hero: 0 10px 35px rgba(23, 92, 77, 0.06);
+  --shadow-hero: 0 10px 35px rgba(11, 46, 36, 0.08);
 
   /* Motion */
   --duration-fast: 180ms;
   --duration-normal: 220ms;
   --ease-out: cubic-bezier(0.33, 1, 0.68, 1);
+
+  --focus-ring: var(--fairway);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+
+    --app-bg: #0B2E24;
+    --bg-app: var(--app-bg);
+    --surface: #12382C;
+    --surface-soft: #174536;
+    --surface-warm: #143E31;
+    --surface-elevated: #174536;
+    --surface-muted: var(--surface-soft);
+    --header-bg: #08241C;
+    --header-text: #F4EFE6;
+    --header-muted: #D9CBB0;
+    --nav-bg: rgba(8, 36, 28, 0.96);
+    --card: #12382C;
+
+    --brand-primary: #F4EFE6;
+    --brand: #E8D7B0;
+    --brand-deep: #F4EFE6;
+    --brand-hover: #D9CBB0;
+    --brand-surface: #1B4A3A;
+    --brand-soft: var(--brand-surface);
+    --brand-softer: #143E31;
+    --brand-secondary: #8FCB8A;
+    --brand-ink: #F4EFE6;
+    --brand-offwhite: #F4EFE6;
+
+    --accent-premium: #E8D7B0;
+    --accent-premium-soft: #1B4A3A;
+
+    --text-primary: #F4EFE6;
+    --text-secondary: #D9CBB0;
+    --text-muted: #D9CBB0;
+    --text-on-dark: #F4EFE6;
+    --text-on-dark-muted: #D9CBB0;
+    --on-brand: #0B2E24;
+    --ink: #F4EFE6;
+
+    --border-soft: rgba(244, 239, 230, 0.16);
+    --border-medium: rgba(244, 239, 230, 0.24);
+    --border: rgba(244, 239, 230, 0.16);
+    --border-subtle: rgba(244, 239, 230, 0.10);
+    --border-card: rgba(244, 239, 230, 0.14);
+
+    --status-excellent: #8FCB8A;
+    --status-good: #A8D5A2;
+    --status-playable: #D4C48A;
+    --status-risky: #F0C36A;
+    --status-poor: #E07A3D;
+    --status-avoid: #E07068;
+
+    --status-excellent-bg: rgba(143, 203, 138, 0.14);
+    --status-good-bg: rgba(168, 213, 162, 0.14);
+    --status-playable-bg: rgba(212, 196, 138, 0.14);
+    --status-risky-bg: rgba(240, 195, 106, 0.14);
+    --status-poor-bg: rgba(224, 122, 61, 0.16);
+    --status-avoid-bg: rgba(224, 112, 104, 0.16);
+
+    --shadow-soft: 0 1px 2px rgba(0, 0, 0, 0.24), 0 8px 24px rgba(0, 0, 0, 0.22);
+    --shadow-elevated: 0 2px 4px rgba(0, 0, 0, 0.28), 0 12px 32px rgba(0, 0, 0, 0.26);
+    --shadow-hero: 0 10px 35px rgba(0, 0, 0, 0.28);
+    --focus-ring: #C6A15B;
+  }
 }
 
 @media (min-width: 768px) {

@@ -1,20 +1,23 @@
 /* Shared static pages: About, Privacy, Terms */
 :root {
-  --brand: #175c4d;
-  --brand-ink: #13211b;
-  --muted: #617069;
-  --surface: #ffffff;
-  --surface-2: #eef3ed;
-  --border: rgba(23, 92, 77, 0.12);
+  --brand: #0B2E24;
+  --brand-ink: #071A14;
+  --muted: #355048;
+  --surface: #FFFCF7;
+  --surface-2: #EBE4D6;
+  --border: rgba(11, 46, 36, 0.12);
+  --cream: #F4EFE6;
+  --brass: #C6A15B;
+  --fairway: #1E5B47;
 }
 
 * { box-sizing: border-box; }
 
 body {
   margin: 0;
-  font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-family: Inter, "Inter Fallback", system-ui, -apple-system, "Segoe UI", sans-serif;
   color: var(--brand-ink);
-  background: #f4f7f2;
+  background: var(--cream);
   line-height: 1.6;
 }
 
@@ -28,7 +31,10 @@ body {
   display: flex;
   align-items: center;
   gap: 10px;
-  margin-bottom: 20px;
+  margin: -24px -16px 20px;
+  padding: 16px;
+  background: var(--brand);
+  border-bottom: 1px solid var(--brass);
 }
 
 .fw-static-top img {
@@ -37,15 +43,17 @@ body {
 }
 
 .fw-static-brand {
+  font-family: Fraunces, Georgia, serif;
   font-weight: 700;
-  color: var(--brand);
+  color: var(--cream);
   text-decoration: none;
 }
 
 .fw-static-back {
   display: inline-block;
   margin-bottom: 16px;
-  color: var(--brand);
+  min-height: 44px;
+  color: var(--fairway);
   text-decoration: none;
 }
 
@@ -54,16 +62,19 @@ body {
   border: 1px solid var(--border);
   border-radius: 18px;
   padding: 20px 18px 28px;
+  box-shadow: 0 8px 24px rgba(11, 46, 36, 0.06);
 }
 
 .fw-static-card h1 {
   margin: 0 0 8px;
-  font-size: 1.6rem;
+  font-family: Fraunces, Georgia, serif;
+  font-size: 1.8rem;
 }
 
 .fw-static-card h2 {
   margin: 28px 0 8px;
-  font-size: 1.1rem;
+  font-family: Fraunces, Georgia, serif;
+  font-size: 1.15rem;
   color: var(--brand);
 }
 
@@ -92,11 +103,32 @@ body {
 
 .fw-static-nav a,
 .fw-static-card a {
-  color: var(--brand);
+  color: var(--fairway);
 }
 
 .fw-static-contact {
   background: var(--surface-2);
   border-radius: 12px;
   padding: 14px 16px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--fairway);
+  outline-offset: 2px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --brand: #08241C;
+    --brand-ink: #F4EFE6;
+    --muted: #D9CBB0;
+    --surface: #12382C;
+    --surface-2: #174536;
+    --border: rgba(244, 239, 230, 0.14);
+    --cream: #0B2E24;
+    --fairway: #E8D7B0;
+  }
+
+  body { background: #0B2E24; color: #F4EFE6; }
+  .fw-static-card h2 { color: #F4EFE6; }
 }

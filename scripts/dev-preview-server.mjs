@@ -16,6 +16,7 @@ const MIME = {
   ".ico": "image/x-icon",
   ".svg": "image/svg+xml",
   ".txt": "text/plain; charset=utf-8",
+  ".woff2": "font/woff2",
 };
 
 function rewrite(urlPath) {

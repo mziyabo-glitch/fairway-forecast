@@ -1,6 +1,7 @@
-:root{--forest:#175c4d;--ink:#142a20;--muted:#667c70;--border:rgba(25,73,51,.12);--page:#f2f7f1}*{box-sizing:border-box}body{margin:0;background:var(--page);font:16px system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink)}button,input{font:inherit}button{cursor:pointer}main{max-width:650px;margin:auto;padding:20px 16px 50px}.top{display:flex;justify-content:space-between;align-items:center;gap:10px}.brand{font-weight:750;color:var(--forest)}a{color:var(--forest)}h1{font-size:29px;letter-spacing:-1px;margin:14px 0 6px}.sub{color:var(--muted);line-height:1.45;margin:0 0 20px}.card{background:#fff;border:1px solid var(--border);border-radius:22px;padding:19px;margin:14px 0;box-shadow:0 8px 28px rgba(20,60,42,.035)}.btn{background:var(--forest);color:white;border:0;border-radius:12px;padding:12px 16px;min-height:46px;font-weight:650}.ghost{background:#e8f1ea;color:var(--forest)}.actions{display:flex;gap:9px;flex-wrap:wrap;margin:14px 0}.pill{background:#e8f1ea;border-radius:100px;padding:5px 10px;color:var(--forest);font-size:12px;font-weight:650}label{display:block;font-size:14px;font-weight:650;margin:14px 0 7px}input[type=range]{width:100%;accent-color:var(--forest);touch-action:pan-y}input[type=checkbox]{accent-color:var(--forest)}.field{display:flex;gap:12px;align-items:center}.field input[type=number]{width:110px;padding:10px;border:1px solid #cddfd3;border-radius:10px;background:white}.small{color:var(--muted);font-size:13px;line-height:1.45}.diagram{display:block;width:100%;max-width:350px;margin:auto}.result{text-align:center}.label{font-size:22px;font-weight:750;letter-spacing:-.4px;margin:12px 0 4px}.metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:16px}.metric{background:#edf5ef;border-radius:15px;padding:14px 8px;text-align:center}.metric strong{display:block;font-size:29px;letter-spacing:-.8px}.metric span{font-size:12px;color:var(--muted)}.wind{font-size:22px;font-weight:700}.error{color:#9a3b28;font-size:14px}#status{min-height:20px}@media(min-width:700px){main{padding-top:34px}}
+:root{--forest:#0B2E24;--ink:#071A14;--muted:#355048;--border:rgba(11,46,36,.12);--page:#F4EFE6}
+@media (prefers-color-scheme: dark){:root{--forest:#F4EFE6;--ink:#F4EFE6;--muted:#D9CBB0;--border:rgba(244,239,230,.16);--page:#0B2E24}body{background:var(--page);color:var(--ink)}.card,.fw-fast-hero,.fw-bag-dialog,.fw-mode{background:#12382C;color:#F4EFE6;border-color:rgba(244,239,230,.14)}.btn{background:#F4EFE6;color:#0B2E24}.ghost,.fw-bag-nav,.fw-location-actions button{background:#174536;color:#F4EFE6}.fw-shot-target-row input,.fw-shot-planner select,.fw-bag select,.fw-bag input{color:#F4EFE6;background:transparent}.fw-fast-disclaimer,.small,.fw-shot-label{color:#D9CBB0}}*{box-sizing:border-box}body{margin:0;background:var(--page);font:16px system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink)}button,input{font:inherit}button{cursor:pointer}main{max-width:650px;margin:auto;padding:20px 16px 50px}.top{display:flex;justify-content:space-between;align-items:center;gap:10px}.brand{font-weight:750;color:var(--forest)}a{color:var(--forest)}h1{font-size:29px;letter-spacing:-1px;margin:14px 0 6px}.sub{color:var(--muted);line-height:1.45;margin:0 0 20px}.card{background:#fff;border:1px solid var(--border);border-radius:22px;padding:19px;margin:14px 0;box-shadow:0 8px 28px rgba(20,60,42,.035)}.btn{background:var(--forest);color:white;border:0;border-radius:12px;padding:12px 16px;min-height:46px;font-weight:650}.ghost{background:#e8f1ea;color:var(--forest)}.actions{display:flex;gap:9px;flex-wrap:wrap;margin:14px 0}.pill{background:#e8f1ea;border-radius:100px;padding:5px 10px;color:var(--forest);font-size:12px;font-weight:650}label{display:block;font-size:14px;font-weight:650;margin:14px 0 7px}input[type=range]{width:100%;accent-color:var(--forest);touch-action:pan-y}input[type=checkbox]{accent-color:var(--forest)}.field{display:flex;gap:12px;align-items:center}.field input[type=number]{width:110px;padding:10px;border:1px solid #cddfd3;border-radius:10px;background:white}.small{color:var(--muted);font-size:13px;line-height:1.45}.diagram{display:block;width:100%;max-width:350px;margin:auto}.result{text-align:center}.label{font-size:22px;font-weight:750;letter-spacing:-.4px;margin:12px 0 4px}.metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:16px}.metric{background:#edf5ef;border-radius:15px;padding:14px 8px;text-align:center}.metric strong{display:block;font-size:29px;letter-spacing:-.8px}.metric span{font-size:12px;color:var(--muted)}.wind{font-size:22px;font-weight:700}.error{color:#9a3b28;font-size:14px}#status{min-height:20px}@media(min-width:700px){main{padding-top:34px}}
 /* My Golf Bag — mobile-first, same FairwayWeather premium design */
-.fw-bag-jump{display:inline-block;padding:10px 13px;margin:-4px 0 6px;border-radius:12px;background:#e5efe6;text-decoration:none;font-size:14px;font-weight:700;color:#175c4d}
+.fw-bag-jump{display:inline-block;padding:10px 13px;margin:-4px 0 6px;border-radius:12px;background:#e5efe6;text-decoration:none;font-size:14px;font-weight:700;color:#0B2E24}
 .fw-bag{scroll-margin-top:14px}
 .fw-bag-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
 .fw-bag h2{font-size:23px;margin:11px 0 5px;letter-spacing:-.6px}
@@ -9,7 +10,7 @@
 .fw-bag select,.fw-bag input[type=number],.fw-bag input[type=text]{background:white;border:1px solid #cadbd0;border-radius:10px;min-height:43px;padding:8px 10px;max-width:100%;color:#142a20}
 .fw-bag select:focus-visible,.fw-bag input:focus-visible,.fw-bag button:focus-visible{outline:3px solid #8ab5a3;outline-offset:2px}
 .fw-bag-unit-label select{min-height:37px}
-.fw-bag-progress{margin:18px 0 7px;color:#175c4d;font-weight:700;font-size:13px}
+.fw-bag-progress{margin:18px 0 7px;color:#0B2E24;font-weight:700;font-size:13px}
 .fw-bag-rows{border:1px solid #e0e9e1;border-radius:16px;overflow:hidden}
 .fw-bag-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 11px;border-bottom:1px solid #e9eeea}
 .fw-bag-row:last-child{border-bottom:0}
@@ -17,7 +18,7 @@
 .fw-bag-field{display:flex;align-items:center;justify-content:flex-end;gap:4px;min-width:0}
 .fw-bag-field input[type=number]{width:73px;min-width:55px;padding:8px 5px;text-align:right}
 .fw-bag-units{font-size:11px;color:#667c70;min-width:18px}
-.fw-bag-icon{border:0;background:#f2f7f3;color:#175c4d;border-radius:8px;min-width:27px;min-height:36px;font-size:18px;padding:2px}
+.fw-bag-icon{border:0;background:#f2f7f3;color:#0B2E24;border-radius:8px;min-width:27px;min-height:36px;font-size:18px;padding:2px}
 .fw-bag-icon:disabled{opacity:.3;cursor:not-allowed}
 .fw-bag-remove{color:#925240}
 .fw-bag-add{margin-top:20px}
@@ -32,7 +33,7 @@
 .fw-bag-planner label{margin-bottom:6px}
 .fw-bag-planner input{width:100%;max-width:180px}
 .fw-club-suggestion{display:flex;flex-direction:column;gap:5px;margin-top:10px}
-.fw-club-suggestion strong{font-size:20px;color:#175c4d}
+.fw-club-suggestion strong{font-size:20px;color:#0B2E24}
 @media(max-width:374px){.fw-bag-row{padding:10px 7px;gap:4px}.fw-bag-icon{min-width:24px}.fw-bag-field input[type=number]{width:60px}}
 
 /* Shot planning is the primary mobile interaction; weather controls follow it. */
@@ -42,10 +43,10 @@
 .fw-mode #advice{margin:8px 0 0}
 .fw-shot-planner{padding:22px 18px;border:1px solid #b8d3c3;background:linear-gradient(145deg,#fff,#f4faf5);box-shadow:0 8px 35px rgba(18,76,47,.065)}
 .fw-shot-planner h2{font-size:27px;letter-spacing:-.9px;margin:14px 0 9px;color:#123e2c}
-.fw-shot-label{font-size:12px;letter-spacing:1px;color:#175c4d;margin-top:19px}
+.fw-shot-label{font-size:12px;letter-spacing:1px;color:#0B2E24;margin-top:19px}
 .fw-shot-target-row{display:flex;align-items:baseline;gap:11px;border-bottom:2px solid #b1cbbb;padding-bottom:10px}
 .fw-shot-target-row input{width:100%;min-width:0;max-width:280px;border:0;background:transparent;font-size:54px;line-height:1.12;font-weight:750;color:#123e2c;outline-offset:6px}
-.fw-shot-target-row input::placeholder{color:#a8b9ac;opacity:1}
+.fw-shot-target-row input::placeholder{color:#355048;opacity:1}
 .fw-shot-target-row span{font-weight:750;color:#567565;font-size:19px}
 .fw-shot-planner select{width:100%;border:1px solid #ccded1;border-radius:11px;min-height:47px;padding:10px 12px;background:white;color:#173d2c;font:inherit}
 #shotWeatherStatus{margin:16px 0 12px}
@@ -79,7 +80,7 @@
 .fw-shot-smallrow{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin:8px 0 9px}
 .fw-shot-smallrow #shotWeatherStatus{flex:1;min-width:0;margin:6px 0 0;font-size:12px}
 .fw-ground-details{flex-shrink:0;position:relative}
-.fw-ground-details>summary{font-size:12px;color:#175c4d;font-weight:750;background:#eaf3ec;padding:7px 9px;border-radius:8px;cursor:pointer;list-style:none}
+.fw-ground-details>summary{font-size:12px;color:#0B2E24;font-weight:750;background:#eaf3ec;padding:7px 9px;border-radius:8px;cursor:pointer;list-style:none}
 .fw-ground-details>summary::-webkit-details-marker{display:none}
 .fw-ground-details[open]{flex:1;max-width:210px}
 .fw-ground-details label{font-size:12px;margin:8px 0 5px}
@@ -96,7 +97,7 @@
 .fw-shot-more summary{font-size:11px;font-weight:750;color:#245e47;cursor:pointer;padding:3px 0}
 .fw-shot-more .fw-shot-breakdown{margin:5px 0;padding:7px 0}
 .fw-shot-more .small{font-size:11px}
-.fw-bag-inline{display:block;margin:8px 0 0 auto;border:0;background:transparent;color:#175c4d;font-size:11px;font-weight:700;padding:7px;min-height:30px}
+.fw-bag-inline{display:block;margin:8px 0 0 auto;border:0;background:transparent;color:#0B2E24;font-size:11px;font-weight:700;padding:7px;min-height:30px}
 .fw-fast-wind h2{font-size:16px;margin:0;color:#173d2f}
 .fw-fast-wind-header{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:5px}
 .fw-fast-wind-header .small{font-size:11px;color:#3c7556;text-align:right}

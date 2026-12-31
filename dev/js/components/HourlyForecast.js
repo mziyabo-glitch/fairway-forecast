@@ -1,11 +1,12 @@
-import { esc, fmtTimeCourse, weatherIdToIcon, windDegToCardinal, roundNum, tempUnit } from "../../../shared/utils.js?v=20261231-cache-fix-1";
+import { esc, fmtTimeCourse, weatherIdToIcon, windDegToCardinal, roundNum, tempUnit } from "../../../shared/utils.js?v=20261231-augusta-1";
 import {
   formatHourlyDate,
   formatWindSpeed,
   isNightAtCourse,
   rainChanceVsAmount,
-} from "../../../shared/presentation.js?v=20261231-cache-fix-1";
-import { rainIntensityCategory } from "../../../shared/utils.js?v=20261231-cache-fix-1";
+  renderWeatherGlyph,
+} from "../../../shared/presentation.js?v=20261231-augusta-1";
+import { rainIntensityCategory } from "../../../shared/utils.js?v=20261231-augusta-1";
 
 export function renderHourlyForecast({
   hourly = [],
@@ -40,7 +41,7 @@ export function renderHourlyForecast({
         <div class="fw-hourly-primary">
           <time class="fw-hourly-time">${esc(time)}</time>
           <span class="fw-hourly-date">${esc(date)}</span>
-          <span class="fw-hourly-icon" aria-hidden="true">${icon}</span>
+          ${renderWeatherGlyph(icon, "fw-hourly-icon")}
           <span class="fw-hourly-temp">${esc(String(temp))}${esc(tu)}</span>
           <span class="fw-hourly-feels">feels ${esc(String(feels))}${esc(tu)}</span>
         </div>

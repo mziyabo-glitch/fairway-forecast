@@ -1,5 +1,5 @@
-import { esc } from "../../../shared/utils.js?v=20261231-cache-fix-1";
-import { createMockRadarProvider, createRadarAdapter } from "../radar/radarAdapter.js?v=20261231-cache-fix-1";
+import { esc } from "../../../shared/utils.js?v=20261231-augusta-1";
+import { createMockRadarProvider, createRadarAdapter } from "../radar/radarAdapter.js?v=20261231-augusta-1";
 
 export function loadRadarFoundation() {
   const adapter = createRadarAdapter(createMockRadarProvider(), { allowLiveFetch: false });

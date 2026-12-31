@@ -46,6 +46,8 @@ export async function waitForShareFonts() {
       document.fonts.load("700 64px Inter"),
       document.fonts.load("600 40px Inter"),
       document.fonts.load("500 32px Inter"),
+      document.fonts.load("700 64px Fraunces"),
+      document.fonts.load("700 150px Fraunces"),
     ]);
   } catch {
     /* system fonts still draw */
@@ -138,22 +140,26 @@ export function drawScoreCard(canvas, data = {}, sizeKey = "post") {
   const pad = story ? 88 : 72;
   const maxText = size.width - pad * 2;
 
-  ctx.fillStyle = "#F4F7F2";
+  ctx.fillStyle = "#0B2E24";
   ctx.fillRect(0, 0, size.width, size.height);
-  ctx.fillStyle = "#175C4D";
-  fillRoundRect(ctx, 36, 36, size.width - 72, size.height - 72, 48);
+  ctx.strokeStyle = "#C6A15B";
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.moveTo(pad, story ? 248 : 214);
+  ctx.lineTo(size.width - pad, story ? 248 : 214);
+  ctx.stroke();
 
   const header = scoreCardHeader(sizeKey);
-  ctx.fillStyle = "#F7F9F4";
-  ctx.font = "700 42px Inter, system-ui, sans-serif";
+  ctx.fillStyle = "#F4EFE6";
+  ctx.font = "700 42px Fraunces, Georgia, serif";
   ctx.fillText("FairwayWeather", pad, header.brandY);
 
   ctx.font = "500 28px Inter, system-ui, sans-serif";
-  ctx.fillStyle = "#C5DDD4";
+  ctx.fillStyle = "#D9CBB0";
   ctx.fillText("Playability Score", pad, header.subtitleY);
 
-  ctx.fillStyle = "#FFFFFF";
-  ctx.font = "700 64px Inter, system-ui, sans-serif";
+  ctx.fillStyle = "#F4EFE6";
+  ctx.font = "700 64px Fraunces, Georgia, serif";
   const nameLines = wrapText(data.courseName, maxText, (value) => ctx.measureText(value).width).slice(0, 4);
   const layout = scoreCardLayout(sizeKey, nameLines.length);
   let y = layout.nameStart;
@@ -163,34 +169,39 @@ export function drawScoreCard(canvas, data = {}, sizeKey = "post") {
   }
 
   ctx.font = "500 34px Inter, system-ui, sans-serif";
-  ctx.fillStyle = "#D7EBE3";
+  ctx.fillStyle = "#D9CBB0";
   ctx.fillText(data.dateLabel || "", pad, y + layout.dateOffset);
   ctx.fillText(data.timeNote || (data.teeTime ? `Tee time ${data.teeTime} · course local time` : ""), pad, y + layout.timeOffset);
   if (data.verdict) {
-    ctx.font = "700 36px Inter, system-ui, sans-serif";
-    ctx.fillStyle = "#FFFFFF";
+    ctx.font = "700 36px Fraunces, Georgia, serif";
+    ctx.fillStyle = "#F4EFE6";
     ctx.fillText(String(data.verdict), pad, y + layout.verdictOffset);
   }
   if (data.reason) {
     ctx.font = "500 28px Inter, system-ui, sans-serif";
-    ctx.fillStyle = "#D7EBE3";
+    ctx.fillStyle = "#D9CBB0";
     const reasonLines = wrapText(data.reason, maxText, (value) => ctx.measureText(value).width).slice(0, 2);
     reasonLines.forEach((line, index) => ctx.fillText(line, pad, y + layout.reasonOffset + index * layout.reasonStep));
   }
 
   const score = Number.isFinite(data.score) ? String(data.score) : "—";
-  ctx.fillStyle = "#FFFFFF";
-  ctx.font = `700 ${layout.scoreSize}px Inter, system-ui, sans-serif`;
-  ctx.fillText(score, pad, layout.scoreY);
+  ctx.font = `700 ${layout.scoreSize}px Fraunces, Georgia, serif`;
   const scoreWidth = ctx.measureText(score).width;
+  ctx.beginPath();
+  ctx.arc(pad + scoreWidth / 2, layout.scoreY - layout.scoreAscent / 2, Math.max(scoreWidth, layout.scoreAscent) * 0.62, 0, Math.PI * 2);
+  ctx.strokeStyle = "#C6A15B";
+  ctx.lineWidth = 4;
+  ctx.stroke();
+  ctx.fillStyle = "#F4EFE6";
+  ctx.fillText(score, pad, layout.scoreY);
   ctx.font = "600 40px Inter, system-ui, sans-serif";
-  ctx.fillStyle = "#C5DDD4";
+  ctx.fillStyle = "#D9CBB0";
   ctx.fillText("/ 100", pad + scoreWidth + 18, layout.scoreY);
   ctx.font = "500 28px Inter, system-ui, sans-serif";
-  ctx.fillStyle = "#C5DDD4";
+  ctx.fillStyle = "#D9CBB0";
   ctx.fillText(data.scoreCaption || "Your tee time", pad, layout.scoreY + 42);
 
-  ctx.fillStyle = "#F7F9F4";
+  ctx.fillStyle = "#F4EFE6";
   ctx.font = "600 36px Inter, system-ui, sans-serif";
   const best = data.bestWindow || "Best window unavailable";
   const bestLines = wrapText(best, maxText, (value) => ctx.measureText(value).width);
@@ -202,7 +213,7 @@ export function drawScoreCard(canvas, data = {}, sizeKey = "post") {
   }
 
   ctx.font = "500 30px Inter, system-ui, sans-serif";
-  ctx.fillStyle = "#C5DDD4";
+  ctx.fillStyle = "#D9CBB0";
   ctx.fillText("FairwayWeather.com", pad, layout.footerY);
   return canvas;
 }

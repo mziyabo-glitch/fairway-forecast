@@ -1,4 +1,4 @@
-import { wrapBearing } from "../../shared/wind-caddie.js?v=20261231-cache-fix-1";
+import { wrapBearing } from "../../shared/wind-caddie.js?v=20261231-augusta-1";
 
 /** North-up dial rotations (deg, clockwise). Wind line matches wind-caddie-app: from wind origin toward center. */
 export function shotWindDialViewState({ windKnown, windDeg, shotBearing, available }) {
