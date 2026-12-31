@@ -1,1 +1,15 @@
-[]
+[
+  {
+    "country": "gb",
+    "replaceName": "The Ageas Bowl County Golf Club",
+    "name": "Boundary Lakes Golf Course",
+    "lat": 50.924505,
+    "lon": -1.320438,
+    "region": "West End, Southampton",
+    "aliases": [
+      "Ageas Bowl County Golf Club",
+      "The Ageas Bowl County Golf Club",
+      "Utilita Bowl"
+    ]
+  }
+]

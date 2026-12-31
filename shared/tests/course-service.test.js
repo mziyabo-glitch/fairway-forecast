@@ -1,6 +1,8 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { CourseService } from "../course-service.js";
+import { applyCustomCourses } from "../course-custom.js";
 
 describe("course search fallback", () => {
   it("searches the local dataset when Fuse is unavailable", () => {
@@ -38,5 +40,48 @@ describe("course search fallback", () => {
     assert.equal(found.id, "static-12");
     assert.equal(service.findById("static-999999"), null);
     assert.equal(service.findById(""), null);
+  });
+});
+
+describe("Boundary Lakes custom override", () => {
+  const gb = JSON.parse(readFileSync(new URL("../../data/courses/gb.json", import.meta.url), "utf8"));
+  const custom = JSON.parse(readFileSync(new URL("../../data/courses/custom.json", import.meta.url), "utf8"));
+  const merged = applyCustomCourses(gb, custom, { country: "gb" });
+
+  function serviceFromMerged() {
+    const service = new CourseService({ maxResults: 12, defaultCountry: "gb" });
+    service.currentFuse = null;
+    service.currentDocs = merged.rows.map((row, idx) => ({
+      idx,
+      name: row[0] || "",
+      lat: Number(row[1]),
+      lon: Number(row[2]),
+      region: row[3] || "",
+      aliases: merged.extras.get(idx) || [],
+    }));
+    return service;
+  }
+
+  it("replaces the former Ageas Bowl record instead of duplicating the venue", () => {
+    const ageas = gb.filter((row) => row[0] === "The Ageas Bowl County Golf Club");
+    const boundary = merged.rows.filter((row) => row[0] === "Boundary Lakes Golf Course");
+    assert.equal(ageas.length, 1);
+    assert.equal(boundary.length, 1);
+    assert.equal(merged.rows.length, gb.length);
+    assert.equal(
+      merged.rows.some((row) => row[0] === "The Ageas Bowl County Golf Club"),
+      false,
+    );
+  });
+
+  it("is searchable by Boundary Lakes, Boundary, Southampton, and Ageas Bowl", () => {
+    const service = serviceFromMerged();
+    for (const query of ["Boundary Lakes", "Boundary", "Southampton", "Ageas Bowl"]) {
+      const results = service.search(query);
+      const match = results.find((course) => course.name === "Boundary Lakes Golf Course");
+      assert.ok(match, `expected ${query} to find Boundary Lakes Golf Course`);
+      assert.equal(match.lat, 50.924505);
+      assert.equal(match.lon, -1.320438);
+    }
   });
 });

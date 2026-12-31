@@ -13,7 +13,7 @@ import {
   wireBestTeeTimeCard,
 } from "../components/ScoreExplanation.js";
 import { renderHourlyForecast, wireHourlyForecast } from "../components/HourlyForecast.js";
-import { renderPremiumLocks, wirePremiumLocks } from "../components/PremiumLock.js?v=20261006-free-caddies";
+import { renderPremiumLocks, wirePremiumLocks } from "../components/PremiumLock.js?v=20261231-boundary-lakes";
 import { openSheet } from "../components/AppShell.js?v=20261005-round-flow";
 import { esc, fmtTimeCourse } from "../../../shared/utils.js";
 import { wireEveningPractice } from "../components/EveningPractice.js";

@@ -3,6 +3,7 @@
 import { findNearbyCourses } from "./geo.js";
 import { parseCourseParam } from "./course-share.js";
 import { PersistenceService, favKey } from "./persistence.js";
+import { aliasesForIndex, applyCustomCourses } from "./course-custom.js";
 
 const LS_COUNTRY = "ff_country";
 const LS_STATE = "ff_state";
@@ -25,7 +26,8 @@ function fallbackSearch(docs, query, limit) {
     .map((item) => {
       const name = normalizeSearchText(item.name);
       const region = normalizeSearchText(item.region);
-      const searchable = `${name} ${region}`.trim();
+      const aliases = normalizeSearchText((item.aliases || []).join(" "));
+      const searchable = `${name} ${region} ${aliases}`.trim();
       if (!tokens.every((token) => searchable.includes(token))) return null;
 
       let score = 4;
@@ -48,6 +50,7 @@ export class CourseService {
     this.datasetCache = new Map();
     this.currentFuse = null;
     this.currentDocs = [];
+    this.customCourses = null;
     this.coursesIndex = null;
     this.usStates = [];
     this.currentCountry = (typeof localStorage !== "undefined" && localStorage.getItem(LS_COUNTRY)) || config.defaultCountry || "gb";
@@ -122,6 +125,22 @@ export class CourseService {
     return this.usStates;
   }
 
+  async loadCustomCourses() {
+    if (this.customCourses) return this.customCourses;
+    try {
+      const res = await fetch(`${this.datasetBasePath}/custom.json`);
+      if (!res.ok) {
+        this.customCourses = [];
+        return this.customCourses;
+      }
+      const data = await res.json();
+      this.customCourses = Array.isArray(data) ? data : [];
+    } catch {
+      this.customCourses = [];
+    }
+    return this.customCourses;
+  }
+
   async loadDataset(path) {
     const fullPath = `${this.datasetBasePath}/${path}`;
     if (this.datasetCache.has(fullPath)) return this.datasetCache.get(fullPath);
@@ -151,17 +170,23 @@ export class CourseService {
     }
 
     const raw = await this.loadDataset(path);
-    this.currentDocs = (Array.isArray(raw) ? raw : []).map((row, idx) => ({
+    const custom = await this.loadCustomCourses();
+    const merged = applyCustomCourses(raw, custom, {
+      country: this.currentCountry,
+      state: this.currentState,
+    });
+    this.currentDocs = merged.rows.map((row, idx) => ({
       idx,
       name: row[0] || "",
       lat: Number(row[1]),
       lon: Number(row[2]),
       region: row[3] || "",
+      aliases: aliasesForIndex(merged.extras, idx),
     }));
 
     if (typeof Fuse !== "undefined") {
       this.currentFuse = new Fuse(this.currentDocs, {
-        keys: ["name", "region"],
+        keys: ["name", "region", "aliases"],
         threshold: 0.35,
         ignoreLocation: true,
       });
