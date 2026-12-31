@@ -154,4 +154,7 @@
   .fw-shot-target-row input,.fw-shot-planner select,.fw-bag select,.fw-bag input,.field input[type=number]{color:#F4EFE6;background:transparent}
   .fw-fast-disclaimer,.small,.fw-shot-label,.metric span{color:#D9CBB0}
   .metric,.fw-shot-choice,.fw-fast-metrics>span{background:#174536;color:#F4EFE6}
+  .fw-shot-planner h2,.fw-fast-wind h2,.fw-shot-target-row input,.fw-shot-target-row span,.fw-bag-progress,.fw-club-suggestion strong,.fw-bag-inline,.fw-ground-details>summary,.fw-shot-change,.fw-shot-more summary,.fw-bearing-details>summary,.fw-fast-wind-header .small,.fw-fast-metrics small,.fw-shot-choice-kicker,.fw-bag-units,.fw-bag select,.fw-bag input{color:#F4EFE6}
+  .fw-shot-chips>span,.fw-ground-details>summary,.fw-bag-icon{background:#174536;color:#F4EFE6;border-color:rgba(244,239,230,.16)}
+  .fw-shot-target-row input::placeholder{color:#D9CBB0}
 }

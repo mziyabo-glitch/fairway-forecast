@@ -1,4 +1,4 @@
-import { esc } from "../../../shared/utils.js?v=20261231-augusta-2";
+import { esc } from "../../../shared/utils.js?v=20261231-augusta-3";
 
 function row(label, value) {
   return `<p class="fw-dim-row"><span>${esc(label)}</span><strong>${esc(String(value))}</strong></p>`;

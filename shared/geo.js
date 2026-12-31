@@ -1,6 +1,6 @@
 /** Nearby-course helpers — extractable for tests and later cloud sync. */
 
-import { calculateDistance } from "./utils.js?v=20261231-augusta-2";
+import { calculateDistance } from "./utils.js?v=20261231-augusta-3";
 
 export function courseDistanceKm(lat, lon, course) {
   if (!Number.isFinite(lat) || !Number.isFinite(lon)) return null;

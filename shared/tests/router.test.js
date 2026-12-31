@@ -1,6 +1,6 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
-import { tabFromPath, pathForTab, getDevBase, isDevRoute } from "../../dev/js/router.js?v=20261231-augusta-2";
+import { tabFromPath, pathForTab, getDevBase, isDevRoute } from "../../dev/js/router.js?v=20261231-augusta-3";
 
 describe("History API helpers", () => {
   it("maps /dev/ paths to tabs", () => {

@@ -1,6 +1,6 @@
 /** Presentation helpers. These label scores and weather; they do not change scoring. */
 
-import { fmtTimeCourse, weatherIdToIcon, windSpeedMph } from "./utils.js?v=20261231-augusta-2";
+import { fmtTimeCourse, weatherIdToIcon, windSpeedMph } from "./utils.js?v=20261231-augusta-3";
 
 export const PLAYABLE_SCORE_MIN = 65;
 

@@ -1,7 +1,7 @@
-import { loadWindEstimate } from "../../shared/wind-source.js?v=20261231-augusta-2";
-import { windRelativeToShot, cardinal, wrapBearing, signedAngle } from "../../shared/wind-caddie.js?v=20261231-augusta-2";
-import { PersistenceService } from "../../shared/persistence.js?v=20261231-augusta-2";
-import { initClubBag, syncClubBag } from "./components/ClubBag.js?v=20261231-augusta-2";
+import { loadWindEstimate } from "../../shared/wind-source.js?v=20261231-augusta-3";
+import { windRelativeToShot, cardinal, wrapBearing, signedAngle } from "../../shared/wind-caddie.js?v=20261231-augusta-3";
+import { PersistenceService } from "../../shared/persistence.js?v=20261231-augusta-3";
+import { initClubBag, syncClubBag } from "./components/ClubBag.js?v=20261231-augusta-3";
 
 document.querySelector(".fw-fast-app").hidden = false;
 const $ = id => document.getElementById(id);

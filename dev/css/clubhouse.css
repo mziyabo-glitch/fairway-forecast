@@ -11,6 +11,11 @@ body {
   outline-offset: 2px;
 }
 
+.fw-course-header :focus-visible,
+.fw-course-header-mount :focus-visible {
+  outline-color: var(--cream);
+}
+
 .fw-page-title,
 .fw-home-title,
 .fw-section-title,

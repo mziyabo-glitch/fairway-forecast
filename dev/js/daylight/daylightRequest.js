@@ -8,7 +8,7 @@ import {
   needsDevDaylightFetch,
   parseOpenMeteoDaylight,
   providerDaylightSeries,
-} from "./eveningPractice.js?v=20261231-augusta-2";
+} from "./eveningPractice.js?v=20261231-augusta-3";
 
 const OPEN_METEO = "https://api.open-meteo.com/v1/forecast";
 

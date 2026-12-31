@@ -1,6 +1,6 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
-import { normalizeWeather } from "../weather-service.js?v=20261231-augusta-2";
+import { normalizeWeather } from "../weather-service.js?v=20261231-augusta-3";
 describe("Worker and OpenWeather wind mapping",()=>{
  it("reads Worker flat wind fields from current data",()=>{
   const normalized=normalizeWeather({current:{dt:1000,wind_speed:5,wind_gust:8,wind_deg:225}});

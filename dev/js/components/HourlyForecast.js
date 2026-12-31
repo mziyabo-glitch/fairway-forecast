@@ -1,12 +1,12 @@
-import { esc, fmtTimeCourse, weatherIdToIcon, windDegToCardinal, roundNum, tempUnit } from "../../../shared/utils.js?v=20261231-augusta-2";
+import { esc, fmtTimeCourse, weatherIdToIcon, windDegToCardinal, roundNum, tempUnit } from "../../../shared/utils.js?v=20261231-augusta-3";
 import {
   formatHourlyDate,
   formatWindSpeed,
   isNightAtCourse,
   rainChanceVsAmount,
   renderWeatherGlyph,
-} from "../../../shared/presentation.js?v=20261231-augusta-2";
-import { rainIntensityCategory } from "../../../shared/utils.js?v=20261231-augusta-2";
+} from "../../../shared/presentation.js?v=20261231-augusta-3";
+import { rainIntensityCategory } from "../../../shared/utils.js?v=20261231-augusta-3";
 
 export function renderHourlyForecast({
   hourly = [],

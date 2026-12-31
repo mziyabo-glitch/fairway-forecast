@@ -1,5 +1,5 @@
-import { esc } from "../../../shared/utils.js?v=20261231-augusta-2";
-import { renderWeatherGlyph } from "../../../shared/presentation.js?v=20261231-augusta-2";
+import { esc } from "../../../shared/utils.js?v=20261231-augusta-3";
+import { renderWeatherGlyph } from "../../../shared/presentation.js?v=20261231-augusta-3";
 
 export function renderDayForecastStrip(days, selectedDateKey, dayScores = {}) {
   if (!days?.length) {

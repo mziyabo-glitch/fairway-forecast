@@ -1,6 +1,6 @@
-import { roundClock } from "../rounds/editRound.js?v=20261231-augusta-2";
-import { esc, scoreToVerdict } from "../../../shared/utils.js?v=20261231-augusta-2";
-import { renderAlertList } from "./AlertsView.js?v=20261231-augusta-2";
+import { roundClock } from "../rounds/editRound.js?v=20261231-augusta-3";
+import { esc, scoreToVerdict } from "../../../shared/utils.js?v=20261231-augusta-3";
+import { renderAlertList } from "./AlertsView.js?v=20261231-augusta-3";
 
 function formatChecked(ms) {
   if (ms == null || !Number.isFinite(Number(ms))) return "";

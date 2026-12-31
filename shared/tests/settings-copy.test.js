@@ -1,6 +1,6 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
-import { renderSettingsView } from "../../dev/js/views/SettingsView.js?v=20261231-augusta-2";
+import { renderSettingsView } from "../../dev/js/views/SettingsView.js?v=20261231-augusta-3";
 
 describe("settings consumer wording", () => {
   it("hides developer labels", () => {
