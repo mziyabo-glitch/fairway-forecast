@@ -1,12 +1,12 @@
 import { beforeEach, describe, it } from "node:test";
 import assert from "node:assert/strict";
-import { devFeatures } from "../../dev/js/config/devFeatures.js?v=20261231-augusta-1";
+import { devFeatures } from "../../dev/js/config/devFeatures.js?v=20261231-augusta-2";
 import {
   DevAnalyticsEvents,
   getDevAnalyticsBuffer,
   resetDevAnalytics,
   trackDevEvent,
-} from "../../dev/js/analytics/analytics.js?v=20261231-augusta-1";
+} from "../../dev/js/analytics/analytics.js?v=20261231-augusta-2";
 
 describe("dev analytics", () => {
   beforeEach(() => {

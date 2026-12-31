@@ -1,6 +1,6 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
-import { getVerdictCue, renderGolfVerdictHero } from "../../dev/js/components/GolfVerdictHero.js?v=20261231-augusta-1";
+import { getVerdictCue, renderGolfVerdictHero } from "../../dev/js/components/GolfVerdictHero.js?v=20261231-augusta-2";
 
 describe("golf verdict cue", () => {
   it("shows the factor that actually reduced the score", () => {

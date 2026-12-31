@@ -125,10 +125,11 @@ body {
     --surface: #12382C;
     --surface-2: #174536;
     --border: rgba(244, 239, 230, 0.14);
-    --cream: #0B2E24;
+    --cream: #F4EFE6;
     --fairway: #E8D7B0;
   }
 
   body { background: #0B2E24; color: #F4EFE6; }
+  .fw-static-brand { color: #F4EFE6; }
   .fw-static-card h2 { color: #F4EFE6; }
 }

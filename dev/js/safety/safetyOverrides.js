@@ -3,8 +3,8 @@
  * The objective weather score is left untouched.
  */
 
-import { getWindowData } from "../../../shared/forecast-engine.js?v=20261231-augusta-1";
-import { tempToCelsius, windSpeedMph } from "../../../shared/utils.js?v=20261231-augusta-1";
+import { getWindowData } from "../../../shared/forecast-engine.js?v=20261231-augusta-2";
+import { tempToCelsius, windSpeedMph } from "../../../shared/utils.js?v=20261231-augusta-2";
 
 export const SAFETY_LABEL = "Safety risk";
 

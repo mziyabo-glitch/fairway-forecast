@@ -1,5 +1,5 @@
-import { isDevFeatureEnabled } from "../config/devFeatures.js?v=20261231-augusta-1";
-import { isDevRoute } from "../router.js?v=20261231-augusta-1";
+import { isDevFeatureEnabled } from "../config/devFeatures.js?v=20261231-augusta-2";
+import { isDevRoute } from "../router.js?v=20261231-augusta-2";
 
 const MAX_BUFFER = 100;
 

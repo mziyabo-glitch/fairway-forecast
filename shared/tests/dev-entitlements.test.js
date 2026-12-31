@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import {
   canAccess, defaultEntitlementTier, getEntitlementTier,
   resetEntitlementTier, setEntitlementTier,
-} from "../../dev/js/entitlements/entitlements.js?v=20261231-augusta-1";
+} from "../../dev/js/entitlements/entitlements.js?v=20261231-augusta-2";
 
 const tools = [
   "unlimitedSavedRounds", "weatherAlerts", "radar", "extendedOutlook",

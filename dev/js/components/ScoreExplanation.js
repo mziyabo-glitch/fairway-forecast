@@ -1,4 +1,4 @@
-import { esc } from "../../../shared/utils.js?v=20261231-augusta-1";
+import { esc } from "../../../shared/utils.js?v=20261231-augusta-2";
 
 export function renderScoreExplanationBody({ score, factors, decision, verdict }) {
   const factorList = factors || verdict?.factors || [];

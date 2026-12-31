@@ -1,9 +1,9 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { buildShotAdvice } from "../shot-adviser.js?v=20261231-augusta-1";
-import { defaultBag, updateCarry } from "../club-bag.js?v=20261231-augusta-1";
-import { readRainForWind } from "../wind-source.js?v=20261231-augusta-1";
+import { buildShotAdvice } from "../shot-adviser.js?v=20261231-augusta-2";
+import { defaultBag, updateCarry } from "../club-bag.js?v=20261231-augusta-2";
+import { readRainForWind } from "../wind-source.js?v=20261231-augusta-2";
 const bag=()=>{
  let b=defaultBag();
  b=updateCarry(b,"7i",150);
