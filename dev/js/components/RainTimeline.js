@@ -1,4 +1,4 @@
-import { esc } from "../../../shared/utils.js?v=20261231-analytics-1";
+import { esc } from "../../../shared/utils.js?v=20261231-analytics-2";
 
 function intensityWord(key) {
   const map = {

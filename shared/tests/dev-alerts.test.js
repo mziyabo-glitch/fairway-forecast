@@ -1,7 +1,7 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
-import { ALERT_TYPES, compareRoundWeather, suppressDuplicateAlerts } from "../../dev/js/alerts/compareRoundWeather.js?v=20261231-analytics-1";
-import { createNotificationAdapter } from "../../dev/js/alerts/notificationAdapter.js?v=20261231-analytics-1";
+import { ALERT_TYPES, compareRoundWeather, suppressDuplicateAlerts } from "../../dev/js/alerts/compareRoundWeather.js?v=20261231-analytics-2";
+import { createNotificationAdapter } from "../../dev/js/alerts/notificationAdapter.js?v=20261231-analytics-2";
 
 const base = {
   score: 82,
