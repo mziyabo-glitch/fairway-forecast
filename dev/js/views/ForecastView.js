@@ -1,22 +1,22 @@
-import { renderDayForecastStrip, wireDayForecastStrip } from "../components/DayForecastStrip.js";
+import { renderDayForecastStrip, wireDayForecastStrip } from "../components/DayForecastStrip.js?v=20261231-cache-fix-1";
 import {
   renderGolfVerdictHero,
   renderVerdictHeroSkeleton,
   wireGolfVerdictHero,
-} from "../components/GolfVerdictHero.js?v=20261005-round-flow";
-import { renderRoundSelector, wireRoundSelector } from "../components/RoundSelector.js?v=20261005-round-flow";
-import { renderRainTimeline, renderRainTimelineSkeleton } from "../components/RainTimeline.js";
-import { renderWeatherImpactCards } from "../components/WeatherImpactCard.js";
+} from "../components/GolfVerdictHero.js?v=20261231-cache-fix-1";
+import { renderRoundSelector, wireRoundSelector } from "../components/RoundSelector.js?v=20261231-cache-fix-1";
+import { renderRainTimeline, renderRainTimelineSkeleton } from "../components/RainTimeline.js?v=20261231-cache-fix-1";
+import { renderWeatherImpactCards } from "../components/WeatherImpactCard.js?v=20261231-cache-fix-1";
 import {
   renderBestTeeTimeCard,
   renderScoreExplanationBody,
   wireBestTeeTimeCard,
-} from "../components/ScoreExplanation.js";
-import { renderHourlyForecast, wireHourlyForecast } from "../components/HourlyForecast.js";
-import { renderPremiumLocks, wirePremiumLocks } from "../components/PremiumLock.js?v=20261231-site-review-3";
-import { openSheet } from "../components/AppShell.js?v=20261005-round-flow";
-import { esc, fmtTimeCourse } from "../../../shared/utils.js";
-import { wireEveningPractice } from "../components/EveningPractice.js";
+} from "../components/ScoreExplanation.js?v=20261231-cache-fix-1";
+import { renderHourlyForecast, wireHourlyForecast } from "../components/HourlyForecast.js?v=20261231-cache-fix-1";
+import { renderPremiumLocks, wirePremiumLocks } from "../components/PremiumLock.js?v=20261231-cache-fix-1";
+import { openSheet } from "../components/AppShell.js?v=20261231-cache-fix-1";
+import { esc, fmtTimeCourse } from "../../../shared/utils.js?v=20261231-cache-fix-1";
+import { wireEveningPractice } from "../components/EveningPractice.js?v=20261231-cache-fix-1";
 
 export function renderForecastView(state) {
   const {

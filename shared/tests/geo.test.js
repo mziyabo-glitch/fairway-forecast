@@ -6,7 +6,7 @@ import {
   formatDistance,
   formatRadiusLabel,
   usesImperialDistance,
-} from "../geo.js";
+} from "../geo.js?v=20261231-cache-fix-1";
 
 const swindon = { lat: 51.568, lon: -1.772 };
 

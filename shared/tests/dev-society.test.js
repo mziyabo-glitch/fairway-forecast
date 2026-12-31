@@ -1,8 +1,8 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
-import { computeGolfVerdict, getWindowData } from "../forecast-engine.js";
-import { courseDayStartSec } from "../timezone.js";
-import { generateSocietySlots } from "../../dev/js/society/societySlots.js";
+import { computeGolfVerdict, getWindowData } from "../forecast-engine.js?v=20261231-cache-fix-1";
+import { courseDayStartSec } from "../timezone.js?v=20261231-cache-fix-1";
+import { generateSocietySlots } from "../../dev/js/society/societySlots.js?v=20261231-cache-fix-1";
 
 function hour(dt, overrides = {}) {
   return {

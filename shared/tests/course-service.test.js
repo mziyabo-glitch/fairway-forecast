@@ -1,8 +1,8 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { CourseService } from "../course-service.js";
-import { applyCustomCourses } from "../course-custom.js";
+import { CourseService } from "../course-service.js?v=20261231-cache-fix-1";
+import { applyCustomCourses } from "../course-custom.js?v=20261231-cache-fix-1";
 
 describe("course search fallback", () => {
   it("searches the local dataset when Fuse is unavailable", () => {

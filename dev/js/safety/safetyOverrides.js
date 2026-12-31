@@ -3,8 +3,8 @@
  * The objective weather score is left untouched.
  */
 
-import { getWindowData } from "../../../shared/forecast-engine.js?v=20261005-round-flow";
-import { tempToCelsius, windSpeedMph } from "../../../shared/utils.js";
+import { getWindowData } from "../../../shared/forecast-engine.js?v=20261231-cache-fix-1";
+import { tempToCelsius, windSpeedMph } from "../../../shared/utils.js?v=20261231-cache-fix-1";
 
 export const SAFETY_LABEL = "Safety risk";
 

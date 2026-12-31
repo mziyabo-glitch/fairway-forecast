@@ -1,6 +1,6 @@
-import { esc } from "../../../shared/utils.js";
-import { scoreGuideText, teeScoreCaption } from "../../../shared/presentation.js";
-import { renderLoadingMark } from "./BrandMark.js";
+import { esc } from "../../../shared/utils.js?v=20261231-cache-fix-1";
+import { scoreGuideText, teeScoreCaption } from "../../../shared/presentation.js?v=20261231-cache-fix-1";
+import { renderLoadingMark } from "./BrandMark.js?v=20261231-cache-fix-1";
 
 const WEATHER_CUES = {
   "☀️": { icon: "sun", text: "Selected window: clear" },

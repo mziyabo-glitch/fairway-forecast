@@ -1,9 +1,9 @@
-import { esc, fmtTimeCourse, scoreToVerdict } from "../../../shared/utils.js";
-import { iconMatchingVerdict, teeScoreCaption } from "../../../shared/presentation.js";
-import { renderFavouriteStar, wireFavouriteStars } from "../components/FavouriteStar.js";
-import { renderShareButton, wireShareButtons } from "../components/ShareCourseButton.js";
-import { renderPremiumLocks, wirePremiumLocks } from "../components/PremiumLock.js?v=20261005-owner-google";
-import { renderFirstRunIntro, renderLoadingMark } from "../components/BrandMark.js";
+import { esc, fmtTimeCourse, scoreToVerdict } from "../../../shared/utils.js?v=20261231-cache-fix-1";
+import { iconMatchingVerdict, teeScoreCaption } from "../../../shared/presentation.js?v=20261231-cache-fix-1";
+import { renderFavouriteStar, wireFavouriteStars } from "../components/FavouriteStar.js?v=20261231-cache-fix-1";
+import { renderShareButton, wireShareButtons } from "../components/ShareCourseButton.js?v=20261231-cache-fix-1";
+import { renderPremiumLocks, wirePremiumLocks } from "../components/PremiumLock.js?v=20261231-cache-fix-1";
+import { renderFirstRunIntro, renderLoadingMark } from "../components/BrandMark.js?v=20261231-cache-fix-1";
 
 function greeting() {
   const h = new Date().getHours();

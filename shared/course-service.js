@@ -1,12 +1,21 @@
 /** Static course datasets, search, and favourites */
 
-import { findNearbyCourses } from "./geo.js";
-import { parseCourseParam } from "./course-share.js";
-import { PersistenceService, favKey } from "./persistence.js";
-import { aliasesForIndex, applyCustomCourses } from "./course-custom.js";
+import { findNearbyCourses } from "./geo.js?v=20261231-cache-fix-1";
+import { parseCourseParam } from "./course-share.js?v=20261231-cache-fix-1";
+import { PersistenceService, favKey } from "./persistence.js?v=20261231-cache-fix-1";
+import { aliasesForIndex, applyCustomCourses } from "./course-custom.js?v=20261231-cache-fix-1";
 
 const LS_COUNTRY = "ff_country";
 const LS_STATE = "ff_state";
+
+function assetVersion() {
+  if (typeof document === "undefined") return "20261231-cache-fix-1";
+  return document.querySelector('meta[name="fw-asset-version"]')?.content || "20261231-cache-fix-1";
+}
+
+function datasetUrl(base, file) {
+  return `${base}/${file}?v=${encodeURIComponent(assetVersion())}`;
+}
 
 function normalizeSearchText(value) {
   return String(value || "")
@@ -98,7 +107,7 @@ export class CourseService {
 
   async loadCatalog() {
     if (this.coursesIndex) return this.coursesIndex;
-    const res = await fetch(`${this.datasetBasePath}/index.json`);
+    const res = await fetch(datasetUrl(this.datasetBasePath, "index.json"));
     if (!res.ok) throw new Error("Could not load course catalog.");
     this.coursesIndex = await res.json();
 
@@ -142,7 +151,7 @@ export class CourseService {
 
   async loadUsStates() {
     if (this.usStates.length) return this.usStates;
-    const res = await fetch(`${this.datasetBasePath}/us_index.json`);
+    const res = await fetch(datasetUrl(this.datasetBasePath, "us_index.json"));
     if (!res.ok) return [];
     const data = await res.json();
     this.usStates = Array.isArray(data?.states) ? data.states : [];
@@ -152,7 +161,7 @@ export class CourseService {
   async loadCustomCourses() {
     if (this.customCourses !== null) return this.customCourses;
     try {
-      const res = await fetch(`${this.datasetBasePath}/custom.json`);
+      const res = await fetch(datasetUrl(this.datasetBasePath, "custom.json"));
       if (!res.ok) return [];
       const data = await res.json();
       this.customCourses = Array.isArray(data) ? data : [];
@@ -163,7 +172,7 @@ export class CourseService {
   }
 
   async loadDataset(path) {
-    const fullPath = `${this.datasetBasePath}/${path}`;
+    const fullPath = datasetUrl(this.datasetBasePath, path);
     if (this.datasetCache.has(fullPath)) return this.datasetCache.get(fullPath);
 
     const res = await fetch(fullPath);

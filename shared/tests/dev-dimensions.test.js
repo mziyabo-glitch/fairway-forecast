@@ -1,34 +1,34 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
-import { devFeatures } from "../../dev/js/config/devFeatures.js";
+import { devFeatures } from "../../dev/js/config/devFeatures.js?v=20261231-cache-fix-1";
 import {
   buildDaylightWindow,
   buildPracticePlan,
   estimatedDurationMins,
-} from "../../dev/js/daylight/eveningPractice.js";
-import { assessForecastConfidence } from "../../dev/js/confidence/forecastConfidence.js";
+} from "../../dev/js/daylight/eveningPractice.js?v=20261231-cache-fix-1";
+import { assessForecastConfidence } from "../../dev/js/confidence/forecastConfidence.js?v=20261231-cache-fix-1";
 import {
   COURSE_STATUS_STALE_MS,
   buildGolferReport,
   buildOfficialStatus,
   isStaleTimestamp,
   presentCourseStatus,
-} from "../../dev/js/course-status/courseStatus.js";
-import { buildForecastDimensions } from "../../dev/js/dimensions/forecastDimensions.js";
-import { assessGroundConditionRisk } from "../../dev/js/ground/groundCondition.js";
-import { loadDevGroundSignals } from "../../dev/js/ground/groundRequest.js";
+} from "../../dev/js/course-status/courseStatus.js?v=20261231-cache-fix-1";
+import { buildForecastDimensions } from "../../dev/js/dimensions/forecastDimensions.js?v=20261231-cache-fix-1";
+import { assessGroundConditionRisk } from "../../dev/js/ground/groundCondition.js?v=20261231-cache-fix-1";
+import { loadDevGroundSignals } from "../../dev/js/ground/groundRequest.js?v=20261231-cache-fix-1";
 import {
   computePersonalFit,
   loadGolferPreferences,
   normalizeGolferPreferences,
   saveGolferPreferences,
-} from "../../dev/js/preferences/golferPreferences.js";
+} from "../../dev/js/preferences/golferPreferences.js?v=20261231-cache-fix-1";
 import {
   SAFETY_LABEL,
   SAFETY_THRESHOLDS,
   evaluateSafetyOverrides,
   safetyVerdictDisplay,
-} from "../../dev/js/safety/safetyOverrides.js";
+} from "../../dev/js/safety/safetyOverrides.js?v=20261231-cache-fix-1";
 
 const comfortable = {
   maxPrecipProb: 10,

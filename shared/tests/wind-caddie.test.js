@@ -7,7 +7,7 @@ import {
   windArrowRelativeToShot,
   classifyWindOnShot,
   headingFromOrientationEvent,
-} from "../../shared/wind-caddie.js";
+} from "../../shared/wind-caddie.js?v=20261231-cache-fix-1";
 const wind=(from,to,speed=16)=>windRelativeToShot({windFrom:from,shotBearing:to,speedMph:speed});
 describe("shot wind components",()=>{
  it("wind from target is all headwind",()=>{const r=wind(0,0);assert.equal(r.headMagnitudeMph,16);assert.equal(r.crossMagnitudeMph,0);assert.equal(r.headType,"Headwind");});

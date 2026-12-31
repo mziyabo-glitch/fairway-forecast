@@ -1,5 +1,5 @@
-import { esc } from "../../../shared/utils.js";
-import { renderSiteFooter } from "./SiteFooter.js";
+import { esc } from "../../../shared/utils.js?v=20261231-cache-fix-1";
+import { renderSiteFooter } from "./SiteFooter.js?v=20261231-cache-fix-1";
 
 function isDevPreview() {
   try {
