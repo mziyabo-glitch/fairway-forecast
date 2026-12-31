@@ -3,8 +3,8 @@
  * personalFitScore is separate from the objective weather score in computeGolfVerdict.
  */
 
-import { clamp } from "../../../shared/utils.js?v=20261231-augusta-3";
-import { createJsonStore } from "../storage/jsonStore.js?v=20261231-augusta-3";
+import { clamp } from "../../../shared/utils.js?v=20261231-analytics-1";
+import { createJsonStore } from "../storage/jsonStore.js?v=20261231-analytics-1";
 
 const store = createJsonStore("fw_dev_golfer_prefs_v1");
 const SET_STORE = createJsonStore("fw_dev_golfer_prefs_set_v1");

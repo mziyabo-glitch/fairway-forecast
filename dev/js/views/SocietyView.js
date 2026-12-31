@@ -1,4 +1,4 @@
-import { esc } from "../../../shared/utils.js?v=20261231-augusta-3";
+import { esc } from "../../../shared/utils.js?v=20261231-analytics-1";
 
 function courseOptions(courses, selectedId) {
   if (!courses.length) return `<option value="">Choose a course first</option>`;

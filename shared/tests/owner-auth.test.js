@@ -1,6 +1,6 @@
 import { describe, it, before } from "node:test";
 import assert from "node:assert/strict";
-import { handleOwnerAuth, verifyGoogleCredential } from "../../workers/owner-auth.js?v=20261231-augusta-3";
+import { handleOwnerAuth, verifyGoogleCredential } from "../../workers/owner-auth.js?v=20261231-analytics-1";
 
 const now = 1_800_000_000;
 const origin = "https://www.fairwayweather.com";

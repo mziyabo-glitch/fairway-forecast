@@ -1,9 +1,9 @@
-import { esc, fmtTimeCourse, scoreToVerdict } from "../../../shared/utils.js?v=20261231-augusta-3";
-import { iconMatchingVerdict, renderWeatherGlyph, teeScoreCaption } from "../../../shared/presentation.js?v=20261231-augusta-3";
-import { renderFavouriteStar, wireFavouriteStars } from "../components/FavouriteStar.js?v=20261231-augusta-3";
-import { renderShareButton, wireShareButtons } from "../components/ShareCourseButton.js?v=20261231-augusta-3";
-import { renderPremiumLocks, wirePremiumLocks } from "../components/PremiumLock.js?v=20261231-augusta-3";
-import { renderFirstRunIntro, renderLoadingMark } from "../components/BrandMark.js?v=20261231-augusta-3";
+import { esc, fmtTimeCourse, scoreToVerdict } from "../../../shared/utils.js?v=20261231-analytics-1";
+import { iconMatchingVerdict, renderWeatherGlyph, teeScoreCaption } from "../../../shared/presentation.js?v=20261231-analytics-1";
+import { renderFavouriteStar, wireFavouriteStars } from "../components/FavouriteStar.js?v=20261231-analytics-1";
+import { renderShareButton, wireShareButtons } from "../components/ShareCourseButton.js?v=20261231-analytics-1";
+import { renderPremiumLocks, wirePremiumLocks } from "../components/PremiumLock.js?v=20261231-analytics-1";
+import { renderFirstRunIntro, renderLoadingMark } from "../components/BrandMark.js?v=20261231-analytics-1";
 
 function greeting() {
   const h = new Date().getHours();

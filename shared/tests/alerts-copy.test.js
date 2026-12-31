@@ -1,6 +1,6 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
-import { renderAlertsView } from "../../dev/js/views/AlertsView.js?v=20261231-augusta-3";
+import { renderAlertsView } from "../../dev/js/views/AlertsView.js?v=20261231-analytics-1";
 
 describe("alerts consumer copy", () => {
   it("explains what an alert is, when it appears, and how to turn it off", () => {
