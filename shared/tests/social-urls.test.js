@@ -38,10 +38,10 @@ function walk(dir, files = []) {
 }
 
 function assertExactSocialHrefs(html, label) {
-  assert.match(html, new RegExp(`href="${INSTAGRAM}"`), `${label} Instagram`);
-  assert.match(html, new RegExp(`href="${YOUTUBE}"`), `${label} YouTube`);
-  assert.match(html, new RegExp(`href="${FACEBOOK.replace("?", "\\?")}"`), `${label} Facebook`);
-  assert.doesNotMatch(html, /instagram\.com\/fairwayweather\.golf\//, `${label} Instagram trailing slash`);
+  assert.equal(html.includes(`href="${INSTAGRAM}"`), true, `${label} Instagram`);
+  assert.equal(html.includes(`href="${YOUTUBE}"`), true, `${label} YouTube`);
+  assert.equal(html.includes(`href="${FACEBOOK}"`), true, `${label} Facebook`);
+  assert.equal(html.includes("instagram.com/fairwayweather.golf/"), false, `${label} Instagram trailing slash`);
 }
 
 describe("social URLs", () => {
