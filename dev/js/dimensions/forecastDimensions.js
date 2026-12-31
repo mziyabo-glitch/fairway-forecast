@@ -16,6 +16,7 @@ export function buildForecastDimensions({
   flags = {},
   verdict = null,
   preferences = null,
+  preferencesSet = false,
   nowUnix,
   teeTimeUnix,
   windowHours = 4,
@@ -31,7 +32,7 @@ export function buildForecastDimensions({
 } = {}) {
   const weatherScore = Number.isFinite(verdict?.score) ? verdict.score : null;
   const personalFit =
-    on(flags, "golferPreferences") && verdict
+    on(flags, "golferPreferences") && verdict && preferencesSet
       ? computePersonalFit({ metrics: verdict.metrics, preferences })
       : null;
   const confidence = on(flags, "forecastConfidence") && verdict

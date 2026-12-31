@@ -71,14 +71,26 @@ export function formatWindLine(conditions, compass = {}) {
     shotBearing = null,
   } = compass;
   const base = `${conditions.windCardinal ? `${conditions.windCardinal} ` : ""}${conditions.windMph} mph forecast`;
+  const selected = compass.windOnShot;
+  const selectedLabel =
+    selected === "head" ? "Headwind" : selected === "tail" ? "Tailwind" : selected === "cross" ? "Crosswind" : "";
+  const compassAgrees =
+    !relativeLabel ||
+    !selectedLabel ||
+    String(relativeLabel).toLowerCase().includes(selectedLabel.toLowerCase().replace("wind", "").trim()) ||
+    (selected === "cross" && /cross/i.test(relativeLabel));
+  const explanation = selectedLabel
+    ? compassAgrees && relativeLabel
+      ? relativeLabel
+      : selectedLabel
+    : relativeLabel;
   if (compassActive && relativeArrow) {
     const aim =
       shotBearing != null ? ` · ${relativeArrow} at ${shotBearing}° ${cardinal(shotBearing)}` : ` · ${relativeArrow} on your shot`;
-    const detail = relativeLabel ? ` · ${relativeLabel}` : "";
-    return `${base}${aim}${detail}`;
+    return `${base}${aim}${explanation ? ` · ${explanation}` : ""}`;
   }
   const abs = conditions.windArrow ? `${conditions.windArrow} ${base}` : base;
-  return abs;
+  return explanation ? `${abs} · ${explanation}` : abs;
 }
 
 export function renderShotCaddieView(state) {
@@ -123,6 +135,7 @@ export function renderShotCaddieView(state) {
   if (!hasWeather) {
     return `
       <div class="fw-view fw-view-shot">
+        <button type="button" class="fw-shot-back" id="fwShotBack">Caddies</button>
         <h1 class="fw-shot-title">Shot Caddie</h1>
         <p class="fw-shot-empty">${loading ? "Loading the course forecast…" : "Open a course forecast first. Wind and rain come from that forecast."}</p>
         ${loading ? "" : `<button type="button" class="fw-btn fw-btn-primary fw-shot-plan" id="fwShotGoForecast">Forecast</button>`}
@@ -130,7 +143,7 @@ export function renderShotCaddieView(state) {
   }
 
   const aimLine = formatAimLine(compass);
-  const windText = formatWindLine(conditions, compass);
+  const windText = formatWindLine(conditions, { ...compass, windOnShot });
   const compassStatus = compass.status ? esc(compass.status) : "";
   const pointLabel = compass.locked ? "Re-aim" : "Point at target";
   const showPointControl = conditions.windKnown;
@@ -159,6 +172,7 @@ export function renderShotCaddieView(state) {
 
   return `
     <div class="fw-view fw-view-shot">
+      <button type="button" class="fw-shot-back" id="fwShotBack">Caddies</button>
       <h1 class="fw-shot-title">Shot Caddie</h1>
       ${compassControls}
       <p class="fw-shot-distance-label">Target distance</p>
@@ -176,7 +190,7 @@ export function renderShotCaddieView(state) {
       ${compass.manualWind && compass.compassActive ? `<p class="fw-shot-note">Wind on shot set manually — tap Re-aim to follow the compass again.</p>` : ""}
       <p class="fw-shot-cond"><span>Rain</span> <strong>${esc(rainText)}</strong></p>
       ${conditions.rainLabel ? `<p class="fw-shot-note">Rain is for the whole course and tee time, not hole-by-hole.</p>` : ""}
-      <p class="fw-shot-cond"><span>Ground</span></p>
+      <p class="fw-shot-cond"><span>Ground</span> <strong>${esc(ground)}</strong></p>
       ${segments("ground", "Ground", GROUND_OPTIONS, ground)}
       <div id="fwShotResult" class="fw-shot-result">${renderShotResult(rec, units)}</div>
       <button type="button" class="fw-shot-clubs-link" id="fwMyClubs">My Clubs</button>

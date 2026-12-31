@@ -270,7 +270,7 @@ describe("day score strip", () => {
       hourly,
     };
     const ds = calculateDayScore(norm, new Date(Date.UTC(2027, 5, 22)), "metric", 4, "gb");
-    assert.equal(ds.bestWindowLabel, "07:02–08:54");
+    assert.equal(ds.bestWindowLabel, "07:00–09:00");
     assert.doesNotMatch(String(ds.bestWindowLabel), /16:54/);
   });
 });

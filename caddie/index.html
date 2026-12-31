@@ -74,13 +74,13 @@
   <script async src="https://unpkg.com/lucide@latest"></script>
   <script async src="https://cdn.jsdelivr.net/npm/fuse.js@7.0.0/dist/fuse.min.js"></script>
   <script src="/playability.js"></script>
-  <script src="/dev/config.js?v=20261231-boundary-lakes-2"></script>
+  <script src="/dev/config.js?v=20261231-site-review-3"></script>
 
   <link rel="stylesheet" href="/dev/css/tokens.css" />
   <link rel="stylesheet" href="/dev/css/app.css" />
-  <link rel="stylesheet" href="/dev/css/premium.css?v=20261231-boundary-lakes-2" />
+  <link rel="stylesheet" href="/dev/css/premium.css?v=20261231-site-review-3" />
 
-  <meta name="fw-asset-version" content="20261231-boundary-lakes-2" />
+  <meta name="fw-asset-version" content="20261231-site-review-3" />
   <script>
     /* Choose the homepage variant before first paint so How it works does not swap after load. */
     (function () {
@@ -177,6 +177,11 @@
               <path fill="#103f35" d="M0 163Q98 177 140 200H0ZM217 200Q329 163 400 178V200Z"/>
             </svg>
           </div>
+          <section class="fw-first-visit-hero" aria-label="What FairwayWeather does">
+            <p class="fw-first-visit-kicker">Know before you tee</p>
+            <p class="fw-first-visit-copy">Golf weather scored for your course and tee time.</p>
+            <a class="fw-btn fw-btn-primary" href="#fwCourseSearch" id="fwFindCourseCta">Find your course</a>
+          </section>
           <section class="fw-how-it-works" aria-label="How it works">
             <h2 class="fw-section-title">How it works</h2>
             <ol class="fw-how-steps">
@@ -236,12 +241,18 @@
       </main>
       <footer class="fw-site-footer" aria-label="Site links">
         <a class="fw-site-footer-link" href="https://www.instagram.com/fairwayweather.golf" target="_blank" rel="noopener">Follow @fairwayweather.golf on Instagram</a>
+        <a class="fw-site-footer-link" href="https://www.youtube.com/@FairwayWeatherGolf" target="_blank" rel="noopener">Follow @FairwayWeatherGolf on YouTube</a>
+        <a class="fw-site-footer-link" href="https://www.facebook.com/profile.php?id=61585883405833" target="_blank" rel="noopener">Facebook</a>
         <a class="fw-site-footer-link" href="mailto:hello@fairwayweather.com">Contact us</a>
         <a class="fw-site-footer-link" href="/about/">About / How it works</a>
         <a class="fw-site-footer-link" href="/privacy/">Privacy</a>
         <a class="fw-site-footer-link" href="/terms/">Terms</a>
         <p class="fw-site-footer-osm">Course data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors</p>
       </footer>
+      <nav class="fw-extra-nav" aria-label="Society and alerts">
+        <button type="button" class="fw-nav-item fw-extra-nav-item" data-tab="society">Society</button>
+        <button type="button" class="fw-nav-item fw-extra-nav-item" data-tab="alerts">Alerts</button>
+      </nav>
       <nav class="fw-bottom-nav" aria-label="Main navigation">
         <button type="button" class="fw-nav-item is-active" data-tab="home" aria-current="page"><span class="fw-nav-label">Home</span></button>
         <button type="button" class="fw-nav-item" data-tab="courses" aria-current="false"><span class="fw-nav-label">Courses</span></button>
@@ -261,7 +272,7 @@
     </div>
   </div>
   <script src="/dev/js/asset-reload.js"></script>
-  <script type="module" src="/dev/js/app.js?v=20261231-boundary-lakes-2"></script>
+  <script type="module" src="/dev/js/app.js?v=20261231-site-review-3"></script>
 </body>
 </html>
 

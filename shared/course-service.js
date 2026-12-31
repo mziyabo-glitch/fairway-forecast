@@ -17,6 +17,40 @@ function normalizeSearchText(value) {
     .trim();
 }
 
+function wordsOf(value) {
+  return normalizeSearchText(value).split(" ").filter(Boolean);
+}
+
+function tokenMatchesWords(token, words) {
+  return words.some((word) => word === token || word.startsWith(token));
+}
+
+export function courseMatchesQuery(item, query) {
+  const needle = normalizeSearchText(query);
+  const tokens = needle.split(" ").filter(Boolean);
+  if (!needle || !tokens.length) return false;
+  const words = [
+    ...wordsOf(item?.name),
+    ...wordsOf(item?.region),
+    ...wordsOf((item?.aliases || []).join(" ")),
+  ];
+  return tokens.every((token) => tokenMatchesWords(token, words));
+}
+
+function rankCourse(item, needle) {
+  const name = normalizeSearchText(item.name);
+  const region = normalizeSearchText(item.region);
+  const aliases = (item.aliases || []).map((alias) => normalizeSearchText(alias));
+  if (name === needle) return 0;
+  if (name.startsWith(needle)) return 1;
+  if (name.split(" ").some((word) => word.startsWith(needle))) return 2;
+  if (aliases.some((alias) => alias === needle || alias.startsWith(needle) || alias.split(" ").some((word) => word.startsWith(needle)))) {
+    return 3;
+  }
+  if (region === needle || region.split(" ").some((word) => word === needle || word.startsWith(needle))) return 4;
+  return 5;
+}
+
 function fallbackSearch(docs, query, limit) {
   const needle = normalizeSearchText(query);
   const tokens = needle.split(" ").filter(Boolean);
@@ -24,18 +58,8 @@ function fallbackSearch(docs, query, limit) {
 
   return docs
     .map((item) => {
-      const name = normalizeSearchText(item.name);
-      const region = normalizeSearchText(item.region);
-      const aliases = normalizeSearchText((item.aliases || []).join(" "));
-      const searchable = `${name} ${region} ${aliases}`.trim();
-      if (!tokens.every((token) => searchable.includes(token))) return null;
-
-      let score = 4;
-      if (name === needle) score = 0;
-      else if (name.startsWith(needle)) score = 1;
-      else if (name.split(" ").some((word) => word.startsWith(needle))) score = 2;
-      else if (name.includes(needle)) score = 3;
-      return { item, score };
+      if (!courseMatchesQuery(item, query)) return null;
+      return { item, score: rankCourse(item, needle) };
     })
     .filter(Boolean)
     .sort((a, b) => a.score - b.score || a.item.name.localeCompare(b.item.name))
@@ -196,9 +220,13 @@ export class CourseService {
     const q = (query || "").trim();
     if (!q) return [];
 
-    const matches = this.currentFuse
-      ? this.currentFuse.search(q, { limit: this.maxResults }).map(({ item }) => item)
-      : fallbackSearch(this.currentDocs, q, this.maxResults);
+    const ranked = fallbackSearch(this.currentDocs, q, Math.max(this.maxResults, 24));
+    const fuseHits = this.currentFuse
+      ? this.currentFuse.search(q, { limit: this.maxResults * 2 }).map(({ item }) => item)
+      : [];
+    const seen = new Set(ranked.map((item) => item.idx));
+    const extras = fuseHits.filter((item) => courseMatchesQuery(item, q) && !seen.has(item.idx));
+    const matches = [...ranked, ...extras].slice(0, this.maxResults);
 
     return matches.map((item) => this.docToCourse(item));
   }

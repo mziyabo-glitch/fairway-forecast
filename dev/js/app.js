@@ -3,10 +3,10 @@ import {
   wireBottomNav,
   setActiveTab,
   wireSheet,
-} from "./components/AppShell.js?v=20261231-boundary-lakes-2";
+} from "./components/AppShell.js?v=20261231-site-review-3";
 import { mountCourseHeader } from "./components/CourseHeader.js?v=20261002-share";
-import { renderPremiumLocks, renderPremiumSheet } from "./components/PremiumLock.js?v=20261231-boundary-lakes-2";
-import { renderForecastView, wireForecastView } from "./views/ForecastView.js?v=20261231-boundary-lakes-2";
+import { renderPremiumLocks, renderPremiumSheet } from "./components/PremiumLock.js?v=20261231-site-review-3";
+import { renderForecastView, wireForecastView } from "./views/ForecastView.js?v=20261231-site-review-3";
 import {
   renderShotCaddieView,
   renderShotResult,
@@ -27,13 +27,13 @@ import { renderCoursesView, wireCoursesView } from "./views/CoursesView.js?v=202
 import { renderRoundsView, wireRoundsView } from "./views/RoundsView.js";
 import { renderAlertsView, wireAlerts } from "./views/AlertsView.js";
 import { renderSocietyView, wireSocietyView } from "./views/SocietyView.js";
-import { renderAccountView, wireAccountView } from "./views/AccountView.js?v=20261231-boundary-lakes-2";
+import { renderAccountView, wireAccountView } from "./views/AccountView.js?v=20261231-site-review-3";
 import { renderSettingsView, wireSettingsView } from "./views/SettingsView.js?v=20261003-free";
 import { tabFromPath, syncHistory, wireHistory } from "./router.js?v=20261004-caddie";
 import { featureOn, isAdvancedDev } from "./features/gates.js?v=20261003-free";
-import { closeSheet, openSheet } from "./components/AppShell.js?v=20261231-boundary-lakes-2";
+import { closeSheet, openSheet } from "./components/AppShell.js?v=20261231-site-review-3";
 import { renderMoreMenu } from "./components/MoreMenu.js";
-import { CONTACT_MAILTO, INSTAGRAM_URL } from "./components/SiteFooter.js";
+import { CONTACT_MAILTO, FACEBOOK_URL, INSTAGRAM_URL, YOUTUBE_URL } from "./components/SiteFooter.js";
 import { renderSoftGate, wireSoftGate } from "./components/SoftGate.js";
 import { renderExtendedOutlook } from "./components/ExtendedOutlook.js";
 import { loadRadarFoundation, renderRadarPanel } from "./components/RadarPanel.js";
@@ -47,7 +47,7 @@ import {
   FREE_SAVED_ROUND_LIMIT,
   getEntitlementTier,
   setEntitlementTier,
-} from "./entitlements/entitlements.js?v=20261231-boundary-lakes-2";
+} from "./entitlements/entitlements.js?v=20261231-site-review-3";
 import { devFeatures } from "./config/devFeatures.js?v=20261003-free";
 import { selectSponsoredPlacement } from "./monetisation/placement.js";
 import { renderAdsenseSlot, renderSponsoredGolfCard } from "./monetisation/SponsoredGolfCard.js";
@@ -61,13 +61,20 @@ import {
   focusEveningHours,
   normalizePracticeHoles,
 } from "./daylight/eveningPractice.js";
-import { loadGolferPreferences, saveGolferPreferences } from "./preferences/golferPreferences.js";
+import { golferPreferencesWereSet, loadGolferPreferences, saveGolferPreferences } from "./preferences/golferPreferences.js";
+import {
+  anyPlayableScore,
+  clothingAdvice,
+  iconMatchingVerdict,
+  shareCardCopy,
+  weatherIconForConditions,
+} from "../../shared/presentation.js";
 import { loadDevGroundSignals } from "./ground/groundRequest.js";
 import { buildForecastDimensions } from "./dimensions/forecastDimensions.js";
 import { renderForecastDimensions } from "./components/ForecastDimensions.js";
 import { applyRoundEdit } from "./rounds/editRound.js";
 import { forgetRoundWeather, getRoundWeatherPair, recordRoundWeather } from "./rounds/roundWeatherHistory.js";
-import { CourseService } from "../../shared/course-service.js?v=20261231-boundary-lakes-2";
+import { CourseService } from "../../shared/course-service.js?v=20261231-site-review-3";
 import {
   PersistenceService,
   createLastKnownForecast,
@@ -77,7 +84,7 @@ import {
 } from "../../shared/persistence.js?v=20261002-share";
 import { encodeCourseParam, readCourseParam, shareCourseLink, buildCourseShare } from "../../shared/course-share.js?v=20261002-share";
 import { showShareCopied } from "./components/ShareCourseButton.js?v=20261002-share";
-import { canvasToPngFile, drawScoreCard, waitForShareFonts } from "../../shared/score-card.js";
+import { canvasToPngFile, drawScoreCard, waitForShareFonts } from "../../shared/score-card.js?v=20261231-site-review-3";
 import { renderShareScoreSheet } from "./components/ShareScoreSheet.js";
 import {
   fetchWeather,
@@ -156,6 +163,7 @@ export class FairwayApp {
     this.holes = this.persistence.getHolesPreference();
     this.selectedDateKey = null;
     this.selectedTeeTime = null;
+    this.preferBestTee = false;
     this.dayScores = {};
 
     this.searchQuery = "";
@@ -180,7 +188,7 @@ export class FairwayApp {
     this.teeAdjusted = null;
     this.homeViewed = false;
     this.shotTarget = "";
-    this.shotPanel = "shot";
+    this.shotPanel = "hub";
     this.shotBag = null;
     this.shotSetup = null;
     this.shotVisitOpen = false;
@@ -367,6 +375,7 @@ export class FairwayApp {
       this.shotCompassStarted = false;
     }
     this.activeTab = tab;
+    if (tab === "caddie") this.shotPanel = "hub";
     if (history) {
       const course = tab === "forecast" ? this.shareParam() : this.sharedCourseMissing ? this.sharedCourseParam : "";
       syncHistory(tab, { course: course || undefined });
@@ -374,6 +383,8 @@ export class FairwayApp {
     setActiveTab(this.activeTab);
     this.roundJustSaved = false;
     this.render();
+    window.scrollTo(0, 0);
+    document.getElementById("fwMain")?.scrollTo?.(0, 0);
     document.getElementById("fwMain")?.focus({ preventScroll: true });
     if (tab === "home") this.maybeTrackHome();
     if (tab === "forecast") track(AnalyticsEvents.FORECAST_VIEWED);
@@ -445,21 +456,17 @@ export class FairwayApp {
   shareCardData() {
     const forecast = this.getForecastState();
     const day = forecast.dayScores?.[this.selectedDateKey] || {};
-    const dateLabel =
-      forecast.days?.find((item) => item.dateKey === this.selectedDateKey)?.dayLabel ||
-      this.selectedDateKey ||
-      "";
-    return {
+    return shareCardCopy({
       courseName: this.selectedCourse?.name || "Golf course",
-      dateLabel,
+      dateKey: this.selectedDateKey,
+      dateLabel: forecast.days?.find((item) => item.dateKey === this.selectedDateKey)?.dateLabel,
       teeTime: this.selectedTeeTime ? fmtTimeCourse(this.selectedTeeTime, forecast.tzOffset) : "",
       score: forecast.verdict?.score,
-      bestWindow: day.bestWindowLabel
-        ? `Best window ${day.bestWindowLabel}${day.bestReason ? ` · ${day.bestReason}` : ""}`
-        : day.bestTeeTime
-          ? `Best window ${day.bestTeeTime}`
-          : "Best window unavailable",
-    };
+      verdict: forecast.verdict?.verdict || forecast.verdict?.label,
+      reason: forecast.verdict?.message || day.bestReason || "",
+      bestWindow: day.bestWindowLabel || day.bestTeeTime || "",
+      bestScore: day.bestScore ?? day.score,
+    });
   }
 
   canShareCardFiles() {
@@ -618,6 +625,9 @@ export class FairwayApp {
     this.clearRoundWeather();
     this.sharedCourseMissing = false;
     this.selectedCourse = course;
+    this.selectedTeeTime = null;
+    this.selectedDateKey = null;
+    this.preferBestTee = true;
     this.persistence.saveLastCourse(course);
     this.daylightSeries = [];
     this.eveningTracked = false;
@@ -726,16 +736,25 @@ export class FairwayApp {
     if (dateInfo) {
       this.selectedDateKey = dateInfo.dateKey;
       const teeTimes = getValidTeeTimesForDate(dateInfo.date, this.norm, windowHours);
-      const requested = this.pendingRoundTee || this.selectedTeeTime || pref.teeTime;
+      const requested = this.preferBestTee
+        ? this.pendingRoundTee || null
+        : this.pendingRoundTee || this.selectedTeeTime || pref.teeTime;
+      this.preferBestTee = false;
       const exact = requested && teeTimes.some((t) => t.value === requested);
+      const dayBest = calculateDayScore(
+        this.norm,
+        dateInfo.date,
+        this.units,
+        windowHours,
+        this.courseService.getCountry()
+      );
 
       if (exact) {
         this.selectedTeeTime = requested;
         if (restoringRound) this.teeAdjusted = null;
       } else if (teeTimes.length) {
-        const useNextToday = dateInfo.index === 0 && !requested;
-        const nearest = useNextToday
-          ? getDefaultTeeTime(dateInfo.date, this.norm, windowHours)
+        const nearest = !requested
+          ? dayBest.bestTeeTimeUnix || getDefaultTeeTime(dateInfo.date, this.norm, windowHours)
           : findNearestValidTime(teeTimes, requested, tzOffset);
         this.selectedTeeTime = nearest;
         if (restoringRound) {
@@ -869,10 +888,20 @@ export class FairwayApp {
       teeAdjusted: this.teeAdjusted,
       todayNote: todayTeeNote(dates, this.selectedDateKey),
       isFavourite: this.persistence.isFavourite(this.selectedCourse),
-      weatherIcon: weatherIdToIcon(
-        this.norm?.hourly?.find((h) => h.dt >= (this.selectedTeeTime || 0))?.weather?.[0]?.id ??
-          this.norm?.current?.weather?.[0]?.id
-      ),
+      weatherIcon: iconMatchingVerdict({
+        weatherIcon: weatherIconForConditions({
+          weatherId:
+            this.norm?.hourly?.find((h) => h.dt >= (this.selectedTeeTime || 0))?.weather?.[0]?.id ??
+            this.norm?.current?.weather?.[0]?.id,
+          unixSec: this.selectedTeeTime,
+          tzOffset,
+          sunrise: this.norm?.sunrise,
+          sunset: this.norm?.sunset,
+        }),
+        verdict,
+      }),
+      sunrise: this.norm?.sunrise ?? null,
+      sunset: this.norm?.sunset ?? null,
     };
   }
 
@@ -898,7 +927,9 @@ export class FairwayApp {
       isFavourite: this.persistence.isFavourite(this.selectedCourse),
       favouriteCards,
       freshness: forecast.freshness,
-      weatherIcon: weatherIdToIcon(currentId),
+      weatherIcon: forecast.weatherIcon,
+      dateLabel: forecast.days?.find((item) => item.dateKey === this.selectedDateKey)?.dateLabel || "",
+      verdictReason: forecast.verdict?.message || "",
       distanceUnits: this.distanceUnits(),
       showFavourites: featureOn("favouriteCourses"),
       hasFavourite: this.persistence.getFavourites().length > 0,
@@ -1109,7 +1140,15 @@ export class FairwayApp {
     if (info?.date) {
       const tzOffset = this.norm?.timezoneOffset || 0;
       const teeTimes = getValidTeeTimesForDate(info.date, this.norm, windowHours);
+      const dayBest = calculateDayScore(
+        this.norm,
+        info.date,
+        this.units,
+        windowHours,
+        this.courseService.getCountry()
+      );
       this.selectedTeeTime =
+        dayBest.bestTeeTimeUnix ||
         findNearestValidTime(teeTimes, this.selectedTeeTime, tzOffset) ||
         getDefaultTeeTime(info.date, this.norm, windowHours);
       this.persistence.saveTeeTimePreference(this.selectedTeeTime, dateKey);
@@ -1169,6 +1208,24 @@ export class FairwayApp {
     track(AnalyticsEvents.BETTER_TEE_TIME_USED);
     this.onTeeTimeChange(teeTime);
     document.getElementById("fwHeroMount")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  saveAlertInterest() {
+    try {
+      const payload = {
+        courseId: this.selectedCourse?.id || "",
+        courseName: this.selectedCourse?.name || "",
+        dateKey: this.selectedDateKey || "",
+        teeTime: this.selectedTeeTime || null,
+        notedAt: Date.now(),
+      };
+      localStorage.setItem("fw_alert_interest_v1", JSON.stringify(payload));
+      const status = document.getElementById("fwAlertInterestStatus");
+      if (status) status.textContent = "Interest noted on this device. No email was collected, and no alert will be sent yet.";
+    } catch {
+      const status = document.getElementById("fwAlertInterestStatus");
+      if (status) status.textContent = "Could not save that note on this device.";
+    }
   }
 
   saveCurrentRound() {
@@ -1455,6 +1512,9 @@ export class FairwayApp {
       lastPlayableLight: daylight.lastPlayableLight,
       sunrise: daylight.sunrise,
       dateIsToday,
+      tzOffset,
+      date: daylight.date,
+      timezone: daylight.timezone,
     });
     const hours = focusEveningHours(this.norm.hourly || [], from, daylight.lastPlayableLight);
     if (!this.eveningTracked) {
@@ -1502,6 +1562,7 @@ export class FairwayApp {
           preferences = null;
         }
       }
+      const preferencesSet = flags.golferPreferences ? golferPreferencesWereSet() : false;
 
       let originalSnapshot = null;
       let latestSnapshot = null;
@@ -1522,6 +1583,7 @@ export class FairwayApp {
         flags,
         verdict: state.verdict,
         preferences,
+        preferencesSet,
         nowUnix: Math.floor(Date.now() / 1000),
         teeTimeUnix: state.selectedTeeTime,
         windowHours: state.windowHours,
@@ -1564,8 +1626,8 @@ export class FairwayApp {
       eveningHtml = canAccess("eveningPractice", tier)
         ? this.eveningPracticeHtml()
         : renderSoftGate({
-            title: "Evening practice",
-            body: "Premium finds the best remaining window for 3, 6 or 9 holes and makes sure it finishes before last playable light.",
+            title: "Practice window",
+            body: "Find the best remaining window from 12:00 for 3, 6 or 9 holes and make sure it finishes before last light.",
           });
     }
 
@@ -1584,14 +1646,14 @@ export class FairwayApp {
       } else {
         extendedOutlookHtml = renderSoftGate({
           title: "Extended outlook",
-          body: "Extra days sit below the five-day strip on Premium preview. Scores are only shown when hourly data already exists.",
+          body: "Later days appear below the five-day strip. A score is shown only when there is enough forecast data.",
         });
       }
     }
 
     if (featureOn("radarFoundation")) {
       if (canAccess("radar", tier)) {
-        radarHtml = renderRadarPanel(loadRadarFoundation());
+        radarHtml = renderRadarPanel();
         if (!this.radarTracked) {
           this.radarTracked = true;
           trackDevEvent(DevAnalyticsEvents.RADAR_PANEL_VIEWED);
@@ -1599,7 +1661,7 @@ export class FairwayApp {
       } else {
         radarHtml = renderSoftGate({
           title: "Rain radar",
-          body: "The radar foundation stays on mock layers. Live radar is not connected.",
+          body: "Radar is not live on FairwayWeather. Use the Met Office rainfall radar for the latest map.",
         });
       }
     }
@@ -1639,9 +1701,8 @@ export class FairwayApp {
 
   moreItems() {
     const items = [];
-    items.push({ id: "caddie", label: "Caddies", hint: "Shot and wind tools" });
-    if (featureOn("weatherAlerts")) items.push({ id: "alerts", label: "Alerts", hint: "In-app notes when a saved round's weather changes" });
-    if (featureOn("societyWeather")) items.push({ id: "society", label: "Society", hint: "Score a run of tee times" });
+    items.push({ id: "caddie", label: "Caddies", hint: "Shot Caddie and Wind Caddie" });
+    items.push({ id: "courses", label: "Favourites", hint: "Starred courses on this device" });
 
     items.push({
       id: "settings",
@@ -1652,6 +1713,20 @@ export class FairwayApp {
       href: INSTAGRAM_URL,
       label: "Follow @fairwayweather.golf on Instagram",
       hint: "Opens Instagram in a new tab",
+      external: true,
+      rel: "noopener",
+    });
+    items.push({
+      href: YOUTUBE_URL,
+      label: "Follow @FairwayWeatherGolf on YouTube",
+      hint: "Opens YouTube in a new tab",
+      external: true,
+      rel: "noopener",
+    });
+    items.push({
+      href: FACEBOOK_URL,
+      label: "Facebook",
+      hint: "Opens Facebook in a new tab",
       external: true,
       rel: "noopener",
     });
@@ -2125,6 +2200,17 @@ export class FairwayApp {
       state.sponsoredHtml = extras.sponsoredHtml;
       state.eveningHtml = state.weatherLoading && !state.verdict ? "" : extras.eveningHtml;
       state.premiumHtml = extras.premiumHtml;
+      const day = state.dayScores?.[state.selectedDateKey] || {};
+      const selectedBest = day.bestScore ?? day.score;
+      state.anyPlayable = anyPlayableScore([selectedBest]);
+      state.clothing = state.verdict ? clothingAdvice({ metrics: state.verdict.metrics, message: state.verdict.message }) : [];
+      state.bestTeeUnix = day.bestTeeTimeUnix || null;
+      state.showJumpBest = Boolean(state.bestTeeUnix && state.selectedTeeTime && state.bestTeeUnix !== state.selectedTeeTime);
+      state.nextGoodDay = (state.days || []).find((item) => {
+        if (item.dateKey === state.selectedDateKey) return false;
+        const score = state.dayScores?.[item.dateKey]?.bestScore;
+        return Number.isFinite(score) && score >= 65 && score > (state.verdict?.score ?? 0);
+      }) || null;
       main.innerHTML = renderForecastView(state);
       wireForecastView(main, {
         onNavigate: (tab) => this.navigate(tab),
@@ -2135,6 +2221,12 @@ export class FairwayApp {
         onPracticeHoles: (h) => this.onPracticeHoles(h),
         onUseBetterTee: (t) => this.onUseBetterTee(t),
         onSaveRound: () => this.saveCurrentRound(),
+        onJumpBest: () => {
+          if (state.bestTeeUnix) this.onUseBetterTee(state.bestTeeUnix);
+        },
+        onShareScore: () => this.onShareCourse(),
+        onAlertInterestOpen: () => {},
+        onSaveAlertInterest: () => this.saveAlertInterest(),
         onToggleFavourite: () => this.toggleFavourite(this.selectedCourse),
         onWhyScore: () => track(AnalyticsEvents.WHY_SCORE_OPENED),
         onHourlyExpand: () => {
@@ -2182,12 +2274,32 @@ export class FairwayApp {
       });
       wireSoftGate(main, () => this.navigate("account"));
     } else if (this.activeTab === "caddie") {
+      if ((this.shotPanel || "hub") === "hub") {
+        const windHref = /\/dev(?:\/|$)/i.test(location.pathname || "") ? "/dev/wind/" : "/wind/";
+        main.innerHTML = `
+          <div class="fw-view fw-view-caddies">
+            <h1 class="fw-page-title">Caddies</h1>
+            <p class="fw-planning-intro">Shot Caddie and Wind Caddie.</p>
+            <button type="button" class="fw-caddie-card" id="fwOpenShotCaddie">
+              <strong>Shot Caddie</strong>
+              <span>Club choice from distance, wind, rain, and ground.</span>
+            </button>
+            <a class="fw-caddie-card" href="${windHref}">
+              <strong>Wind Caddie</strong>
+              <span>See how the wind sits on your shot, with compass or a manual bearing.</span>
+            </a>
+          </div>`;
+        main.querySelector("#fwOpenShotCaddie")?.addEventListener("click", () => {
+          this.shotPanel = "shot";
+          this.render();
+        });
+      } else {
       const shotState = this.getShotState();
       main.innerHTML = renderShotCaddieView(shotState);
       wireShotCaddieView(main, {
         onForecast: () => this.navigate(this.selectedCourse ? "forecast" : "courses"),
         onBack: () => {
-          this.shotPanel = "shot";
+          this.shotPanel = this.shotPanel === "clubs" ? "shot" : "hub";
           this.render();
         },
         onClubs: () => {
@@ -2214,6 +2326,7 @@ export class FairwayApp {
         }
         this.updateShotCompassDom();
         this.maybeTrackShotRecommendation(this.shotRecommendation());
+      }
       }
     } else if (this.activeTab === "alerts") {
       main.innerHTML = renderAlertsView({

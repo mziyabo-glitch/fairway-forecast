@@ -17,7 +17,7 @@ describe("round planning and honest forecast states", () => {
     const html = renderForecastView(state);
     assert.ok(html.indexOf('id="fwDayStripMount"') < html.indexOf('id="fwRoundMount"'));
     assert.ok(html.indexOf('id="fwRoundMount"') < html.indexOf('id="fwHeroMount"'));
-    assert.match(html, /Your round verdict/);
+    assert.match(html, /Your tee time/);
     assert.match(html, /18 holes · Course local time/);
     assert.match(html, /Higher is better/);
   });

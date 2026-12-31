@@ -161,7 +161,7 @@ function estimateDaylightFromHourly(dayHours, dayStart, tzOffset) {
   };
 }
 
-export function getValidTeeTimesForDate(date, norm, windowHours, stepMinutes = 8) {
+export function getValidTeeTimesForDate(date, norm, windowHours, stepMinutes = 10) {
   const tzOffset = norm?.timezoneOffset || 0;
   const hourly = Array.isArray(norm?.hourly) ? norm.hourly : [];
   const timestamps = hourly.map((h) => h?.dt).filter((dt) => typeof dt === "number");
@@ -407,7 +407,7 @@ export function buildGolfHeroMessage(metrics, factors, windowData, teeTimeUnix, 
   if (effectiveWind >= 25) {
     parts.push("Strong wind will affect every shot");
   } else if (effectiveWind >= 15) {
-    parts.push(parts.length ? "and breezy" : "Breezy but playable — club up into the wind");
+    parts.push(parts.length ? "and breezy" : "Breezy — club up into the wind");
   } else if (effectiveWind >= 10 && !parts.length) {
     parts.push("Light breeze — a fair test of ball-striking");
   }
@@ -688,7 +688,7 @@ export function calculateDayScore(norm, date, units = "metric", windowHours = 4,
       bestScore: v.score,
       representativeScore: v.score,
       status: v.status,
-      weatherIcon: pickRepresentativeIcon(slice),
+      weatherIcon: pickRepresentativeIcon(slice, norm?.timezoneOffset || 0),
       bestTeeTime: null,
       bestTeeTimeUnix: null,
     };
@@ -749,7 +749,7 @@ export function calculateDayScore(norm, date, units = "metric", windowHours = 4,
     bestWindowLabel,
     bestReason: bestWindowReason(bestVerdict, peers),
     status: scoreToStatus(bestScore),
-    weatherIcon: pickRepresentativeIcon(bestWindow || []),
+    weatherIcon: pickRepresentativeIcon(bestWindow || [], norm?.timezoneOffset || 0),
   };
 }
 
@@ -769,17 +769,18 @@ export function bestWindowReason(verdict, peers = []) {
   if (driest) return others.length ? "Driest window of the day" : "Dry during this window";
   if (lightest) return others.length ? "Lightest wind of the day" : "Light wind during this window";
   const factors = [...(verdict.factors || [])].sort((a, b) => (a.impact ?? 0) - (b.impact ?? 0));
-  if (factors[0]?.key === "rain") return others.length ? "Least rain among the playable tee times" : "Rain is the main factor in this window";
-  if (factors[0]?.key === "wind") return others.length ? "Least wind among the playable tee times" : "Wind is the main factor in this window";
+  if (factors[0]?.key === "rain") return others.length ? "Least rain among the day's tee times" : "Rain is the main factor in this window";
+  if (factors[0]?.key === "wind") return others.length ? "Least wind among the day's tee times" : "Wind is the main factor in this window";
   if (factors[0]?.key === "temp") return "Temperature is the main factor in this window";
   return "Best mix of rain, wind, and temperature";
 }
 
-function pickRepresentativeIcon(windowData) {
+function pickRepresentativeIcon(windowData, tzOffset = 0) {
   if (!windowData?.length) return "☁️";
   const mid = windowData[Math.floor(windowData.length / 2)];
   const w0 = Array.isArray(mid?.weather) ? mid.weather[0] : null;
-  return weatherIdToIcon(w0?.id);
+  const hour = Number.isFinite(mid?.dt) ? new Date((mid.dt + (tzOffset || 0)) * 1000).getUTCHours() : 12;
+  return weatherIdToIcon(w0?.id, { night: hour < 7 || hour >= 19 });
 }
 
 function computeWettestPeriod(hours) {
@@ -859,7 +860,7 @@ export function analyzeRainDuringRound(hourly, teeTimeUnix, windowHours, tzOffse
   if (totalMm >= 6) description = "Heavy rain expected — consider rescheduling";
   else if (totalMm >= 3) description = "Steady rain likely during your round";
   else if (totalMm >= 1) description = "Light rain at times — waterproofs recommended";
-  else if (totalMm >= 0.2) description = "Possible drizzle — mostly playable";
+  else if (totalMm >= 0.2) description = "Possible drizzle — keep a towel handy";
   else if (hours.some((h) => h.probability >= 60 && h.rainfallMm < 0.1)) {
     description = "Dry now but rain possible — watch the radar";
   }

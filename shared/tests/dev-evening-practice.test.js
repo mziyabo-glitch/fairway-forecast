@@ -177,7 +177,7 @@ describe("evening practice window", () => {
       tzOffset: 0,
     });
 
-    assert.ok(plan.recommendedStart >= daylight.lastPlayableLight - 4 * 60 * 60);
+    assert.ok(plan.recommendedStart >= Math.floor(Date.UTC(2026, 8, 29, 12, 0) / 1000));;
     assert.ok(plan.recommendedEnd <= daylight.lastPlayableLight);
   });
 

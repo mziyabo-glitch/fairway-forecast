@@ -64,18 +64,69 @@ function fillRoundRect(ctx, x, y, w, h, r) {
   ctx.fill();
 }
 
+const NAME_ASCENT = 52;
+const NAME_DESCENT = 16;
+const SUBTITLE_DESCENT = 8;
+const SCORE_ASCENT_RATIO = 0.76;
+const CAPTION_OFFSET = 42;
+const CAPTION_DESCENT = 4;
+const BEST_ASCENT = 30;
+const BEST_DESCENT = 4;
+const FOOTER_ASCENT = 24;
+const FOOTER_DESCENT = 8;
+const GAP = 16;
+
+export function scoreCardHeader(sizeKey = "post") {
+  const story = sizeKey === "story";
+  return {
+    brandY: story ? 180 : 150,
+    subtitleY: story ? 230 : 196,
+    nameSize: 64,
+  };
+}
+
 export function scoreCardLayout(sizeKey = "post", nameLineCount = 1) {
   const story = sizeKey === "story";
   const lines = Math.max(1, Math.min(4, nameLineCount));
-  const nameStart = story ? 360 : 280;
-  const nameStep = story ? 76 : 64;
+  const header = scoreCardHeader(sizeKey);
+  const nameStart = Math.max(
+    story ? 340 : 276,
+    header.subtitleY + SUBTITLE_DESCENT + GAP + NAME_ASCENT
+  );
+  const nameStep = NAME_ASCENT + NAME_DESCENT + 4;
   const nameEnd = nameStart + lines * nameStep;
-  const textBottom = nameEnd + 74;
-  const scoreSize = story ? 220 : 180;
-  const scoreY = Math.max(story ? 1180 : 760, textBottom + scoreSize + 28);
-  const footerY = (story ? 1920 : 1080) - (story ? 140 : 110);
-  const bestY = Math.min(Math.max(story ? 1320 : 860, scoreY + 72), footerY - 56);
-  return { nameStart, nameStep, textBottom, scoreSize, scoreY, bestY, footerY };
+  const dateOffset = story ? 24 : 20;
+  const timeOffset = story ? 70 : 58;
+  const verdictOffset = story ? 116 : 98;
+  const reasonOffset = story ? 156 : 132;
+  const reasonStep = story ? 34 : 32;
+  const textBottom = nameEnd + reasonOffset + reasonStep + 8;
+  const scoreSize = story ? 200 : 150;
+  const scoreAscent = Math.ceil(scoreSize * SCORE_ASCENT_RATIO);
+  const scoreY = Math.max(story ? 1220 : 780, textBottom + GAP + scoreAscent);
+  const captionBottom = scoreY + CAPTION_OFFSET + CAPTION_DESCENT;
+  const preferredFooterY = (story ? 1920 : 1080) - (story ? 140 : 110);
+  const bestY = Math.max(story ? 1360 : 880, captionBottom + GAP + BEST_ASCENT);
+  const footerY = Math.max(preferredFooterY, bestY + BEST_DESCENT + GAP + FOOTER_ASCENT);
+  const cardBottom = (story ? 1920 : 1080) - 36;
+  return {
+    nameStart,
+    nameStep,
+    nameEnd,
+    dateOffset,
+    timeOffset,
+    verdictOffset,
+    reasonOffset,
+    reasonStep,
+    textBottom,
+    scoreSize,
+    scoreAscent,
+    scoreY,
+    bestY,
+    footerY,
+    cardBottom,
+    footerDescent: FOOTER_DESCENT,
+  };
 }
 
 export function drawScoreCard(canvas, data = {}, sizeKey = "post") {
@@ -92,13 +143,14 @@ export function drawScoreCard(canvas, data = {}, sizeKey = "post") {
   ctx.fillStyle = "#175C4D";
   fillRoundRect(ctx, 36, 36, size.width - 72, size.height - 72, 48);
 
+  const header = scoreCardHeader(sizeKey);
   ctx.fillStyle = "#F7F9F4";
   ctx.font = "700 42px Inter, system-ui, sans-serif";
-  ctx.fillText("FairwayWeather", pad, story ? 180 : 150);
+  ctx.fillText("FairwayWeather", pad, header.brandY);
 
   ctx.font = "500 28px Inter, system-ui, sans-serif";
   ctx.fillStyle = "#C5DDD4";
-  ctx.fillText("Playability Score", pad, story ? 230 : 196);
+  ctx.fillText("Playability Score", pad, header.subtitleY);
 
   ctx.fillStyle = "#FFFFFF";
   ctx.font = "700 64px Inter, system-ui, sans-serif";
@@ -112,8 +164,19 @@ export function drawScoreCard(canvas, data = {}, sizeKey = "post") {
 
   ctx.font = "500 34px Inter, system-ui, sans-serif";
   ctx.fillStyle = "#D7EBE3";
-  ctx.fillText(data.dateLabel || "", pad, y + 24);
-  ctx.fillText(data.teeTime ? `Tee time ${data.teeTime}` : "", pad, y + 74);
+  ctx.fillText(data.dateLabel || "", pad, y + layout.dateOffset);
+  ctx.fillText(data.timeNote || (data.teeTime ? `Tee time ${data.teeTime} · course local time` : ""), pad, y + layout.timeOffset);
+  if (data.verdict) {
+    ctx.font = "700 36px Inter, system-ui, sans-serif";
+    ctx.fillStyle = "#FFFFFF";
+    ctx.fillText(String(data.verdict), pad, y + layout.verdictOffset);
+  }
+  if (data.reason) {
+    ctx.font = "500 28px Inter, system-ui, sans-serif";
+    ctx.fillStyle = "#D7EBE3";
+    const reasonLines = wrapText(data.reason, maxText, (value) => ctx.measureText(value).width).slice(0, 2);
+    reasonLines.forEach((line, index) => ctx.fillText(line, pad, y + layout.reasonOffset + index * layout.reasonStep));
+  }
 
   const score = Number.isFinite(data.score) ? String(data.score) : "—";
   ctx.fillStyle = "#FFFFFF";
@@ -123,6 +186,9 @@ export function drawScoreCard(canvas, data = {}, sizeKey = "post") {
   ctx.font = "600 40px Inter, system-ui, sans-serif";
   ctx.fillStyle = "#C5DDD4";
   ctx.fillText("/ 100", pad + scoreWidth + 18, layout.scoreY);
+  ctx.font = "500 28px Inter, system-ui, sans-serif";
+  ctx.fillStyle = "#C5DDD4";
+  ctx.fillText(data.scoreCaption || "Your tee time", pad, layout.scoreY + 42);
 
   ctx.fillStyle = "#F7F9F4";
   ctx.font = "600 36px Inter, system-ui, sans-serif";

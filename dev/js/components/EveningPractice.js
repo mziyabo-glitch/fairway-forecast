@@ -18,8 +18,8 @@ export function renderEveningPractice({
 } = {}) {
   if (unavailable || !daylight) {
     return `
-      <section class="fw-evening" aria-label="Evening practice">
-        <h2 class="fw-section-title fw-section-title--subtle">Evening practice</h2>
+      <section class="fw-evening" aria-label="Practice window">
+        <h2 class="fw-section-title fw-section-title--subtle">Practice window</h2>
         <p class="fw-evening-note">Sunrise and sunset are not available for this course yet.</p>
       </section>`;
   }
@@ -36,7 +36,7 @@ export function renderEveningPractice({
   const recommend =
     plan?.recommendedStart != null && plan?.recommendedEnd != null
       ? `<p class="fw-evening-recommend">Start ${esc(clock(plan.recommendedStart, daylight, tzOffset))} · finish ${esc(clock(plan.recommendedEnd, daylight, tzOffset))}${
-          Number.isFinite(plan.golfScore) ? ` · conditions ${esc(String(plan.golfScore))}` : ""
+          Number.isFinite(plan.golfScore) ? ` · Practice conditions ${esc(String(plan.golfScore))}` : ""
         }</p>`
       : "";
 
@@ -56,14 +56,15 @@ export function renderEveningPractice({
       : "";
 
   return `
-    <section class="fw-evening" aria-label="Evening practice" data-daylight-status="${esc(plan?.daylightStatus || "")}">
-      <h2 class="fw-section-title fw-section-title--subtle">Evening practice</h2>
+    <section class="fw-evening" aria-label="Practice window" data-daylight-status="${esc(plan?.daylightStatus || "")}">
+      <h2 class="fw-section-title fw-section-title--subtle">Practice window</h2>
+      <p class="fw-evening-note">Starts from 12:00 so winter afternoons are included, then runs until last light.</p>
       <div class="fw-evening-times">
         <p><span class="fw-evening-kicker">Sunrise</span> ${esc(sunrise)}</p>
         <p><span class="fw-evening-kicker">Sunset</span> ${esc(sunset)}</p>
         <p><span class="fw-evening-kicker">Last light</span> about ${esc(lastLight)}</p>
       </div>
-      <p class="fw-evening-note">Last playable light is an estimate, a few minutes before sunset. Sunset is shown separately and does not mean it is safe to keep playing.${esc(estimateNote)}</p>
+      <p class="fw-evening-note">Last light is an estimate, a few minutes before sunset. Sunset is shown separately. It does not mean it is safe to keep playing after that time.${esc(estimateNote)}</p>
       <div class="fw-evening-holes" role="group" aria-label="Practice length">${holeButtons}</div>
       <p class="fw-evening-summary" aria-live="polite">${esc(plan?.summary || "")}</p>
       ${recommend}

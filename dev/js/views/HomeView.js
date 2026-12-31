@@ -1,4 +1,5 @@
 import { esc, fmtTimeCourse, scoreToVerdict } from "../../../shared/utils.js";
+import { iconMatchingVerdict, teeScoreCaption } from "../../../shared/presentation.js";
 import { renderFavouriteStar, wireFavouriteStars } from "../components/FavouriteStar.js";
 import { renderShareButton, wireShareButtons } from "../components/ShareCourseButton.js";
 import { renderPremiumLocks, wirePremiumLocks } from "../components/PremiumLock.js?v=20261005-owner-google";
@@ -88,6 +89,8 @@ export function renderHomeView(state = {}) {
     freshness = null,
     weatherIcon = "🌤️",
     showFavourites = true,
+    dateLabel = "",
+    verdictReason = "",
   } = state;
 
   const teeLabel =
@@ -97,6 +100,11 @@ export function renderHomeView(state = {}) {
     return `
       <div class="fw-view fw-view-home fw-home-first-run">
         ${renderFirstRunIntro()}
+        <section class="fw-first-visit-hero" aria-label="What FairwayWeather does">
+          <p class="fw-first-visit-kicker">Know before you tee</p>
+          <p class="fw-first-visit-copy">Golf weather scored for your course and tee time.</p>
+          <a class="fw-btn fw-btn-primary" href="#fwCourseSearch" id="fwFindCourseCta">Find your course</a>
+        </section>
         ${renderHowItWorks(state)}
         ${state.coursesHtml || ""}
       </div>`;
@@ -104,6 +112,7 @@ export function renderHomeView(state = {}) {
 
   const statusKey = verdict?.status?.key || "risky";
   const verdictWord = verdict?.verdict || scoreToVerdict(verdict?.score) || "";
+  const homeIcon = iconMatchingVerdict({ weatherIcon, verdict });
 
   return `
     <div class="fw-view fw-view-home">
@@ -128,15 +137,16 @@ export function renderHomeView(state = {}) {
             : verdict
               ? `
           <div class="fw-home-verdict">
-            <span class="fw-home-emoji" aria-hidden="true">${weatherIcon}</span>
+            <span class="fw-home-emoji" aria-hidden="true">${homeIcon}</span>
             <div class="fw-home-verdict-body">
               <p class="fw-home-verdict-word fw-status-text-${statusKey}">${esc(verdictWord)}</p>
               <p class="fw-home-score-line">
                 <span class="fw-home-score fw-status-text-${statusKey}">${esc(String(verdict.score))}</span>
                 <span class="fw-home-score-denom">/ 100</span>
               </p>
-              <p class="fw-home-tee-line">${teeLabel ? `${esc(teeLabel)}` : "—"} · ${holes} holes</p>
-              <p class="fw-home-message">${esc(verdict.message)}</p>
+              <p class="fw-home-score-caption">${esc(teeScoreCaption())}</p>
+              <p class="fw-home-tee-line">${dateLabel ? `${esc(dateLabel)} · ` : ""}${teeLabel ? `${esc(teeLabel)}` : "—"} · ${holes} holes</p>
+              <p class="fw-home-message">${esc(verdictReason || verdict.message)}</p>
             </div>
           </div>`
               : `<p class="fw-muted" role="status">${error ? "Forecast unavailable. Open the forecast to try again." : "No round verdict available. Choose a date and tee time in Forecast."}</p>`
@@ -190,6 +200,10 @@ export function wireHomeView(container, handlers) {
     handlers.onGoForecast?.();
   });
   container?.querySelector("[data-action='change-course']")?.addEventListener("click", () => handlers.onNavigate?.("courses"));
+  container?.querySelector("#fwFindCourseCta")?.addEventListener("click", (event) => {
+    event.preventDefault();
+    container.querySelector("#fwCourseSearch")?.focus();
+  });
 
   container?.querySelector("[data-action='nearby']")?.addEventListener("click", () => {
     handlers.onNearby?.();

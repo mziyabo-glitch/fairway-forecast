@@ -22,7 +22,7 @@ function courseStatusBlock(status) {
 export function renderForecastDimensions(model = {}) {
   const parts = [];
   if (model.personalFit && Number.isFinite(model.weatherScore)) {
-    parts.push(row("Weather", model.weatherScore));
+    parts.push(row("Your tee time", model.weatherScore));
     parts.push(row("Personal fit", model.personalFit.score));
     if (model.personalFit.note) parts.push(`<p class="fw-dim-note">${esc(model.personalFit.note)}</p>`);
   }

@@ -83,11 +83,11 @@ export function tempToCelsius(temp, units = "metric") {
   return units === "metric" ? temp : ((temp - 32) * 5) / 9;
 }
 
-export function weatherIdToIcon(weatherId) {
-  if (typeof weatherId !== "number") return "☁️";
+export function weatherIdToIcon(weatherId, { night = false } = {}) {
+  if (typeof weatherId !== "number") return night ? "🌙" : "☁️";
   const g = Math.floor(weatherId / 100);
-  if (weatherId === 800) return "☀️";
-  if (weatherId === 801) return "🌤️";
+  if (weatherId === 800) return night ? "🌙" : "☀️";
+  if (weatherId === 801) return night ? "☁️" : "🌤️";
   if (g === 8) return "☁️";
   if (g === 2) return "⛈️";
   if (g === 3 || g === 5) return "🌧️";

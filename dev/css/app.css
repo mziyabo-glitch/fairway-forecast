@@ -98,9 +98,10 @@ body.fw-production .fw-course-header-mount {
 .fw-main {
   flex: 1;
   padding: var(--app-padding);
+  padding-top: calc(var(--app-padding) + 8px);
   padding-left: calc(var(--app-padding) + var(--safe-left));
   padding-right: calc(var(--app-padding) + var(--safe-right));
-  padding-bottom: calc(var(--nav-height) + var(--safe-bottom) + var(--space-lg));
+  padding-bottom: calc(var(--nav-height) + var(--safe-bottom) + 120px);
   outline: none;
 }
 
