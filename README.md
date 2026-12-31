@@ -16,6 +16,7 @@ The `/dev` site is a **safe testing environment**. It is designed to work using 
 - **USA (split per state)**: `data/courses/us/<STATE>.json` (example: `data/courses/us/CA.json`)
 - **USA index**: `data/courses/us_index.json` (schema: `{updated, states, total}`)
 - **Catalog**: `data/courses/index.json` (schema: `{version, updated, countries}`; includes a `US` entry pointing to `us_index.json`)
+- **Manual additions/overrides**: `data/courses/custom.json` (merged by the app on top of generated OSM files; do not hand-edit generated country datasets)
 
 Datasets use a compact array format:
 
@@ -23,6 +24,22 @@ Datasets use a compact array format:
 [
   ["Course Name", 51.12345, -0.12345, "Region/City"],
   ["Another Course", 52.00000, -1.00000, ""]
+]
+```
+
+`custom.json` entries are objects so a later OSM rebuild cannot wipe a correction:
+
+```json
+[
+  {
+    "country": "gb",
+    "replaceName": "Former OSM Name",
+    "name": "Current Course Name",
+    "lat": 51.12345,
+    "lon": -0.12345,
+    "region": "Town",
+    "aliases": ["Former OSM Name"]
+  }
 ]
 ```
 

@@ -41,6 +41,36 @@ function validateDatasetArray(arr, file) {
   }
 }
 
+function validateCustomCourses(arr, file) {
+  if (!Array.isArray(arr)) throw new Error(`${file}: expected array`);
+  for (let i = 0; i < arr.length; i++) {
+    const row = arr[i];
+    if (!row || typeof row !== "object" || Array.isArray(row)) {
+      throw new Error(`${file}: row ${i} expected an object`);
+    }
+    if (typeof row.name !== "string" || !row.name.trim()) {
+      throw new Error(`${file}: row ${i} invalid name`);
+    }
+    if (typeof row.country !== "string" || !row.country.trim()) {
+      throw new Error(`${file}: row ${i} invalid country`);
+    }
+    if (!isFiniteNum(row.lat) || !isFiniteNum(row.lon)) {
+      throw new Error(`${file}: row ${i} invalid lat/lon`);
+    }
+    if (row.region !== undefined && typeof row.region !== "string") {
+      throw new Error(`${file}: row ${i} region must be string`);
+    }
+    if (row.replaceName !== undefined && typeof row.replaceName !== "string") {
+      throw new Error(`${file}: row ${i} replaceName must be string`);
+    }
+    if (row.aliases !== undefined) {
+      if (!Array.isArray(row.aliases) || row.aliases.some((alias) => typeof alias !== "string")) {
+        throw new Error(`${file}: row ${i} aliases must be an array of strings`);
+      }
+    }
+  }
+}
+
 async function listJSONFiles(dir) {
   const entries = await fs.readdir(dir, { withFileTypes: true });
   return entries
@@ -86,6 +116,15 @@ async function main() {
     rows.push({ file: `data/courses/us/${f}`, count: data.length, sizeKb: await statKB(full) });
     usCounts.set(f.replace(/\.json$/i, "").toUpperCase(), data.length);
   }
+
+  const customPath = path.join(COURSES_DIR, "custom.json");
+  const custom = await readJSON(customPath);
+  validateCustomCourses(custom, "data/courses/custom.json");
+  rows.push({
+    file: "data/courses/custom.json",
+    count: custom.length,
+    sizeKb: await statKB(customPath),
+  });
 
   // Catalogs
   const index = await readJSON(path.join(COURSES_DIR, "index.json"));

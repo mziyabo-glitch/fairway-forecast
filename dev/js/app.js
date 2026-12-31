@@ -3,10 +3,10 @@ import {
   wireBottomNav,
   setActiveTab,
   wireSheet,
-} from "./components/AppShell.js?v=20261006-free-caddies";
+} from "./components/AppShell.js?v=20261231-boundary-lakes-2";
 import { mountCourseHeader } from "./components/CourseHeader.js?v=20261002-share";
-import { renderPremiumLocks, renderPremiumSheet } from "./components/PremiumLock.js?v=20261006-free-caddies";
-import { renderForecastView, wireForecastView } from "./views/ForecastView.js?v=20261006-free-caddies";
+import { renderPremiumLocks, renderPremiumSheet } from "./components/PremiumLock.js?v=20261231-boundary-lakes-2";
+import { renderForecastView, wireForecastView } from "./views/ForecastView.js?v=20261231-boundary-lakes-2";
 import {
   renderShotCaddieView,
   renderShotResult,
@@ -27,11 +27,11 @@ import { renderCoursesView, wireCoursesView } from "./views/CoursesView.js?v=202
 import { renderRoundsView, wireRoundsView } from "./views/RoundsView.js";
 import { renderAlertsView, wireAlerts } from "./views/AlertsView.js";
 import { renderSocietyView, wireSocietyView } from "./views/SocietyView.js";
-import { renderAccountView, wireAccountView } from "./views/AccountView.js?v=20261006-free-caddies";
+import { renderAccountView, wireAccountView } from "./views/AccountView.js?v=20261231-boundary-lakes-2";
 import { renderSettingsView, wireSettingsView } from "./views/SettingsView.js?v=20261003-free";
 import { tabFromPath, syncHistory, wireHistory } from "./router.js?v=20261004-caddie";
 import { featureOn, isAdvancedDev } from "./features/gates.js?v=20261003-free";
-import { closeSheet, openSheet } from "./components/AppShell.js?v=20261006-free-caddies";
+import { closeSheet, openSheet } from "./components/AppShell.js?v=20261231-boundary-lakes-2";
 import { renderMoreMenu } from "./components/MoreMenu.js";
 import { CONTACT_MAILTO, INSTAGRAM_URL } from "./components/SiteFooter.js";
 import { renderSoftGate, wireSoftGate } from "./components/SoftGate.js";
@@ -47,7 +47,7 @@ import {
   FREE_SAVED_ROUND_LIMIT,
   getEntitlementTier,
   setEntitlementTier,
-} from "./entitlements/entitlements.js?v=20261006-free-caddies";
+} from "./entitlements/entitlements.js?v=20261231-boundary-lakes-2";
 import { devFeatures } from "./config/devFeatures.js?v=20261003-free";
 import { selectSponsoredPlacement } from "./monetisation/placement.js";
 import { renderAdsenseSlot, renderSponsoredGolfCard } from "./monetisation/SponsoredGolfCard.js";
@@ -67,7 +67,7 @@ import { buildForecastDimensions } from "./dimensions/forecastDimensions.js";
 import { renderForecastDimensions } from "./components/ForecastDimensions.js";
 import { applyRoundEdit } from "./rounds/editRound.js";
 import { forgetRoundWeather, getRoundWeatherPair, recordRoundWeather } from "./rounds/roundWeatherHistory.js";
-import { CourseService } from "../../shared/course-service.js?v=20261002-share";
+import { CourseService } from "../../shared/course-service.js?v=20261231-boundary-lakes-2";
 import {
   PersistenceService,
   createLastKnownForecast,
