@@ -46,7 +46,7 @@ describe("site review labelling", () => {
       anyPlayable: false,
     });
     assert.match(html, /Your tee time/);
-    assert.match(html, /no tee time reaches 65 today/);
+    assert.match(html, /no tee time reaches 65 on this day/);
     assert.doesNotMatch(html, /65\+ playable/);
     assert.match(scoreGuideText({ anyPlayable: true }), /65\+ playable/);
   });
@@ -150,12 +150,29 @@ describe("search relevance", () => {
 });
 
 describe("trust surfaces", () => {
-  it("links YouTube and keeps a Facebook TODO without inventing a URL", () => {
+  it("links YouTube and the confirmed Facebook profile", () => {
     assert.equal(YOUTUBE_URL, "https://www.youtube.com/@FairwayWeatherGolf");
     const footer = renderSiteFooter();
     assert.match(footer, /YouTube/);
-    assert.match(footer, /TODO: Facebook URL pending Brian confirmation/);
-    assert.doesNotMatch(footer, /facebook\.com/);
+    assert.match(footer, /href="https:\/\/www\.facebook\.com\/profile\.php\?id=61585883405833"/);
+    assert.match(footer, />Facebook</);
+    assert.match(footer, /rel="noopener"/);
+    assert.doesNotMatch(footer, /TODO: Facebook/);
+  });
+
+  it("keeps alert interest on-device and names Brian Dube as operator", () => {
+    const privacy = readFileSync(new URL("../../privacy/index.html", import.meta.url), "utf8");
+    assert.match(privacy, /stored only\s+in the browser on this device/);
+    assert.match(privacy, /It is not sent to FairwayWeather/);
+    assert.match(privacy, /No email address\s+is collected/);
+    assert.match(privacy, /Clearing site data removes it/);
+    assert.match(privacy, /Brian Dube, Swindon, UK/);
+    assert.doesNotMatch(privacy, /GodsChild/);
+    const terms = readFileSync(new URL("../../terms/index.html", import.meta.url), "utf8");
+    assert.match(terms, /Brian Dube, Swindon, UK/);
+    const about = readFileSync(new URL("../../about/index.html", import.meta.url), "utf8");
+    assert.match(about, /facebook\.com\/profile\.php\?id=61585883405833/);
+    assert.match(about, /youtube\.com\/@FairwayWeatherGolf/);
   });
 
   it("replaces mock radar with a live external radar link", () => {

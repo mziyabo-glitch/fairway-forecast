@@ -343,6 +343,10 @@ function practiceFloor(daylight, now, tzOffset) {
 }
 
 function noonUnix(daylight, tzOffset = 0) {
+  if (daylight?.date && /^\d{4}-\d{2}-\d{2}$/.test(daylight.date) && daylight.timezone) {
+    const [year, month, day] = daylight.date.split("-").map(Number);
+    return zonedLocalToUnix(year, month, day, PRACTICE_START_HOUR, 0, daylight.timezone);
+  }
   if (daylight?.date && /^\d{4}-\d{2}-\d{2}$/.test(daylight.date)) {
     const [year, month, day] = daylight.date.split("-").map(Number);
     return Math.floor(Date.UTC(year, month - 1, day, PRACTICE_START_HOUR, 0, 0) / 1000) - (tzOffset || 0);
@@ -493,14 +497,11 @@ export function eveningFocusFrom({
   lastPlayableLight,
   sunrise,
   dateIsToday = false,
+  tzOffset = 0,
+  date = null,
+  timezone = null,
 } = {}) {
-  const noonGuess = Number.isFinite(sunrise)
-    ? (() => {
-        const local = sunrise;
-        const dayStart = local - ((local % 86400) + 86400) % 86400;
-        return dayStart + PRACTICE_START_HOUR * 3600;
-      })()
-    : now;
+  const noonGuess = noonUnix({ date, timezone, sunrise }, tzOffset) || now;
   const daylightStart = Math.max(Number.isFinite(sunrise) ? sunrise : now, noonGuess);
   let from = dateIsToday ? Math.max(now, daylightStart) : daylightStart;
   if (Number.isFinite(teeTimeUnix) && Number.isFinite(lastPlayableLight)) {

@@ -24,7 +24,7 @@ export function renderDayForecastStrip(days, selectedDateKey, dayScores = {}) {
               <button type="button" role="tab" aria-selected="${isActive}"
                 class="fw-day-chip ${isActive ? "is-active" : ""} ${disabled ? "is-disabled" : ""}"
                 data-date-key="${esc(d.dateKey)}" ${disabled ? "disabled" : ""}
-                aria-label="${esc(d.dayLabel)} best score today ${score}${disabled ? ". No tee times left" : ""}"
+                aria-label="${esc(d.dayLabel)} best score ${score}${disabled ? ". No tee times left" : ""}"
                 ${disabled ? `title="No more tee times ${d.dayLabel === "Today" ? "today" : "on this day"}"` : ""}>
                 <span class="fw-day-chip-label">${esc(d.dayLabel)}</span>
                 <span class="fw-day-chip-icon" aria-hidden="true">${icon}</span>

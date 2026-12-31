@@ -67,14 +67,14 @@ function fillRoundRect(ctx, x, y, w, h, r) {
 export function scoreCardLayout(sizeKey = "post", nameLineCount = 1) {
   const story = sizeKey === "story";
   const lines = Math.max(1, Math.min(4, nameLineCount));
-  const nameStart = story ? 360 : 280;
-  const nameStep = story ? 76 : 64;
+  const nameStart = story ? 340 : 240;
+  const nameStep = story ? 68 : 52;
   const nameEnd = nameStart + lines * nameStep;
-  const textBottom = nameEnd + 74;
-  const scoreSize = story ? 220 : 180;
-  const scoreY = Math.max(story ? 1180 : 760, textBottom + scoreSize + 28);
+  const textBottom = nameEnd + 200;
+  const scoreSize = story ? 200 : 150;
+  const scoreY = Math.max(story ? 1220 : 780, textBottom + scoreSize + 20);
   const footerY = (story ? 1920 : 1080) - (story ? 140 : 110);
-  const bestY = Math.min(Math.max(story ? 1320 : 860, scoreY + 72), footerY - 56);
+  const bestY = Math.min(Math.max(story ? 1360 : 880, scoreY + 70), footerY - 56);
   return { nameStart, nameStep, textBottom, scoreSize, scoreY, bestY, footerY };
 }
 

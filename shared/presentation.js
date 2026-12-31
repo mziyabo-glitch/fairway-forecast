@@ -17,7 +17,7 @@ export function teeScoreCaption() {
 }
 
 export function dayScoreCaption() {
-  return "Best score today";
+  return "Best score";
 }
 
 export function practiceScoreCaption() {
@@ -26,7 +26,7 @@ export function practiceScoreCaption() {
 
 export function scoreGuideText({ anyPlayable = true } = {}) {
   if (!anyPlayable) {
-    return "Higher is better · 50–64 risky · below 50 poor or avoid · no tee time reaches 65 today";
+    return "Higher is better · 50–64 risky · below 50 poor or avoid · no tee time reaches 65 on this day";
   }
   return "Higher is better · 65+ playable · 50–64 risky · below 50 poor or avoid";
 }
@@ -38,7 +38,12 @@ export function verdictWord(verdict) {
 
 export function isNightAtCourse(unixSec, tzOffset = 0, sunrise = null, sunset = null) {
   if (!Number.isFinite(unixSec)) return false;
-  if (Number.isFinite(sunrise) && Number.isFinite(sunset)) {
+  const sameDaylight =
+    Number.isFinite(sunrise) &&
+    Number.isFinite(sunset) &&
+    unixSec >= sunrise - 6 * 3600 &&
+    unixSec <= sunset + 8 * 3600;
+  if (sameDaylight) {
     return unixSec < sunrise || unixSec >= sunset;
   }
   const hour = new Date((unixSec + (tzOffset || 0)) * 1000).getUTCHours();

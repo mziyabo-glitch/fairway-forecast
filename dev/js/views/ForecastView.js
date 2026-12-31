@@ -13,7 +13,7 @@ import {
   wireBestTeeTimeCard,
 } from "../components/ScoreExplanation.js";
 import { renderHourlyForecast, wireHourlyForecast } from "../components/HourlyForecast.js";
-import { renderPremiumLocks, wirePremiumLocks } from "../components/PremiumLock.js?v=20261231-site-review";
+import { renderPremiumLocks, wirePremiumLocks } from "../components/PremiumLock.js?v=20261231-site-review-2";
 import { openSheet } from "../components/AppShell.js?v=20261005-round-flow";
 import { esc, fmtTimeCourse } from "../../../shared/utils.js";
 import { wireEveningPractice } from "../components/EveningPractice.js";
@@ -180,7 +180,7 @@ export function renderForecastView(state) {
                 ${nextGoodDay ? `<button type="button" class="fw-btn fw-btn-secondary" id="fwActionNextGood" data-date-key="${esc(nextGoodDay.dateKey)}">Next better day · ${esc(nextGoodDay.dayLabel || nextGoodDay.dateKey)}</button>` : ""}
                 ${showSaveRound ? `<button type="button" class="fw-btn fw-btn-secondary" id="fwActionSave">${roundSaved ? "Round saved" : "Save this round"}</button>` : ""}
                 <button type="button" class="fw-btn fw-btn-secondary" id="fwActionShare">Share</button>
-                <button type="button" class="fw-btn fw-btn-ghost" id="fwActionAlertInterest">Get tomorrow's verdict for your course</button>
+                <button type="button" class="fw-btn fw-btn-ghost" id="fwActionAlertInterest">Note interest for when alerts launch</button>
               </div>
               <button type="button" class="fw-btn fw-btn-secondary fw-shot-plan" id="fwPlanShot">Explore Caddies</button>`
         }
@@ -208,7 +208,7 @@ export function renderForecastView(state) {
       }
       <section class="fw-alert-interest" id="fwAlertInterest" hidden>
         <h2 class="fw-section-title">Tomorrow's verdict</h2>
-        <p>Alerts are not live yet. FairwayWeather does not send push, email, or text messages. You can note interest on this device for this course and tee time. We will not ask for an email until a real alert service exists.</p>
+        <p>Alerts are not live yet. FairwayWeather does not send push, email, or text messages. This note stays in the browser on this device. It is not sent to us, and no email is collected. Clearing site data removes it.</p>
         <button type="button" class="fw-btn fw-btn-primary" id="fwSaveAlertInterest">Note interest on this device</button>
         <p class="fw-muted" id="fwAlertInterestStatus" role="status"></p>
       </section>

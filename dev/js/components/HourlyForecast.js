@@ -22,7 +22,7 @@ export function renderHourlyForecast({
     const pop = Math.round((h.pop || 0) * 100);
     const rainMm = Number.isFinite(h.rain_mm) ? h.rain_mm : 0;
     const rain = Number.isFinite(h.rain_mm) ? `${roundNum(h.rain_mm, 1)} mm` : "0 mm";
-    const intensity = rainIntensityCategory(rainMm);
+    const intensity = rainIntensityCategory(rainMm / 3);
     const wind = formatWindSpeed(h.wind_speed, units);
     const gust = Number.isFinite(h.wind_gust) ? formatWindSpeed(h.wind_gust, units) : "—";
     const dir = windDegToCardinal(h.wind_deg);

@@ -92,7 +92,9 @@ export function loadGolferPreferences() {
 
 export function golferPreferencesWereSet() {
   try {
-    return SET_STORE.read() === true;
+    if (SET_STORE.read() === true) return true;
+    const raw = store.read();
+    return Boolean(raw && typeof raw === "object");
   } catch {
     return false;
   }

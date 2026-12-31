@@ -3,10 +3,10 @@ import {
   wireBottomNav,
   setActiveTab,
   wireSheet,
-} from "./components/AppShell.js?v=20261231-site-review";
+} from "./components/AppShell.js?v=20261231-site-review-2";
 import { mountCourseHeader } from "./components/CourseHeader.js?v=20261002-share";
-import { renderPremiumLocks, renderPremiumSheet } from "./components/PremiumLock.js?v=20261231-site-review";
-import { renderForecastView, wireForecastView } from "./views/ForecastView.js?v=20261231-site-review";
+import { renderPremiumLocks, renderPremiumSheet } from "./components/PremiumLock.js?v=20261231-site-review-2";
+import { renderForecastView, wireForecastView } from "./views/ForecastView.js?v=20261231-site-review-2";
 import {
   renderShotCaddieView,
   renderShotResult,
@@ -27,13 +27,13 @@ import { renderCoursesView, wireCoursesView } from "./views/CoursesView.js?v=202
 import { renderRoundsView, wireRoundsView } from "./views/RoundsView.js";
 import { renderAlertsView, wireAlerts } from "./views/AlertsView.js";
 import { renderSocietyView, wireSocietyView } from "./views/SocietyView.js";
-import { renderAccountView, wireAccountView } from "./views/AccountView.js?v=20261231-site-review";
+import { renderAccountView, wireAccountView } from "./views/AccountView.js?v=20261231-site-review-2";
 import { renderSettingsView, wireSettingsView } from "./views/SettingsView.js?v=20261003-free";
 import { tabFromPath, syncHistory, wireHistory } from "./router.js?v=20261004-caddie";
 import { featureOn, isAdvancedDev } from "./features/gates.js?v=20261003-free";
-import { closeSheet, openSheet } from "./components/AppShell.js?v=20261231-site-review";
+import { closeSheet, openSheet } from "./components/AppShell.js?v=20261231-site-review-2";
 import { renderMoreMenu } from "./components/MoreMenu.js";
-import { CONTACT_MAILTO, INSTAGRAM_URL, YOUTUBE_URL } from "./components/SiteFooter.js";
+import { CONTACT_MAILTO, FACEBOOK_URL, INSTAGRAM_URL, YOUTUBE_URL } from "./components/SiteFooter.js";
 import { renderSoftGate, wireSoftGate } from "./components/SoftGate.js";
 import { renderExtendedOutlook } from "./components/ExtendedOutlook.js";
 import { loadRadarFoundation, renderRadarPanel } from "./components/RadarPanel.js";
@@ -47,7 +47,7 @@ import {
   FREE_SAVED_ROUND_LIMIT,
   getEntitlementTier,
   setEntitlementTier,
-} from "./entitlements/entitlements.js?v=20261231-site-review";
+} from "./entitlements/entitlements.js?v=20261231-site-review-2";
 import { devFeatures } from "./config/devFeatures.js?v=20261003-free";
 import { selectSponsoredPlacement } from "./monetisation/placement.js";
 import { renderAdsenseSlot, renderSponsoredGolfCard } from "./monetisation/SponsoredGolfCard.js";
@@ -74,7 +74,7 @@ import { buildForecastDimensions } from "./dimensions/forecastDimensions.js";
 import { renderForecastDimensions } from "./components/ForecastDimensions.js";
 import { applyRoundEdit } from "./rounds/editRound.js";
 import { forgetRoundWeather, getRoundWeatherPair, recordRoundWeather } from "./rounds/roundWeatherHistory.js";
-import { CourseService } from "../../shared/course-service.js?v=20261231-site-review";
+import { CourseService } from "../../shared/course-service.js?v=20261231-site-review-2";
 import {
   PersistenceService,
   createLastKnownForecast,
@@ -163,6 +163,7 @@ export class FairwayApp {
     this.holes = this.persistence.getHolesPreference();
     this.selectedDateKey = null;
     this.selectedTeeTime = null;
+    this.preferBestTee = false;
     this.dayScores = {};
 
     this.searchQuery = "";
@@ -624,6 +625,9 @@ export class FairwayApp {
     this.clearRoundWeather();
     this.sharedCourseMissing = false;
     this.selectedCourse = course;
+    this.selectedTeeTime = null;
+    this.selectedDateKey = null;
+    this.preferBestTee = true;
     this.persistence.saveLastCourse(course);
     this.daylightSeries = [];
     this.eveningTracked = false;
@@ -732,7 +736,10 @@ export class FairwayApp {
     if (dateInfo) {
       this.selectedDateKey = dateInfo.dateKey;
       const teeTimes = getValidTeeTimesForDate(dateInfo.date, this.norm, windowHours);
-      const requested = this.pendingRoundTee || this.selectedTeeTime || pref.teeTime;
+      const requested = this.preferBestTee
+        ? this.pendingRoundTee || null
+        : this.pendingRoundTee || this.selectedTeeTime || pref.teeTime;
+      this.preferBestTee = false;
       const exact = requested && teeTimes.some((t) => t.value === requested);
       const dayBest = calculateDayScore(
         this.norm,
@@ -1505,6 +1512,9 @@ export class FairwayApp {
       lastPlayableLight: daylight.lastPlayableLight,
       sunrise: daylight.sunrise,
       dateIsToday,
+      tzOffset,
+      date: daylight.date,
+      timezone: daylight.timezone,
     });
     const hours = focusEveningHours(this.norm.hourly || [], from, daylight.lastPlayableLight);
     if (!this.eveningTracked) {
@@ -1710,6 +1720,13 @@ export class FairwayApp {
       href: YOUTUBE_URL,
       label: "Follow @FairwayWeatherGolf on YouTube",
       hint: "Opens YouTube in a new tab",
+      external: true,
+      rel: "noopener",
+    });
+    items.push({
+      href: FACEBOOK_URL,
+      label: "Facebook",
+      hint: "Opens Facebook in a new tab",
       external: true,
       rel: "noopener",
     });
@@ -2184,8 +2201,8 @@ export class FairwayApp {
       state.eveningHtml = state.weatherLoading && !state.verdict ? "" : extras.eveningHtml;
       state.premiumHtml = extras.premiumHtml;
       const day = state.dayScores?.[state.selectedDateKey] || {};
-      const dayScoreList = Object.values(state.dayScores || {}).map((item) => item?.bestScore ?? item?.score);
-      state.anyPlayable = anyPlayableScore(dayScoreList);
+      const selectedBest = day.bestScore ?? day.score;
+      state.anyPlayable = anyPlayableScore([selectedBest]);
       state.clothing = state.verdict ? clothingAdvice({ metrics: state.verdict.metrics, message: state.verdict.message }) : [];
       state.bestTeeUnix = day.bestTeeTimeUnix || null;
       state.showJumpBest = Boolean(state.bestTeeUnix && state.selectedTeeTime && state.bestTeeUnix !== state.selectedTeeTime);
@@ -2262,7 +2279,7 @@ export class FairwayApp {
         main.innerHTML = `
           <div class="fw-view fw-view-caddies">
             <h1 class="fw-page-title">Caddies</h1>
-            <p class="fw-planning-intro">Two tools for the course. Green Caddie is not built yet.</p>
+            <p class="fw-planning-intro">Shot Caddie and Wind Caddie.</p>
             <button type="button" class="fw-caddie-card" id="fwOpenShotCaddie">
               <strong>Shot Caddie</strong>
               <span>Club choice from distance, wind, rain, and ground.</span>

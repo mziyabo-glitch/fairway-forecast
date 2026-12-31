@@ -688,7 +688,7 @@ export function calculateDayScore(norm, date, units = "metric", windowHours = 4,
       bestScore: v.score,
       representativeScore: v.score,
       status: v.status,
-      weatherIcon: pickRepresentativeIcon(slice),
+      weatherIcon: pickRepresentativeIcon(slice, norm?.timezoneOffset || 0),
       bestTeeTime: null,
       bestTeeTimeUnix: null,
     };
@@ -749,7 +749,7 @@ export function calculateDayScore(norm, date, units = "metric", windowHours = 4,
     bestWindowLabel,
     bestReason: bestWindowReason(bestVerdict, peers),
     status: scoreToStatus(bestScore),
-    weatherIcon: pickRepresentativeIcon(bestWindow || []),
+    weatherIcon: pickRepresentativeIcon(bestWindow || [], norm?.timezoneOffset || 0),
   };
 }
 
@@ -775,11 +775,11 @@ export function bestWindowReason(verdict, peers = []) {
   return "Best mix of rain, wind, and temperature";
 }
 
-function pickRepresentativeIcon(windowData) {
+function pickRepresentativeIcon(windowData, tzOffset = 0) {
   if (!windowData?.length) return "☁️";
   const mid = windowData[Math.floor(windowData.length / 2)];
   const w0 = Array.isArray(mid?.weather) ? mid.weather[0] : null;
-  const hour = Number.isFinite(mid?.dt) ? new Date(mid.dt * 1000).getUTCHours() : 12;
+  const hour = Number.isFinite(mid?.dt) ? new Date((mid.dt + (tzOffset || 0)) * 1000).getUTCHours() : 12;
   return weatherIdToIcon(w0?.id, { night: hour < 7 || hour >= 19 });
 }
 

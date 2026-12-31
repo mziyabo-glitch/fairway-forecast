@@ -6,7 +6,7 @@ This file now tracks the Instagram launch work on `instagram-launch`, and keeps 
 
 - [x] Instagram link in the footer and More menu: Follow @fairwayweather.golf on Instagram
 - [x] Contact us `mailto:hello@fairwayweather.com` in the footer and More menu
-- [x] About / How it works page at `/about/`, including Playability Score copy, real data sources, GodsChild in Swindon, UK, and the contact address
+- [x] About / How it works page at `/about/`, including Playability Score copy, real data sources, Brian Dube, Swindon, UK, and the contact address
 - [x] Privacy policy rewritten for the current site; Terms page added at `/terms/`
 - [x] Open Graph and Twitter cards with a 1200×630 image; favicon and apple-touch-icon checked
 - [x] Share button draws 1080×1920 and 1080×1080 score cards, with download and copy-link fallbacks
