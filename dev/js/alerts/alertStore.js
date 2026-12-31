@@ -1,4 +1,4 @@
-import { createJsonStore } from "../storage/jsonStore.js";
+import { createJsonStore } from "../storage/jsonStore.js?v=20261231-cache-fix-1";
 
 const store = createJsonStore("fw_dev_alert_seen_v1");
 

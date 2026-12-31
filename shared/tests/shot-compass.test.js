@@ -1,7 +1,7 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
-import { createShotCompass } from "../../dev/js/shot-compass.js";
-import { formatAimLine } from "../../dev/js/views/ShotCaddieView.js";
+import { createShotCompass } from "../../dev/js/shot-compass.js?v=20261231-cache-fix-1";
+import { formatAimLine } from "../../dev/js/views/ShotCaddieView.js?v=20261231-cache-fix-1";
 
 describe("shot compass aim lock", () => {
   it("keeps locked bearing when phone heading drifts", () => {

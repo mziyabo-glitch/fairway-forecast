@@ -1,4 +1,4 @@
-import { formatCourseTime, parseZonedTimestamp } from "../daylight/eveningPractice.js";
+import { formatCourseTime, parseZonedTimestamp } from "../daylight/eveningPractice.js?v=20261231-cache-fix-1";
 
 export function roundClock(round) {
   return formatCourseTime(round.teeTime, {

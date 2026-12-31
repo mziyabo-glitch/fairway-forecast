@@ -1,4 +1,4 @@
-import { esc } from "../../../shared/utils.js";
+import { esc } from "../../../shared/utils.js?v=20261231-cache-fix-1";
 
 export function renderDayForecastStrip(days, selectedDateKey, dayScores = {}) {
   if (!days?.length) {

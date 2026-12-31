@@ -1,7 +1,7 @@
-import { esc } from "../../../shared/utils.js";
-import { renderFavouriteStar, wireFavouriteStars } from "./FavouriteStar.js";
-import { renderShellMark, renderWordmark } from "./BrandMark.js";
-import { renderShareButton, wireShareButtons } from "./ShareCourseButton.js";
+import { esc } from "../../../shared/utils.js?v=20261231-cache-fix-1";
+import { renderFavouriteStar, wireFavouriteStars } from "./FavouriteStar.js?v=20261231-cache-fix-1";
+import { renderShellMark, renderWordmark } from "./BrandMark.js?v=20261231-cache-fix-1";
+import { renderShareButton, wireShareButtons } from "./ShareCourseButton.js?v=20261231-cache-fix-1";
 
 export function renderCourseHeader(course, { onChange, isFavourite = false, showMore = false, showFavourite = true } = {}) {
   const location = course

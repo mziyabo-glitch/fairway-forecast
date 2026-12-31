@@ -7,7 +7,7 @@ import {
   isRoundPast,
   favKey,
   normalizeCourse,
-} from "../persistence.js";
+} from "../persistence.js?v=20261231-cache-fix-1";
 
 function resetStore() {
   if (globalThis.__fwPersistMem) globalThis.__fwPersistMem.clear();

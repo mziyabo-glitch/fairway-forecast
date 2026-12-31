@@ -1,6 +1,6 @@
 /** Course-local timezone and date helpers (forecast uses course TZ, not browser) */
 
-import { nowSec } from "./utils.js";
+import { nowSec } from "./utils.js?v=20261231-cache-fix-1";
 
 /** Course-local Date parts from unix seconds + OpenWeather tz offset (seconds). */
 export function courseLocalParts(unixSec, tzOffset = 0) {

@@ -1,5 +1,5 @@
-import { isDevFeatureEnabled } from "../config/devFeatures.js";
-import { isDevRoute } from "../router.js?v=20260930-2";
+import { isDevFeatureEnabled } from "../config/devFeatures.js?v=20261231-cache-fix-1";
+import { isDevRoute } from "../router.js?v=20261231-cache-fix-1";
 
 const MAX_BUFFER = 100;
 

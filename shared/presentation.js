@@ -1,6 +1,6 @@
 /** Presentation helpers. These label scores and weather; they do not change scoring. */
 
-import { fmtTimeCourse, weatherIdToIcon, windSpeedMph } from "./utils.js";
+import { fmtTimeCourse, weatherIdToIcon, windSpeedMph } from "./utils.js?v=20261231-cache-fix-1";
 
 export const PLAYABLE_SCORE_MIN = 65;
 

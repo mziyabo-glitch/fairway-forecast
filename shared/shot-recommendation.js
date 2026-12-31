@@ -1,8 +1,8 @@
 /** Pure playing-distance adjustment for Shot Caddie. Does not touch forecast scoring. */
-import { toYards } from "./club-bag.js";
-import { DEFAULT_SHOT_CLUBS } from "./shot-clubs.js";
-import { windSpeedMph } from "./utils.js";
-import { cardinal } from "./wind-caddie.js";
+import { toYards } from "./club-bag.js?v=20261231-cache-fix-1";
+import { DEFAULT_SHOT_CLUBS } from "./shot-clubs.js?v=20261231-cache-fix-1";
+import { windSpeedMph } from "./utils.js?v=20261231-cache-fix-1";
+import { cardinal } from "./wind-caddie.js?v=20261231-cache-fix-1";
 
 const HEAD_YARDS_PER_MPH = 1;
 const TAIL_YARDS_PER_MPH = 0.5;

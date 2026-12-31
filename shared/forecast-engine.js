@@ -10,7 +10,7 @@ import {
   rainIntensityCategory,
   tempToCelsius,
   weatherIdToIcon,
-} from "./utils.js";
+} from "./utils.js?v=20261231-cache-fix-1";
 import {
   courseLocalParts,
   courseDayStartSec,
@@ -21,7 +21,7 @@ import {
   dateToCourseKey,
   formatDayLabelCourse,
   courseMinutesOfDay,
-} from "./timezone.js";
+} from "./timezone.js?v=20261231-cache-fix-1";
 
 export const ROUND_DURATIONS = {
   9: 2,

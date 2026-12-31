@@ -1,4 +1,4 @@
-import { esc } from "../../../shared/utils.js";
+import { esc } from "../../../shared/utils.js?v=20261231-cache-fix-1";
 
 const INCLUDED = [
   "Shot Caddie and Wind Caddie",
