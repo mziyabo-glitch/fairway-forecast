@@ -1,6 +1,6 @@
 /** Presentation helpers. These label scores and weather; they do not change scoring. */
 
-import { fmtTimeCourse, weatherIdToIcon, windSpeedMph } from "./utils.js?v=20261231-cache-fix-1";
+import { fmtTimeCourse, weatherIdToIcon, windSpeedMph } from "./utils.js?v=20261231-augusta-3";
 
 export const PLAYABLE_SCORE_MIN = 65;
 
@@ -59,6 +59,28 @@ export function weatherIconForConditions({
 } = {}) {
   const night = isNightAtCourse(unixSec, tzOffset, sunrise, sunset);
   return weatherIdToIcon(weatherId, { night });
+}
+
+const WEATHER_GLYPHS = {
+  "☀️": { icon: "sun", label: "Clear" },
+  "🌤️": { icon: "cloud-sun", label: "Partly cloudy" },
+  "🌙": { icon: "moon", label: "Clear night" },
+  "☁️": { icon: "cloud", label: "Cloudy" },
+  "⛈️": { icon: "cloud-lightning", label: "Thunderstorms" },
+  "🌧️": { icon: "cloud-rain", label: "Rain" },
+  "🌨️": { icon: "snowflake", label: "Wintry weather" },
+  "🌫️": { icon: "cloud-fog", label: "Fog" },
+  "💨": { icon: "wind", label: "Windy" },
+  "🌦️": { icon: "cloud-sun-rain", label: "Showers" },
+};
+
+export function weatherGlyph(weatherIcon) {
+  return WEATHER_GLYPHS[weatherIcon] || WEATHER_GLYPHS["☁️"];
+}
+
+export function renderWeatherGlyph(weatherIcon, className = "fw-weather-glyph") {
+  const glyph = weatherGlyph(weatherIcon);
+  return `<span class="${className}" role="img" aria-label="${glyph.label}"><i data-lucide="${glyph.icon}" aria-hidden="true"></i></span>`;
 }
 
 export function iconMatchingVerdict({ weatherIcon, verdict } = {}) {

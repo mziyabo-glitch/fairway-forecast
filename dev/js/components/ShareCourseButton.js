@@ -1,4 +1,4 @@
-import { esc } from "../../../shared/utils.js?v=20261231-cache-fix-1";
+import { esc } from "../../../shared/utils.js?v=20261231-augusta-3";
 
 export function renderShareButton(course) {
   if (!course?.id) return "";

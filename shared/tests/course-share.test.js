@@ -1,6 +1,6 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
-import { buildCourseShare, parseCourseParam, shareCourseLink } from "../course-share.js?v=20261231-cache-fix-1";
+import { buildCourseShare, parseCourseParam, shareCourseLink } from "../course-share.js?v=20261231-augusta-3";
 
 describe("course share links", () => {
   it("builds an absolute forecast URL and invite text from id and name", () => {

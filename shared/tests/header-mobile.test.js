@@ -1,6 +1,6 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
-import { renderCourseHeader } from "../../dev/js/components/CourseHeader.js?v=20261231-cache-fix-1";
+import { renderCourseHeader } from "../../dev/js/components/CourseHeader.js?v=20261231-augusta-3";
 
 describe("mobile course header", () => {
   it("gives Share, Change, and More accessible names", () => {

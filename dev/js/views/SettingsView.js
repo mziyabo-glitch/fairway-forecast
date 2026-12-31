@@ -1,6 +1,6 @@
-import { esc } from "../../../shared/utils.js?v=20261231-cache-fix-1";
-import { devFeatures } from "../config/devFeatures.js?v=20261231-cache-fix-1";
-import { GOLFER_PREFERENCE_DEFAULTS } from "../preferences/golferPreferences.js?v=20261231-cache-fix-1";
+import { esc } from "../../../shared/utils.js?v=20261231-augusta-3";
+import { devFeatures } from "../config/devFeatures.js?v=20261231-augusta-3";
+import { GOLFER_PREFERENCE_DEFAULTS } from "../preferences/golferPreferences.js?v=20261231-augusta-3";
 
 function option(value, label, selected) {
   return `<option value="${esc(value)}"${value === selected ? " selected" : ""}>${esc(label)}</option>`;

@@ -130,7 +130,7 @@
   overflow: hidden;
   border-radius: 22px;
   margin-bottom: 24px;
-  background: #ccebe4;
+  background: #0B2E24;
 }
 
 .fw-brand-intro svg { display: block; width: 100%; }
@@ -222,7 +222,7 @@ html[data-route]:not([data-route="home"]) .fw-boot-route {
 }
 
 .fw-sample-score {
-  background: #175C4D;
+  background: #0B2E24;
   color: #F7F9F4;
   border-radius: 18px;
   padding: 16px 18px;
@@ -233,7 +233,7 @@ html[data-route]:not([data-route="home"]) .fw-boot-route {
 .fw-sample-meta,
 .fw-sample-best {
   margin: 0;
-  color: #C5DDD4;
+  color: #D9CBB0;
   font-size: var(--text-caption);
 }
 

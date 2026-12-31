@@ -2,8 +2,8 @@
  * Caches the rebuild app shell. Never treats stale weather as current.
  */
 
-const SW_VERSION = 5;
-const STATIC_CACHE = "fairway-dev-static-v5";
+const SW_VERSION = 6;
+const STATIC_CACHE = "fairway-dev-static-v6";
 const DATA_CACHE = "fairway-dev-data-v2";
 
 const PRECACHE_URLS = [
@@ -12,8 +12,12 @@ const PRECACHE_URLS = [
   "./manifest.webmanifest",
   "./config.js",
   "./css/tokens.css",
+  "./css/fonts.css",
   "./css/app.css",
   "./css/premium.css",
+  "./css/clubhouse.css",
+  "../fonts/inter-latin.woff2",
+  "../fonts/fraunces-latin.woff2",
   "./js/app.js",
   "./js/sw-reset.js",
   "./js/router.js",
@@ -30,7 +34,6 @@ const PRECACHE_URLS = [
   "./assets/brand/icon-1024.png",
   "../data/courses/index.json",
   "../data/courses/gb.json",
-  "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap",
 ];
 
 function isWeatherRequest(url) {
@@ -47,8 +50,6 @@ function isCourseData(url) {
 
 function isFontRequest(url) {
   return (
-    url.hostname === "fonts.googleapis.com" ||
-    url.hostname === "fonts.gstatic.com" ||
     url.pathname.endsWith(".woff2") ||
     url.pathname.endsWith(".woff")
   );
@@ -62,6 +63,7 @@ function isDevStatic(url) {
     p.startsWith("/dev/") ||
     p.startsWith("/shared/") ||
     p.startsWith("/icons/") ||
+    p.startsWith("/fonts/") ||
     p.endsWith(".css") ||
     p.endsWith(".js") ||
     p.endsWith(".webmanifest")
@@ -162,7 +164,7 @@ self.addEventListener("fetch", (event) => {
             null;
           if (cached) return cached;
           return new Response(
-            `<!DOCTYPE html><html lang="en"><meta name="viewport" content="width=device-width, initial-scale=1"><title>FairwayWeather offline</title><body style="font-family:system-ui;padding:24px;background:#f4f7f2;color:#13211B"><h1>You're offline</h1><p>Saved courses and rounds stored on this device are still available once the app shell has loaded. Live weather is not cached.</p><p><a href="/dev/">Open FairwayWeather</a></p></body></html>`,
+            `<!DOCTYPE html><html lang="en"><meta name="viewport" content="width=device-width, initial-scale=1"><title>FairwayWeather offline</title><body style="font-family:system-ui;padding:24px;background:#F4EFE6;color:#071A14"><h1>You're offline</h1><p>Saved courses and rounds stored on this device are still available once the app shell has loaded. Live weather is not cached.</p><p><a href="/dev/">Open FairwayWeather</a></p></body></html>`,
             { status: 503, headers: { "content-type": "text/html; charset=utf-8" } }
           );
         }

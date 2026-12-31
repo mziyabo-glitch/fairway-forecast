@@ -4,8 +4,8 @@
  * If it fails, retry the configured existing Worker. No third-party API keys
  * or unlicensed weather services.
  */
-import { apiGet, fetchWeather, normalizeWeather, getWeatherMeta } from "./weather-service.js?v=20261231-cache-fix-1";
-import { mpsToMph } from "./wind-caddie.js?v=20261231-cache-fix-1";
+import { apiGet, fetchWeather, normalizeWeather, getWeatherMeta } from "./weather-service.js?v=20261231-augusta-3";
+import { mpsToMph } from "./wind-caddie.js?v=20261231-augusta-3";
 
 /** Only report rain when upstream supplied precipitation; missing is unknown, not dry. */
 export function readRainForWind(raw, reading) {

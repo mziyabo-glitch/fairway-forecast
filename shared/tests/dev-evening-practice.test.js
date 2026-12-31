@@ -1,7 +1,7 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
-import { computeGolfVerdict, getWindowData } from "../forecast-engine.js?v=20261231-cache-fix-1";
-import { devFeatures } from "../../dev/js/config/devFeatures.js?v=20261231-cache-fix-1";
+import { computeGolfVerdict, getWindowData } from "../forecast-engine.js?v=20261231-augusta-3";
+import { devFeatures } from "../../dev/js/config/devFeatures.js?v=20261231-augusta-3";
 import {
   LAST_PLAYABLE_LEAD_MIN,
   PRACTICE_DURATION_RANGES,
@@ -13,7 +13,7 @@ import {
   parseOpenMeteoDaylight,
   providerDaylightSeries,
   zonedLocalToUnix,
-} from "../../dev/js/daylight/eveningPractice.js?v=20261231-cache-fix-1";
+} from "../../dev/js/daylight/eveningPractice.js?v=20261231-augusta-3";
 
 function point(dt, overrides = {}) {
   return {

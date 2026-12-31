@@ -1,6 +1,6 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
-import { scoreCardHeader, scoreCardLayout, wrapText } from "../score-card.js?v=20261231-cache-fix-1";
+import { scoreCardHeader, scoreCardLayout, wrapText } from "../score-card.js?v=20261231-augusta-3";
 
 describe("score card text wrap", () => {
   const measure = (value) => value.length * 10;

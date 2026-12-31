@@ -1,9 +1,9 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { featureOn, isAdvancedDev } from "../../dev/js/features/gates.js?v=20261231-cache-fix-1";
-import { canAccess } from "../../dev/js/entitlements/entitlements.js?v=20261231-cache-fix-1";
-import { tabFromPath, pathForTab } from "../../dev/js/router.js?v=20261231-cache-fix-1";
+import { featureOn, isAdvancedDev } from "../../dev/js/features/gates.js?v=20261231-augusta-3";
+import { canAccess } from "../../dev/js/entitlements/entitlements.js?v=20261231-augusta-3";
+import { tabFromPath, pathForTab } from "../../dev/js/router.js?v=20261231-augusta-3";
 
 const root = new URL("../../", import.meta.url);
 const read = path => readFileSync(new URL(path, root), "utf8");
@@ -23,7 +23,7 @@ describe("free advanced features on production", () => {
     for (const route of ["alerts", "society", "settings", "account"]) {
       assert.equal(tabFromPath("/" + route), route);
       assert.equal(pathForTab(route, "/"), "/" + route);
-      assert.match(read(route + "/index.html"), /app\.js\?v=20261231-cache-fix-1/);
+      assert.match(read(route + "/index.html"), /app\.js\?v=20261231-augusta-3/);
     }
     assert.match(read("_redirects"), /\/alerts \/index\.html 200/);
     assert.match(read("_redirects"), /\/society \/index\.html 200/);

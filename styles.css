@@ -7,17 +7,17 @@
 /* ---------- Base / Reset ---------- */
 :root{
   /* Premium, higher-contrast green palette */
-  --bg: #E4EEE9;
-  --surface: #FBFDFC;
-  --surface-2: #EDF5F1;
+  --bg: #F4EFE6;
+  --surface: #FFFCF7;
+  --surface-2: #EBE4D6;
 
-  --text: #071512;
-  --muted: #51635F;
-  --line: rgba(7, 21, 18, 0.12);
+  --text: #071A14;
+  --muted: #355048;
+  --line: rgba(7, 26, 20, 0.12);
 
-  --brand: #0F766E;
-  --brand-2: #115E59;
-  --brand-soft: rgba(17,94,89,.16);
+  --brand: #0B2E24;
+  --brand-2: #1E5B47;
+  --brand-soft: rgba(30,91,71,.16);
 
   --danger: #C0362C;
   --danger-soft: rgba(192,54,44,.14);

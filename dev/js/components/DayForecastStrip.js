@@ -1,4 +1,5 @@
-import { esc } from "../../../shared/utils.js?v=20261231-cache-fix-1";
+import { esc } from "../../../shared/utils.js?v=20261231-augusta-3";
+import { renderWeatherGlyph } from "../../../shared/presentation.js?v=20261231-augusta-3";
 
 export function renderDayForecastStrip(days, selectedDateKey, dayScores = {}) {
   if (!days?.length) {
@@ -27,7 +28,7 @@ export function renderDayForecastStrip(days, selectedDateKey, dayScores = {}) {
                 aria-label="${esc(d.dayLabel)} best score ${score}${disabled ? ". No tee times left" : ""}"
                 ${disabled ? `title="No more tee times ${d.dayLabel === "Today" ? "today" : "on this day"}"` : ""}>
                 <span class="fw-day-chip-label">${esc(d.dayLabel)}</span>
-                <span class="fw-day-chip-icon" aria-hidden="true">${icon}</span>
+                ${renderWeatherGlyph(icon, "fw-day-chip-icon")}
                 <span class="fw-day-chip-score fw-status-text-${statusKey}">${esc(String(score))}</span>
                 <span class="fw-day-chip-caption">Best score</span>
                 <span class="fw-day-chip-date">${esc(d.dateLabel)}</span>
