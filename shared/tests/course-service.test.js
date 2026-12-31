@@ -84,4 +84,45 @@ describe("Boundary Lakes custom override", () => {
       assert.equal(match.lon, -1.320438);
     }
   });
+
+  it("does not replace a nearby venue when a custom course has no replaceName", () => {
+    const nearby = applyCustomCourses(
+      [["Nearby Practice Course", 50.922, -1.32, "Southampton"]],
+      [
+        {
+          country: "gb",
+          name: "Boundary Lakes Golf Course",
+          lat: 50.924505,
+          lon: -1.320438,
+          region: "West End, Southampton",
+        },
+      ],
+      { country: "gb" },
+    );
+    assert.equal(nearby.rows.length, 2);
+    assert.equal(nearby.rows[0][0], "Nearby Practice Course");
+    assert.equal(nearby.rows[1][0], "Boundary Lakes Golf Course");
+  });
+
+  it("retries custom.json after a failed load instead of caching an empty override list", async () => {
+    const service = new CourseService({ defaultCountry: "gb", datasetBasePath: "/data/courses" });
+    let attempts = 0;
+    const originalFetch = globalThis.fetch;
+    globalThis.fetch = async () => {
+      attempts += 1;
+      if (attempts === 1) return { ok: false, json: async () => [] };
+      return {
+        ok: true,
+        json: async () => [{ country: "gb", name: "Boundary Lakes Golf Course", lat: 50.924505, lon: -1.320438 }],
+      };
+    };
+    try {
+      assert.deepEqual(await service.loadCustomCourses(), []);
+      const loaded = await service.loadCustomCourses();
+      assert.equal(attempts, 2);
+      assert.equal(loaded[0].name, "Boundary Lakes Golf Course");
+    } finally {
+      globalThis.fetch = originalFetch;
+    }
+  });
 });

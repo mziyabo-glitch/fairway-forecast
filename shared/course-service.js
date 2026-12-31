@@ -126,19 +126,16 @@ export class CourseService {
   }
 
   async loadCustomCourses() {
-    if (this.customCourses) return this.customCourses;
+    if (this.customCourses !== null) return this.customCourses;
     try {
       const res = await fetch(`${this.datasetBasePath}/custom.json`);
-      if (!res.ok) {
-        this.customCourses = [];
-        return this.customCourses;
-      }
+      if (!res.ok) return [];
       const data = await res.json();
       this.customCourses = Array.isArray(data) ? data : [];
+      return this.customCourses;
     } catch {
-      this.customCourses = [];
+      return [];
     }
-    return this.customCourses;
   }
 
   async loadDataset(path) {

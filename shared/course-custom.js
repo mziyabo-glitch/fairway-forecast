@@ -71,6 +71,10 @@ function findMatchIndex(rows, course) {
   const byName = rows.findIndex((row) => normalizeName(row[0]) === nameKey);
   if (byName >= 0) return byName;
 
+  // Proximity is only a fallback for an explicit override whose OSM name has
+  // drifted. A new custom course must not replace a different nearby venue.
+  if (!replaceKey) return -1;
+
   let bestIdx = -1;
   let bestDist = MATCH_METERS;
   for (let i = 0; i < rows.length; i++) {
