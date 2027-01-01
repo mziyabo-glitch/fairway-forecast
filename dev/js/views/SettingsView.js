@@ -1,6 +1,6 @@
-import { esc } from "../../../shared/utils.js?v=20270101-followup-1";
-import { devFeatures } from "../config/devFeatures.js?v=20270101-followup-1";
-import { GOLFER_PREFERENCE_DEFAULTS } from "../preferences/golferPreferences.js?v=20270101-followup-1";
+import { esc } from "../../../shared/utils.js?v=20270101-search-1";
+import { devFeatures } from "../config/devFeatures.js?v=20270101-search-1";
+import { GOLFER_PREFERENCE_DEFAULTS } from "../preferences/golferPreferences.js?v=20270101-search-1";
 
 function option(value, label, selected) {
   return `<option value="${esc(value)}"${value === selected ? " selected" : ""}>${esc(label)}</option>`;

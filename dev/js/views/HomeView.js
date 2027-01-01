@@ -1,9 +1,9 @@
-import { esc, fmtTimeCourse, scoreToVerdict } from "../../../shared/utils.js?v=20270101-followup-1";
-import { iconMatchingVerdict, renderWeatherGlyph, teeScoreCaption } from "../../../shared/presentation.js?v=20270101-followup-1";
-import { renderFavouriteStar, wireFavouriteStars } from "../components/FavouriteStar.js?v=20270101-followup-1";
-import { renderShareButton, wireShareButtons } from "../components/ShareCourseButton.js?v=20270101-followup-1";
-import { renderPremiumLocks, wirePremiumLocks } from "../components/PremiumLock.js?v=20270101-followup-1";
-import { renderFirstRunIntro, renderLoadingMark } from "../components/BrandMark.js?v=20270101-followup-1";
+import { esc, fmtTimeCourse, scoreToVerdict } from "../../../shared/utils.js?v=20270101-search-1";
+import { iconMatchingVerdict, renderWeatherGlyph, teeScoreCaption } from "../../../shared/presentation.js?v=20270101-search-1";
+import { renderFavouriteStar, wireFavouriteStars } from "../components/FavouriteStar.js?v=20270101-search-1";
+import { renderShareButton, wireShareButtons } from "../components/ShareCourseButton.js?v=20270101-search-1";
+import { renderPremiumLocks, wirePremiumLocks } from "../components/PremiumLock.js?v=20270101-search-1";
+import { renderFirstRunIntro, renderLoadingMark } from "../components/BrandMark.js?v=20270101-search-1";
 
 function greeting() {
   const h = new Date().getHours();
@@ -99,14 +99,14 @@ export function renderHomeView(state = {}) {
   if (!course) {
     return `
       <div class="fw-view fw-view-home fw-home-first-run">
-        ${renderFirstRunIntro()}
         <section class="fw-first-visit-hero" aria-label="What FairwayWeather does">
-          <p class="fw-first-visit-kicker">Know before you tee</p>
-          <p class="fw-first-visit-copy">Golf weather scored for your course and tee time.</p>
-          <a class="fw-btn fw-btn-primary" href="#fwCourseSearch" id="fwFindCourseCta">Find your course</a>
+          <p class="fw-search-eyebrow">FAIRWAYWEATHER · GOLF WEATHER, SCORED</p>
+          <h1 class="fw-first-visit-kicker">Know before you tee.</h1>
+          <p class="fw-first-visit-copy">Search your course, pick your tee time, get a clear playability score for your round.</p>
+          ${state.coursesHtml || ""}
+          <p class="fw-search-trust">Playability Score · Best tee-time window · What to wear</p>
         </section>
         ${renderHowItWorks(state)}
-        ${state.coursesHtml || ""}
       </div>`;
   }
 

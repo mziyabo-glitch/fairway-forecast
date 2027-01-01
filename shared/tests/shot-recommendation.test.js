@@ -1,9 +1,9 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { recommendShot, shotConditionsFromForecast } from "../shot-recommendation.js?v=20270101-followup-1";
-import { SAMPLE_SHOT_CLUBS } from "../shot-clubs.js?v=20270101-followup-1";
-import { noteShotCaddieOpened, trackShotCaddieEvent, ShotCaddieEvents, SHOT_COUNT_KEY } from "../shot-caddie-analytics.js?v=20270101-followup-1";
+import { recommendShot, shotConditionsFromForecast } from "../shot-recommendation.js?v=20270101-search-1";
+import { SAMPLE_SHOT_CLUBS } from "../shot-clubs.js?v=20270101-search-1";
+import { noteShotCaddieOpened, trackShotCaddieEvent, ShotCaddieEvents, SHOT_COUNT_KEY } from "../shot-caddie-analytics.js?v=20270101-search-1";
 
 const read = (path) => readFileSync(new URL("../../" + path, import.meta.url), "utf8");
 const mockStore = () => {

@@ -1,7 +1,7 @@
 import {
   CLUB_CATALOG, MAX_CLUBS, loadBag, saveBag, toDisplay, updateCarry, addClub, removeClub, reorderClub,
-} from "../../../shared/club-bag.js?v=20270101-followup-1";
-import { buildShotAdvice } from "../../../shared/shot-adviser.js?v=20270101-followup-1";
+} from "../../../shared/club-bag.js?v=20270101-search-1";
+import { buildShotAdvice } from "../../../shared/shot-adviser.js?v=20270101-search-1";
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let bag=loadBag(),target="",ground="",lastWind=null,lastResult=null,confirmed=false,saveMessage="";
 const unit=()=>bag.units==="m"?"m":"yd";

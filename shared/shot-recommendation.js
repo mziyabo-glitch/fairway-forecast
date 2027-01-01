@@ -1,7 +1,7 @@
 /** Shot Caddie forecast reader + plays-like wrapper. Does not touch forecast scoring. */
-import { windSpeedMph, tempToCelsius } from "./utils.js?v=20270101-followup-1";
-import { cardinal } from "./wind-caddie.js?v=20270101-followup-1";
-import { playsLike, clubChangeLabel, normalizeWindOnShot } from "./plays-like.js?v=20270101-followup-1";
+import { windSpeedMph, tempToCelsius } from "./utils.js?v=20270101-search-1";
+import { cardinal } from "./wind-caddie.js?v=20270101-search-1";
+import { playsLike, clubChangeLabel, normalizeWindOnShot } from "./plays-like.js?v=20270101-search-1";
 
 const RAIN_LABELS = {
   dry: "Dry",

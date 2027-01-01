@@ -1,10 +1,10 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { ALERT_TYPES, compareRoundWeather } from "../../dev/js/alerts/compareRoundWeather.js?v=20270101-followup-1";
-import { snapshotFromKnown, recordRoundWeather, getRoundWeatherPair, resetRoundWeatherHistory } from "../../dev/js/rounds/roundWeatherHistory.js?v=20270101-followup-1";
-import { renderRoundsView } from "../../dev/js/views/RoundsView.js?v=20270101-followup-1";
-import { computeGolfVerdict } from "../forecast-engine.js?v=20270101-followup-1";
+import { ALERT_TYPES, compareRoundWeather } from "../../dev/js/alerts/compareRoundWeather.js?v=20270101-search-1";
+import { snapshotFromKnown, recordRoundWeather, getRoundWeatherPair, resetRoundWeatherHistory } from "../../dev/js/rounds/roundWeatherHistory.js?v=20270101-search-1";
+import { renderRoundsView } from "../../dev/js/views/RoundsView.js?v=20270101-search-1";
+import { computeGolfVerdict } from "../forecast-engine.js?v=20270101-search-1";
 
 const tee = 1_800_000_000;
 const round = { id: "missing-score", course: { name: "Test course" }, teeTime: tee, holes: 18, lastKnownForecast: { score: 85, rainProbability: 10 } };

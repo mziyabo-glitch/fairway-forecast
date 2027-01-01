@@ -1,4 +1,4 @@
-import { createJsonStore } from "../storage/jsonStore.js?v=20270101-followup-1";
+import { createJsonStore } from "../storage/jsonStore.js?v=20270101-search-1";
 
 const store = createJsonStore("fw_dev_round_weather_v1");
 

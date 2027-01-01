@@ -1,7 +1,7 @@
-import { esc } from "../../../shared/utils.js?v=20270101-followup-1";
-import { formatDistance } from "../../../shared/geo.js?v=20270101-followup-1";
-import { renderFavouriteStar, wireFavouriteStars } from "../components/FavouriteStar.js?v=20270101-followup-1";
-import { renderLoadingMark } from "../components/BrandMark.js?v=20270101-followup-1";
+import { esc } from "../../../shared/utils.js?v=20270101-search-1";
+import { formatDistance } from "../../../shared/geo.js?v=20270101-search-1";
+import { renderFavouriteStar, wireFavouriteStars } from "../components/FavouriteStar.js?v=20270101-search-1";
+import { renderLoadingMark } from "../components/BrandMark.js?v=20270101-search-1";
 
 function courseRow(
   c,
@@ -50,14 +50,14 @@ export function renderCoursesView({
       <div class="fw-search-input-wrap fw-search-input-wrap--hero">
         <svg class="fw-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
         <input id="fwCourseSearch" class="fw-search-input" type="search"
-          placeholder="Search golf courses…" value="${esc(query || "")}" autocomplete="off"
+          placeholder="Search 37,000+ golf courses…" value="${esc(query || "")}" autocomplete="off"
           aria-label="Search golf courses" />
       </div>
 
       ${
         showNearby
           ? `<button type="button" class="fw-btn fw-btn-secondary fw-nearby-btn" id="fwNearbyBtn">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg> Courses near me
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg> Use my location
       </button>
       ${nearbyLoading ? `<div class="fw-loading">${renderLoadingMark(18)} Finding courses near you…</div>` : ""}
       ${nearbyError ? `<div class="fw-error" role="alert">${esc(nearbyError)}</div>` : ""}`
@@ -140,7 +140,7 @@ export function renderCoursesView({
           results?.length
             ? results.map((c) => courseRow(c, { favouriteIds, showStars: showFavourites })).join("")
             : !loading && (query || unresolvedShare)
-              ? `<li class="fw-empty">No courses found</li>`
+              ? `<li class="fw-empty">No course found — try the town name</li>`
               : !loading && query === ""
                 ? ""
                 : !loading
