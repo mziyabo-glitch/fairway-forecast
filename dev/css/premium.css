@@ -2283,3 +2283,284 @@ html[data-route]:not([data-route="home"]) .fw-boot-route {
 .fw-main {
   scroll-margin-top: 80px;
 }
+
+/* Distinct caddie jobs */
+.fw-caddie-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 52px;
+}
+.fw-caddie-icon {
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--brand-surface);
+  position: relative;
+}
+.fw-caddie-icon--shot::before {
+  content: "";
+  position: absolute;
+  left: 20px;
+  top: 8px;
+  width: 3px;
+  height: 28px;
+  background: var(--fairway);
+}
+.fw-caddie-icon--shot::after {
+  content: "";
+  position: absolute;
+  left: 23px;
+  top: 9px;
+  border-style: solid;
+  border-width: 6px 0 6px 12px;
+  border-color: transparent transparent transparent var(--clubhouse);
+}
+.fw-caddie-icon--wind::before {
+  content: "";
+  position: absolute;
+  left: 12px;
+  top: 10px;
+  width: 3px;
+  height: 24px;
+  background: var(--fairway);
+}
+.fw-caddie-icon--wind::after {
+  content: "";
+  position: absolute;
+  left: 15px;
+  top: 11px;
+  width: 18px;
+  height: 12px;
+  background: var(--clubhouse);
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+.fw-caddie-card {
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  grid-template-rows: auto auto;
+  column-gap: 12px;
+  align-items: center;
+}
+.fw-caddie-card .fw-caddie-icon { grid-row: 1 / span 2; }
+.fw-caddie-card strong { font-family: var(--font-display); font-size: 1.25rem; }
+.fw-caddie-card span:last-child { color: var(--text-secondary); }
+.fw-shot-sub {
+  margin: 2px 0 0;
+  color: var(--text-secondary);
+  font-size: 0.9375rem;
+}
+.fw-yardage-card,
+.fw-wind-brief {
+  background: var(--surface);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-hero);
+  padding: 16px;
+  box-shadow: var(--shadow-soft);
+}
+.fw-yardage-card {
+  border-top: 4px solid var(--brass);
+}
+.fw-wind-brief {
+  border-top: 4px solid var(--fairway);
+}
+.fw-shot-plays-big {
+  margin: 4px 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 16vw, 4.25rem);
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  color: var(--brand-ink);
+  min-height: 4.1rem;
+}
+.fw-shot-plays-big span {
+  font-size: 1rem;
+  font-family: var(--font-sans);
+  color: var(--text-muted);
+}
+.fw-shot-from,
+.fw-shot-club-prompt,
+.fw-shot-tip {
+  margin: 6px 0 0;
+  color: var(--text-secondary);
+}
+.fw-shot-tip {
+  font-weight: 650;
+  color: var(--text-primary);
+}
+.fw-shot-breakdown {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 10px 0 0;
+  border-top: 1px solid var(--border-soft);
+}
+.fw-shot-breakdown li,
+.fw-wind-cheat li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 4px 0;
+  color: var(--text-secondary);
+}
+.fw-shot-aim {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  min-height: 28px;
+  font-weight: 650;
+}
+.fw-shot-aim-arrow {
+  width: 28px;
+  height: 8px;
+  background: var(--fairway);
+  position: relative;
+}
+.fw-shot-aim-arrow.is-right::after,
+.fw-shot-aim-arrow.is-left::after,
+.fw-shot-aim-arrow.is-straight::after {
+  content: "";
+  position: absolute;
+  top: -4px;
+  border-style: solid;
+}
+.fw-shot-aim-arrow.is-right::after {
+  right: -8px;
+  border-width: 8px 0 8px 10px;
+  border-color: transparent transparent transparent var(--fairway);
+}
+.fw-shot-aim-arrow.is-left {
+  transform: scaleX(-1);
+}
+.fw-shot-aim-arrow.is-left::after {
+  right: -8px;
+  border-width: 8px 0 8px 10px;
+  border-color: transparent transparent transparent var(--fairway);
+}
+.fw-shot-aim-arrow.is-straight {
+  width: 8px;
+  height: 22px;
+  background: var(--fairway);
+}
+.fw-shot-hour-label {
+  display: block;
+  margin: 8px 0 4px;
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+}
+.fw-shot-hour {
+  width: 100%;
+  min-height: 44px;
+  border-radius: 12px;
+  border: 1px solid var(--border-soft);
+  background: var(--surface);
+  color: var(--text-primary);
+  padding: 0 10px;
+}
+.fw-shot-compass-details {
+  margin-top: 8px;
+}
+.fw-shot-compass-details summary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  font-weight: 650;
+  cursor: pointer;
+}
+.fw-wind-compass {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+.fw-wind-compass svg { width: 160px; height: 160px; }
+.fw-wind-compass-ring {
+  fill: var(--surface-warm);
+  stroke: var(--border-medium);
+  stroke-width: 2;
+}
+.fw-wind-compass-n {
+  fill: var(--text-muted);
+  font-size: 11px;
+  font-weight: 700;
+}
+.fw-wind-compass-arrow { stroke: var(--fairway); stroke-width: 4; stroke-linecap: round; }
+.fw-wind-compass-head { fill: var(--fairway); }
+.fw-wind-compass-hub { fill: var(--clubhouse); }
+.fw-wind-compass-read {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  text-align: center;
+}
+.fw-wind-trend {
+  margin: 12px 0;
+  font-weight: 650;
+  line-height: 1.4;
+}
+.fw-wind-timeline {
+  list-style: none;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(52px, 1fr);
+  gap: 6px;
+  margin: 0;
+  padding: 8px 0 4px;
+  overflow-x: auto;
+  min-height: 132px;
+}
+.fw-wind-timeline li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+.fw-wind-bar {
+  width: 14px;
+  border-radius: 8px 8px 2px 2px;
+  background: var(--fairway);
+  align-self: end;
+}
+.fw-wind-dir {
+  display: inline-block;
+  color: var(--clubhouse);
+  font-weight: 700;
+}
+.fw-wind-strategy,
+.fw-wind-cheat {
+  margin-top: 14px;
+}
+.fw-wind-strategy h2,
+.fw-wind-cheat h2 {
+  margin: 0 0 8px;
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+}
+.fw-wind-strategy ul,
+.fw-wind-cheat ul {
+  margin: 0;
+  padding-left: 18px;
+  overflow-wrap: anywhere;
+}
+.fw-wind-strategy li { margin: 0 0 8px; line-height: 1.4; }
+.fw-wind-cheat ul { list-style: none; padding-left: 0; }
+.fw-view-wind .fw-btn-primary { width: 100%; margin-top: 12px; min-height: 44px; }
+.fw-view-shot,
+.fw-view-wind,
+.fw-view-caddies { padding-bottom: 24px; }
+
+@media (prefers-color-scheme: dark) {
+  .fw-caddie-icon--shot::after,
+  .fw-caddie-icon--wind::after { border-color: transparent transparent transparent var(--cream); background: var(--cream); }
+  .fw-caddie-icon--shot::before,
+  .fw-caddie-icon--wind::before { background: #8FCB8A; }
+  .fw-wind-compass-hub { fill: var(--cream); }
+  .fw-wind-dir { color: var(--cream); }
+  .fw-shot-aim-arrow,
+  .fw-shot-aim-arrow.is-straight { background: #8FCB8A; }
+  .fw-shot-aim-arrow.is-right::after,
+  .fw-shot-aim-arrow.is-left::after { border-color: transparent transparent transparent #8FCB8A; }
+}

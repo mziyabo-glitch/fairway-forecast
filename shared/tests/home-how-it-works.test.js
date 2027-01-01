@@ -1,7 +1,7 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { renderHomeView } from "../../dev/js/views/HomeView.js?v=20261231-analytics-2";
+import { renderHomeView } from "../../dev/js/views/HomeView.js?v=20270101-caddies-2";
 
 const homepage = readFileSync(new URL("../../index.html", import.meta.url), "utf8");
 

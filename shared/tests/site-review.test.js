@@ -1,23 +1,23 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { CourseService } from "../course-service.js?v=20261231-analytics-2";
-import { applyCustomCourses } from "../course-custom.js?v=20261231-analytics-2";
+import { CourseService } from "../course-service.js?v=20270101-caddies-2";
+import { applyCustomCourses } from "../course-custom.js?v=20270101-caddies-2";
 import {
   clothingAdvice,
   rainChanceVsAmount,
   scoreGuideText,
   shareCardCopy,
   weatherIconForConditions,
-} from "../presentation.js?v=20261231-analytics-2";
-import { weatherIdToIcon } from "../utils.js?v=20261231-analytics-2";
-import { renderGolfVerdictHero } from "../../dev/js/components/GolfVerdictHero.js?v=20261231-analytics-2";
-import { renderHourlyForecast } from "../../dev/js/components/HourlyForecast.js?v=20261231-analytics-2";
-import { renderForecastDimensions } from "../../dev/js/components/ForecastDimensions.js?v=20261231-analytics-2";
-import { formatWindLine } from "../../dev/js/views/ShotCaddieView.js?v=20261231-analytics-2";
-import { renderScoreExplanationBody } from "../../dev/js/components/ScoreExplanation.js?v=20261231-analytics-2";
-import { renderSiteFooter, YOUTUBE_URL } from "../../dev/js/components/SiteFooter.js?v=20261231-analytics-2";
-import { renderRadarPanel } from "../../dev/js/components/RadarPanel.js?v=20261231-analytics-2";
+} from "../presentation.js?v=20270101-caddies-2";
+import { weatherIdToIcon } from "../utils.js?v=20270101-caddies-2";
+import { renderGolfVerdictHero } from "../../dev/js/components/GolfVerdictHero.js?v=20270101-caddies-2";
+import { renderHourlyForecast } from "../../dev/js/components/HourlyForecast.js?v=20270101-caddies-2";
+import { renderForecastDimensions } from "../../dev/js/components/ForecastDimensions.js?v=20270101-caddies-2";
+import { formatWindLine } from "../../dev/js/views/ShotCaddieView.js?v=20270101-caddies-2";
+import { renderScoreExplanationBody } from "../../dev/js/components/ScoreExplanation.js?v=20270101-caddies-2";
+import { renderSiteFooter, YOUTUBE_URL } from "../../dev/js/components/SiteFooter.js?v=20270101-caddies-2";
+import { renderRadarPanel } from "../../dev/js/components/RadarPanel.js?v=20270101-caddies-2";
 
 const gb = JSON.parse(readFileSync(new URL("../../data/courses/gb.json", import.meta.url), "utf8"));
 const custom = JSON.parse(readFileSync(new URL("../../data/courses/custom.json", import.meta.url), "utf8"));

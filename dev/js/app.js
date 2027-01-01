@@ -3,95 +3,100 @@ import {
   wireBottomNav,
   setActiveTab,
   wireSheet,
-} from "./components/AppShell.js?v=20261231-analytics-2";
-import { mountCourseHeader } from "./components/CourseHeader.js?v=20261231-analytics-2";
-import { renderPremiumLocks, renderPremiumSheet } from "./components/PremiumLock.js?v=20261231-analytics-2";
-import { renderForecastView, wireForecastView } from "./views/ForecastView.js?v=20261231-analytics-2";
+} from "./components/AppShell.js?v=20270101-caddies-2";
+import { mountCourseHeader } from "./components/CourseHeader.js?v=20270101-caddies-2";
+import { renderPremiumLocks, renderPremiumSheet } from "./components/PremiumLock.js?v=20270101-caddies-2";
+import { renderForecastView, wireForecastView } from "./views/ForecastView.js?v=20270101-caddies-2";
 import {
   renderShotCaddieView,
   renderShotResult,
   wireShotCaddieView,
   formatWindLine,
   formatAimLine,
-} from "./views/ShotCaddieView.js?v=20261231-analytics-2";
-import { createShotCompass } from "./shot-compass.js?v=20261231-analytics-2";
-import { updateShotWindDial } from "./shot-wind-dial.js?v=20261231-analytics-2";
+} from "./views/ShotCaddieView.js?v=20270101-caddies-2";
 import {
-  classifyWindOnShot,
+  renderWindCaddieView,
+  wireWindCaddieView,
+  windBriefingFromApp,
+} from "./views/WindCaddieView.js?v=20270101-caddies-2";
+import { createShotCompass } from "./shot-compass.js?v=20270101-caddies-2";
+import { updateShotWindDial } from "./shot-wind-dial.js?v=20270101-caddies-2";
+import {
   windArrowRelativeToShot,
   windRelativeToShot,
   wrapBearing,
-} from "../../shared/wind-caddie.js?v=20261231-analytics-2";
-import { renderHomeView, wireHomeView } from "./views/HomeView.js?v=20261231-analytics-2";
-import { renderCoursesView, wireCoursesView } from "./views/CoursesView.js?v=20261231-analytics-2";
-import { renderRoundsView, wireRoundsView } from "./views/RoundsView.js?v=20261231-analytics-2";
-import { renderAlertsView, wireAlerts } from "./views/AlertsView.js?v=20261231-analytics-2";
-import { renderSocietyView, wireSocietyView } from "./views/SocietyView.js?v=20261231-analytics-2";
-import { renderAccountView, wireAccountView } from "./views/AccountView.js?v=20261231-analytics-2";
-import { renderSettingsView, wireSettingsView } from "./views/SettingsView.js?v=20261231-analytics-2";
-import { tabFromPath, syncHistory, wireHistory } from "./router.js?v=20261231-analytics-2";
-import { featureOn, isAdvancedDev } from "./features/gates.js?v=20261231-analytics-2";
-import { closeSheet, openSheet } from "./components/AppShell.js?v=20261231-analytics-2";
-import { renderMoreMenu } from "./components/MoreMenu.js?v=20261231-analytics-2";
-import { CONTACT_MAILTO, FACEBOOK_URL, INSTAGRAM_URL, YOUTUBE_URL } from "./components/SiteFooter.js?v=20261231-analytics-2";
-import { renderSoftGate, wireSoftGate } from "./components/SoftGate.js?v=20261231-analytics-2";
-import { renderExtendedOutlook } from "./components/ExtendedOutlook.js?v=20261231-analytics-2";
-import { loadRadarFoundation, renderRadarPanel } from "./components/RadarPanel.js?v=20261231-analytics-2";
-import { buildExtendedOutlook } from "./outlook/extendedOutlook.js?v=20261231-analytics-2";
-import { generateSocietySlots } from "./society/societySlots.js?v=20261231-analytics-2";
-import { compareRoundWeather, suppressDuplicateAlerts } from "./alerts/compareRoundWeather.js?v=20261231-analytics-2";
-import { getSeenFingerprints, rememberSeenFingerprint } from "./alerts/alertStore.js?v=20261231-analytics-2";
-import { createNotificationAdapter } from "./alerts/notificationAdapter.js?v=20261231-analytics-2";
+} from "../../shared/wind-caddie.js?v=20270101-caddies-2";
+import { windOnShotFromRelative } from "../../shared/plays-like.js?v=20270101-caddies-2";
+import { renderHomeView, wireHomeView } from "./views/HomeView.js?v=20270101-caddies-2";
+import { renderCoursesView, wireCoursesView } from "./views/CoursesView.js?v=20270101-caddies-2";
+import { renderRoundsView, wireRoundsView } from "./views/RoundsView.js?v=20270101-caddies-2";
+import { renderAlertsView, wireAlerts } from "./views/AlertsView.js?v=20270101-caddies-2";
+import { renderSocietyView, wireSocietyView } from "./views/SocietyView.js?v=20270101-caddies-2";
+import { renderAccountView, wireAccountView } from "./views/AccountView.js?v=20270101-caddies-2";
+import { renderSettingsView, wireSettingsView } from "./views/SettingsView.js?v=20270101-caddies-2";
+import { tabFromPath, syncHistory, wireHistory } from "./router.js?v=20270101-caddies-2";
+import { featureOn, isAdvancedDev } from "./features/gates.js?v=20270101-caddies-2";
+import { closeSheet, openSheet } from "./components/AppShell.js?v=20270101-caddies-2";
+import { renderMoreMenu } from "./components/MoreMenu.js?v=20270101-caddies-2";
+import { CONTACT_MAILTO, FACEBOOK_URL, INSTAGRAM_URL, YOUTUBE_URL } from "./components/SiteFooter.js?v=20270101-caddies-2";
+import { renderSoftGate, wireSoftGate } from "./components/SoftGate.js?v=20270101-caddies-2";
+import { renderExtendedOutlook } from "./components/ExtendedOutlook.js?v=20270101-caddies-2";
+import { loadRadarFoundation, renderRadarPanel } from "./components/RadarPanel.js?v=20270101-caddies-2";
+import { buildExtendedOutlook } from "./outlook/extendedOutlook.js?v=20270101-caddies-2";
+import { generateSocietySlots } from "./society/societySlots.js?v=20270101-caddies-2";
+import { compareRoundWeather, suppressDuplicateAlerts } from "./alerts/compareRoundWeather.js?v=20270101-caddies-2";
+import { getSeenFingerprints, rememberSeenFingerprint } from "./alerts/alertStore.js?v=20270101-caddies-2";
+import { createNotificationAdapter } from "./alerts/notificationAdapter.js?v=20270101-caddies-2";
 import {
   canAccess,
   FREE_SAVED_ROUND_LIMIT,
   getEntitlementTier,
   setEntitlementTier,
-} from "./entitlements/entitlements.js?v=20261231-analytics-2";
-import { devFeatures } from "./config/devFeatures.js?v=20261231-analytics-2";
-import { selectSponsoredPlacement } from "./monetisation/placement.js?v=20261231-analytics-2";
-import { renderAdsenseSlot, renderSponsoredGolfCard } from "./monetisation/SponsoredGolfCard.js?v=20261231-analytics-2";
-import { DevAnalyticsEvents, trackDevEvent } from "./analytics/analytics.js?v=20261231-analytics-2";
-import { renderEveningPractice } from "./components/EveningPractice.js?v=20261231-analytics-2";
-import { loadDevDaylightSeries } from "./daylight/daylightRequest.js?v=20261231-analytics-2";
+} from "./entitlements/entitlements.js?v=20270101-caddies-2";
+import { devFeatures } from "./config/devFeatures.js?v=20270101-caddies-2";
+import { selectSponsoredPlacement } from "./monetisation/placement.js?v=20270101-caddies-2";
+import { renderAdsenseSlot, renderSponsoredGolfCard } from "./monetisation/SponsoredGolfCard.js?v=20270101-caddies-2";
+import { DevAnalyticsEvents, trackDevEvent } from "./analytics/analytics.js?v=20270101-caddies-2";
+import { renderEveningPractice } from "./components/EveningPractice.js?v=20270101-caddies-2";
+import { loadDevDaylightSeries } from "./daylight/daylightRequest.js?v=20270101-caddies-2";
 import {
   buildPracticePlan,
   courseTodayKey,
   eveningFocusFrom,
   focusEveningHours,
   normalizePracticeHoles,
-} from "./daylight/eveningPractice.js?v=20261231-analytics-2";
-import { golferPreferencesWereSet, loadGolferPreferences, saveGolferPreferences } from "./preferences/golferPreferences.js?v=20261231-analytics-2";
+} from "./daylight/eveningPractice.js?v=20270101-caddies-2";
+import { golferPreferencesWereSet, loadGolferPreferences, saveGolferPreferences } from "./preferences/golferPreferences.js?v=20270101-caddies-2";
 import {
   anyPlayableScore,
   clothingAdvice,
   iconMatchingVerdict,
   shareCardCopy,
   weatherIconForConditions,
-} from "../../shared/presentation.js?v=20261231-analytics-2";
-import { loadDevGroundSignals } from "./ground/groundRequest.js?v=20261231-analytics-2";
-import { buildForecastDimensions } from "./dimensions/forecastDimensions.js?v=20261231-analytics-2";
-import { renderForecastDimensions } from "./components/ForecastDimensions.js?v=20261231-analytics-2";
-import { applyRoundEdit } from "./rounds/editRound.js?v=20261231-analytics-2";
-import { forgetRoundWeather, getRoundWeatherPair, recordRoundWeather } from "./rounds/roundWeatherHistory.js?v=20261231-analytics-2";
-import { CourseService } from "../../shared/course-service.js?v=20261231-analytics-2";
+} from "../../shared/presentation.js?v=20270101-caddies-2";
+import { loadDevGroundSignals } from "./ground/groundRequest.js?v=20270101-caddies-2";
+import { buildForecastDimensions } from "./dimensions/forecastDimensions.js?v=20270101-caddies-2";
+import { renderForecastDimensions } from "./components/ForecastDimensions.js?v=20270101-caddies-2";
+import { applyRoundEdit } from "./rounds/editRound.js?v=20270101-caddies-2";
+import { forgetRoundWeather, getRoundWeatherPair, recordRoundWeather } from "./rounds/roundWeatherHistory.js?v=20270101-caddies-2";
+import { CourseService } from "../../shared/course-service.js?v=20270101-caddies-2";
 import {
   PersistenceService,
   createLastKnownForecast,
   favKey,
   normalizeCourse,
   sameRoundPlan,
-} from "../../shared/persistence.js?v=20261231-analytics-2";
-import { encodeCourseParam, readCourseParam, shareCourseLink, buildCourseShare } from "../../shared/course-share.js?v=20261231-analytics-2";
-import { showShareCopied } from "./components/ShareCourseButton.js?v=20261231-analytics-2";
-import { canvasToPngFile, drawScoreCard, waitForShareFonts } from "../../shared/score-card.js?v=20261231-analytics-2";
-import { renderShareScoreSheet } from "./components/ShareScoreSheet.js?v=20261231-analytics-2";
+} from "../../shared/persistence.js?v=20270101-caddies-2";
+import { encodeCourseParam, readCourseParam, shareCourseLink, buildCourseShare } from "../../shared/course-share.js?v=20270101-caddies-2";
+import { showShareCopied } from "./components/ShareCourseButton.js?v=20270101-caddies-2";
+import { canvasToPngFile, drawScoreCard, waitForShareFonts } from "../../shared/score-card.js?v=20270101-caddies-2";
+import { renderShareScoreSheet } from "./components/ShareScoreSheet.js?v=20270101-caddies-2";
 import {
   fetchWeather,
   normalizeWeather,
   getWeatherMeta,
   formatForecastFreshness,
-} from "../../shared/weather-service.js?v=20261231-analytics-2";
+} from "../../shared/weather-service.js?v=20270101-caddies-2";
 import {
   getAvailableDates,
   getValidTeeTimesForDate,
@@ -108,12 +113,12 @@ import {
   getWindowData,
   summarizeCoursePlayability,
   isMaterialTeeShift,
-} from "../../shared/forecast-engine.js?v=20261231-analytics-2";
-import { weatherIdToIcon, scoreToVerdict, fmtTimeCourse } from "../../shared/utils.js?v=20261231-analytics-2";
-import { formatRadiusLabel } from "../../shared/geo.js?v=20261231-analytics-2";
-import { track, AnalyticsEvents } from "../../shared/analytics.js?v=20261231-analytics-2";
-import { noteShotCaddieOpened, trackShotCaddieEvent, ShotCaddieEvents } from "../../shared/shot-caddie-analytics.js?v=20261231-analytics-2";
-import { shotConditionsFromForecast, recommendShot } from "../../shared/shot-recommendation.js?v=20261231-analytics-2";
+} from "../../shared/forecast-engine.js?v=20270101-caddies-2";
+import { weatherIdToIcon, scoreToVerdict, fmtTimeCourse } from "../../shared/utils.js?v=20270101-caddies-2";
+import { formatRadiusLabel } from "../../shared/geo.js?v=20270101-caddies-2";
+import { track, AnalyticsEvents } from "../../shared/analytics.js?v=20270101-caddies-2";
+import { noteShotCaddieOpened, trackShotCaddieEvent, ShotCaddieEvents } from "../../shared/shot-caddie-analytics.js?v=20270101-caddies-2";
+import { shotConditionsFromForecast, recommendShot, activeShotHour } from "../../shared/shot-recommendation.js?v=20270101-caddies-2";
 import {
   loadShotClubs,
   saveShotClubs,
@@ -121,7 +126,7 @@ import {
   setShotClubUnits,
   loadShotSetup,
   saveShotSetup,
-} from "../../shared/shot-clubs.js?v=20261231-analytics-2";
+} from "../../shared/shot-clubs.js?v=20270101-caddies-2";
 
 const APP = window.APP_CONFIG || {};
 const FAV_FETCH_LIMIT = 5;
@@ -132,6 +137,12 @@ function defaultDateKey() {
   const month = String(d.getMonth() + 1).padStart(2, "0");
   const day = String(d.getDate()).padStart(2, "0");
   return `${d.getFullYear()}-${month}-${day}`;
+}
+
+function courseElevationM(course) {
+  if (course?.elevation == null || course.elevation === "") return null;
+  const n = Number(course.elevation);
+  return Number.isFinite(n) ? n : null;
 }
 
 function firstWetHour(analysis) {
@@ -188,7 +199,7 @@ export class FairwayApp {
     this.teeAdjusted = null;
     this.homeViewed = false;
     this.shotTarget = "";
-    this.shotPanel = "hub";
+    this.shotPanel = /(?:^|\/)wind\/?$/i.test(location.pathname || "") ? "wind" : "hub";
     this.shotBag = null;
     this.shotSetup = null;
     this.shotVisitOpen = false;
@@ -313,6 +324,9 @@ export class FairwayApp {
 
     if (this.activeTab === "forecast" && !this.selectedCourse) {
       this.activeTab = "home";
+    }
+    if (this.activeTab === "caddie" && /(?:^|\/)wind\/?$/i.test(location.pathname || "")) {
+      this.shotPanel = "wind";
     }
 
     const earlySearch = document.getElementById("fwCourseSearch")?.value?.trim();
@@ -1908,13 +1922,30 @@ export class FairwayApp {
         this.norm.timezoneOffset || 0
       );
     }
-    return shotConditionsFromForecast({
+    const preview = shotConditionsFromForecast({
       loaded: Boolean(this.norm),
       units: this.units,
       teeTimeUnix: this.selectedTeeTime,
       hourly: this.norm?.hourly || [],
       current: this.norm?.current || null,
       rainAnalysis,
+      tzOffset: this.norm?.timezoneOffset || 0,
+    });
+    const hourUnix = activeShotHour(this.shotSetup, {
+      teeTimeUnix: this.selectedTeeTime,
+      dateKey: this.selectedDateKey,
+      hours: preview.hours,
+    });
+    if (!hourUnix) return preview;
+    return shotConditionsFromForecast({
+      loaded: Boolean(this.norm),
+      units: this.units,
+      teeTimeUnix: this.selectedTeeTime,
+      hourUnix,
+      hourly: this.norm?.hourly || [],
+      current: this.norm?.current || null,
+      rainAnalysis,
+      tzOffset: this.norm?.timezoneOffset || 0,
     });
   }
 
@@ -1928,7 +1959,7 @@ export class FairwayApp {
     let relative = null;
     let relativeArrow = null;
     let relativeLabel = null;
-    if (conditions.windKnown && Number.isFinite(conditions.windDeg) && shotBearing != null) {
+    if (conditions.windKnown && Number.isFinite(conditions.windDeg) && shotBearing != null && state.locked) {
       relative = windRelativeToShot({
         windFrom: conditions.windDeg,
         shotBearing,
@@ -1946,9 +1977,11 @@ export class FairwayApp {
       shotBearing,
       relativeArrow,
       relativeLabel,
-      compassActive: shotBearing != null && conditions.windKnown,
+      compassActive: Boolean(state.locked) && shotBearing != null && conditions.windKnown,
       manualWind: this.shotWindManual,
       status: this.shotCompassStatus,
+      headMph: relative && !this.shotWindManual ? relative.headMph : null,
+      crossMph: relative && !this.shotWindManual ? relative.crossFromRightMph : null,
     };
   }
 
@@ -1959,7 +1992,7 @@ export class FairwayApp {
       shotBearing,
       speedMph: conditions.windMph,
     });
-    const segment = classifyWindOnShot(relative);
+    const segment = windOnShotFromRelative(relative);
     if (!segment) return;
     this.ensureShotBag();
     if (this.shotSetup.windOnShot === segment) return;
@@ -1987,7 +2020,7 @@ export class FairwayApp {
     const windOnShot = this.shotSetup.windOnShot;
 
     const line = document.getElementById("fwShotWindLine");
-    if (line) line.textContent = formatWindLine(conditions, compass);
+    if (line) line.textContent = formatWindLine(conditions, { ...compass, windOnShot });
 
     const status = document.getElementById("fwShotCompassStatus");
     if (status) status.textContent = compass.status || "";
@@ -2021,8 +2054,11 @@ export class FairwayApp {
       windOnShot,
       windMph: conditions.windKnown ? conditions.windMph : null,
       rain: conditions.rainKey,
-      ground: this.shotSetup.ground,
+      tempC: conditions.tempC,
+      elevationM: courseElevationM(this.selectedCourse),
       clubs: bag.clubs,
+      headMph: compass.headMph,
+      crossMph: compass.crossMph,
     });
     const slot = document.getElementById("fwShotResult");
     if (slot) slot.innerHTML = renderShotResult(rec, units);
@@ -2086,6 +2122,8 @@ export class FairwayApp {
       ground: this.shotSetup.ground,
       clubs: bag.clubs,
       compass: this.buildShotCompassState(conditions),
+      elevationM: courseElevationM(this.selectedCourse),
+      hourUnix: conditions.hourUnix,
     };
   }
 
@@ -2097,14 +2135,17 @@ export class FairwayApp {
       windOnShot: state.windOnShot,
       windMph: state.conditions.windKnown ? state.conditions.windMph : null,
       rain: state.conditions.rainKey,
-      ground: state.ground,
+      tempC: state.conditions.tempC,
+      elevationM: state.elevationM,
       clubs: state.clubs,
+      headMph: state.compass?.headMph,
+      crossMph: state.compass?.crossMph,
     });
   }
 
   maybeTrackShotRecommendation(rec) {
     if (!rec || rec.state !== "ready") return;
-    const sig = [rec.playsLikeYards, rec.club?.id, rec.clubSteps, this.shotSetup?.windOnShot, this.shotSetup?.ground, rec.rainYards].join("|");
+    const sig = [rec.playsLikeYards, rec.club?.id, rec.clubSteps, this.shotSetup?.windOnShot, rec.rainYards, rec.tempYards].join("|");
     if (sig === this.shotRecSig) return;
     this.shotRecSig = sig;
     trackShotCaddieEvent(ShotCaddieEvents.RECOMMENDATION_GENERATED, { club: rec.club?.name }, this.shotAnalytics());
@@ -2144,6 +2185,44 @@ export class FairwayApp {
     this.shotSetup = { ...this.shotSetup, ground };
     saveShotSetup(this.shotSetup);
     this.render();
+  }
+
+  onShotHour(hourUnix) {
+    this.ensureShotBag();
+    this.shotSetup = {
+      ...this.shotSetup,
+      hourUnix: Number.isFinite(hourUnix) ? hourUnix : null,
+      hourTeeTime: Number.isFinite(hourUnix) ? this.selectedTeeTime : null,
+      hourDateKey: Number.isFinite(hourUnix) ? this.selectedDateKey : null,
+    };
+    saveShotSetup(this.shotSetup);
+    this.shotRecSig = "";
+    this.render();
+  }
+
+  getWindCaddieState() {
+    const bag = this.ensureShotBag();
+    const day = this.dayScores?.[this.selectedDateKey] || {};
+    const briefing = this.norm
+      ? windBriefingFromApp({
+          hourly: this.norm.hourly || [],
+          current: this.norm.current || null,
+          teeTimeUnix: this.selectedTeeTime,
+          windowHours: 5,
+          units: this.units,
+          tzOffset: this.norm.timezoneOffset || 0,
+          bestTeeUnix: day.bestTeeTimeUnix || null,
+          bestWindowLabel: day.bestWindowLabel || day.bestTeeTime || "",
+          clubs: bag.clubs,
+          elevationM: courseElevationM(this.selectedCourse),
+        })
+      : null;
+    return {
+      hasWeather: Boolean(this.norm),
+      loading: Boolean(this.weatherLoading && !this.norm),
+      briefing,
+      units: bag.units === "m" ? "m" : "yd",
+    };
   }
 
   onShotClubCarry(id, value) {
@@ -2275,23 +2354,42 @@ export class FairwayApp {
       wireSoftGate(main, () => this.navigate("account"));
     } else if (this.activeTab === "caddie") {
       if ((this.shotPanel || "hub") === "hub") {
-        const windHref = /\/dev(?:\/|$)/i.test(location.pathname || "") ? "/dev/wind/" : "/wind/";
         main.innerHTML = `
           <div class="fw-view fw-view-caddies">
             <h1 class="fw-page-title">Caddies</h1>
-            <p class="fw-planning-intro">Shot Caddie and Wind Caddie.</p>
-            <button type="button" class="fw-caddie-card" id="fwOpenShotCaddie">
+            <p class="fw-planning-intro">Two jobs. Pick the one you need.</p>
+            <button type="button" class="fw-caddie-card fw-caddie-card--shot" id="fwOpenShotCaddie">
+              <span class="fw-caddie-icon fw-caddie-icon--shot" aria-hidden="true"></span>
               <strong>Shot Caddie</strong>
-              <span>Club choice from distance, wind, rain, and ground.</span>
+              <span>What to hit for this shot</span>
             </button>
-            <a class="fw-caddie-card" href="${windHref}">
+            <button type="button" class="fw-caddie-card fw-caddie-card--wind" id="fwOpenWindCaddie">
+              <span class="fw-caddie-icon fw-caddie-icon--wind" aria-hidden="true"></span>
               <strong>Wind Caddie</strong>
-              <span>See how the wind sits on your shot, with compass or a manual bearing.</span>
-            </a>
+              <span>How the wind plays your round</span>
+            </button>
           </div>`;
         main.querySelector("#fwOpenShotCaddie")?.addEventListener("click", () => {
           this.shotPanel = "shot";
           this.render();
+        });
+        main.querySelector("#fwOpenWindCaddie")?.addEventListener("click", () => {
+          this.shotPanel = "wind";
+          this.render();
+        });
+      } else if (this.shotPanel === "wind") {
+        const windState = this.getWindCaddieState();
+        main.innerHTML = renderWindCaddieView(windState);
+        wireWindCaddieView(main, {
+          onForecast: () => this.navigate(this.selectedCourse ? "forecast" : "courses"),
+          onBack: () => {
+            this.shotPanel = "hub";
+            this.render();
+          },
+          onPlanShot: () => {
+            this.shotPanel = "shot";
+            this.render();
+          },
         });
       } else {
       const shotState = this.getShotState();
@@ -2309,13 +2407,16 @@ export class FairwayApp {
         onDistance: (value) => this.onShotDistance(value),
         onUnits: (units) => this.onShotUnits(units),
         onWind: (wind) => this.onShotWind(wind),
-        onGround: (ground) => this.onShotGround(ground),
+        onHour: (hour) => this.onShotHour(hour),
         onClubCarry: (id, value) => this.onShotClubCarry(id, value),
         onPointAtTarget: () => void this.onShotPointAtTarget(),
+        onWindCaddie: () => {
+          this.shotPanel = "wind";
+          this.render();
+        },
       });
       if (shotState.panel === "shot" && shotState.hasWeather) {
         this.ensureShotCompass();
-        this.maybeShotCompassListen();
         this.maybeShotGeolocation();
         const testHeading = new URLSearchParams(location.search).get("shotHeading");
         if (testHeading != null && Number.isFinite(Number(testHeading))) {

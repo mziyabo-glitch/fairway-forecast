@@ -1,5 +1,5 @@
 /** Production-safe Shot Caddie counters. In-memory plus local storage. No network. */
-import { track as trackAnalytics } from "./analytics.js?v=20261231-analytics-2";
+import { track as trackAnalytics } from "./analytics.js?v=20270101-caddies-2";
 
 export const SHOT_COUNT_KEY = "fw_shot_caddie_counts_v1";
 export const SHOT_SEEN_KEY = "fw_shot_caddie_seen_v1";

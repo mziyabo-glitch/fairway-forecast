@@ -1,34 +1,34 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
-import { devFeatures } from "../../dev/js/config/devFeatures.js?v=20261231-analytics-2";
+import { devFeatures } from "../../dev/js/config/devFeatures.js?v=20270101-caddies-2";
 import {
   buildDaylightWindow,
   buildPracticePlan,
   estimatedDurationMins,
-} from "../../dev/js/daylight/eveningPractice.js?v=20261231-analytics-2";
-import { assessForecastConfidence } from "../../dev/js/confidence/forecastConfidence.js?v=20261231-analytics-2";
+} from "../../dev/js/daylight/eveningPractice.js?v=20270101-caddies-2";
+import { assessForecastConfidence } from "../../dev/js/confidence/forecastConfidence.js?v=20270101-caddies-2";
 import {
   COURSE_STATUS_STALE_MS,
   buildGolferReport,
   buildOfficialStatus,
   isStaleTimestamp,
   presentCourseStatus,
-} from "../../dev/js/course-status/courseStatus.js?v=20261231-analytics-2";
-import { buildForecastDimensions } from "../../dev/js/dimensions/forecastDimensions.js?v=20261231-analytics-2";
-import { assessGroundConditionRisk } from "../../dev/js/ground/groundCondition.js?v=20261231-analytics-2";
-import { loadDevGroundSignals } from "../../dev/js/ground/groundRequest.js?v=20261231-analytics-2";
+} from "../../dev/js/course-status/courseStatus.js?v=20270101-caddies-2";
+import { buildForecastDimensions } from "../../dev/js/dimensions/forecastDimensions.js?v=20270101-caddies-2";
+import { assessGroundConditionRisk } from "../../dev/js/ground/groundCondition.js?v=20270101-caddies-2";
+import { loadDevGroundSignals } from "../../dev/js/ground/groundRequest.js?v=20270101-caddies-2";
 import {
   computePersonalFit,
   loadGolferPreferences,
   normalizeGolferPreferences,
   saveGolferPreferences,
-} from "../../dev/js/preferences/golferPreferences.js?v=20261231-analytics-2";
+} from "../../dev/js/preferences/golferPreferences.js?v=20270101-caddies-2";
 import {
   SAFETY_LABEL,
   SAFETY_THRESHOLDS,
   evaluateSafetyOverrides,
   safetyVerdictDisplay,
-} from "../../dev/js/safety/safetyOverrides.js?v=20261231-analytics-2";
+} from "../../dev/js/safety/safetyOverrides.js?v=20270101-caddies-2";
 
 const comfortable = {
   maxPrecipProb: 10,

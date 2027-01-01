@@ -1,7 +1,7 @@
 /** Practice-only heuristic. NOT a measured ball-flight model or competition advice.
  * Target is assumed to mean desired CARRY to the landing area, not total distance.
  */
-import { toYards } from "./club-bag.js?v=20261231-analytics-2";
+import { toYards } from "./club-bag.js?v=20270101-caddies-2";
 const limit=(value,min,max)=>Math.min(max,Math.max(min,value));
 export function buildShotAdvice({bag,target,wind=null,rain=null,ground="unspecified",bearingConfirmed=false}={}){
  const units=bag?.units==="m"?"m":"yd";

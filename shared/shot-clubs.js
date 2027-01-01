@@ -1,11 +1,28 @@
 /** Shot Caddie club yardages. Stored on this device, in yards. */
-import { toDisplay, toYards } from "./club-bag.js?v=20261231-analytics-2";
+import { toDisplay, toYards } from "./club-bag.js?v=20270101-caddies-2";
 
 export const SHOT_CLUBS_KEY = "fw_shot_clubs_v1";
 export const SHOT_SETUP_KEY = "fw_shot_setup_v1";
 
-/** Typical amateur carry distances. One number per club, driver through wedges. */
+/** Club names only. Carries stay empty until the golfer saves their own. */
 export const DEFAULT_SHOT_CLUBS = Object.freeze([
+  { id: "driver", name: "Driver", carryYards: null },
+  { id: "3wood", name: "3 Wood", carryYards: null },
+  { id: "5wood", name: "5 Wood", carryYards: null },
+  { id: "4hy", name: "4 Hybrid", carryYards: null },
+  { id: "5i", name: "5 Iron", carryYards: null },
+  { id: "6i", name: "6 Iron", carryYards: null },
+  { id: "7i", name: "7 Iron", carryYards: null },
+  { id: "8i", name: "8 Iron", carryYards: null },
+  { id: "9i", name: "9 Iron", carryYards: null },
+  { id: "pw", name: "Pitching Wedge", carryYards: null },
+  { id: "gw", name: "Gap Wedge", carryYards: null },
+  { id: "sw", name: "Sand Wedge", carryYards: null },
+  { id: "lw", name: "Lob Wedge", carryYards: null },
+]);
+
+/** Typical amateur carries, used only in tests and as placeholders. */
+export const SAMPLE_SHOT_CLUBS = Object.freeze([
   { id: "driver", name: "Driver", carryYards: 230 },
   { id: "3wood", name: "3 Wood", carryYards: 215 },
   { id: "5wood", name: "5 Wood", carryYards: 200 },
@@ -22,7 +39,7 @@ export const DEFAULT_SHOT_CLUBS = Object.freeze([
 ]);
 
 const GROUNDS = new Set(["firm", "normal", "soft", "very_soft"]);
-const WINDS = new Set(["head", "cross", "tail"]);
+const WINDS = new Set(["head", "cross", "tail", "into", "helping", "ltr", "rtl"]);
 
 export function defaultShotClubs() {
   return {
@@ -30,6 +47,10 @@ export function defaultShotClubs() {
     units: "yd",
     clubs: DEFAULT_SHOT_CLUBS.map((club) => ({ ...club })),
   };
+}
+
+export function bagHasCarries(bag) {
+  return Array.isArray(bag?.clubs) && bag.clubs.some((club) => club && club.id !== "putter" && Number.isFinite(Number(club.carryYards)) && Number(club.carryYards) > 0);
 }
 
 export function normalizeShotClubs(raw) {
@@ -42,7 +63,7 @@ export function normalizeShotClubs(raw) {
     const known = fallback.clubs.find((club) => club.id === item.id);
     if (!known || byId.has(item.id)) continue;
     const yards = Number(item.carryYards);
-    const carryYards = Number.isFinite(yards) && yards >= 1 && yards <= 450 ? Math.round(yards) : known.carryYards;
+    const carryYards = Number.isFinite(yards) && yards >= 1 && yards <= 450 ? Math.round(yards) : known.carryYards ?? null;
     byId.set(item.id, { id: known.id, name: known.name, carryYards });
   }
   return {
@@ -93,13 +114,17 @@ export function displayCarry(yards, units) {
 }
 
 export function loadShotSetup(store = globalThis.localStorage) {
-  const fallback = { windOnShot: "cross", ground: "normal" };
+  const fallback = { windOnShot: "into", ground: "normal", hourUnix: null, hourTeeTime: null, hourDateKey: null };
   try {
     const raw = store?.getItem?.(SHOT_SETUP_KEY);
     const parsed = raw ? JSON.parse(raw) : {};
+    const wind = parsed.windOnShot === "head" ? "into" : parsed.windOnShot === "tail" ? "helping" : parsed.windOnShot;
     return {
-      windOnShot: WINDS.has(parsed.windOnShot) ? parsed.windOnShot : fallback.windOnShot,
+      windOnShot: WINDS.has(wind) ? wind : fallback.windOnShot,
       ground: GROUNDS.has(parsed.ground) ? parsed.ground : fallback.ground,
+      hourUnix: Number.isFinite(parsed.hourUnix) ? parsed.hourUnix : null,
+      hourTeeTime: Number.isFinite(parsed.hourTeeTime) ? parsed.hourTeeTime : null,
+      hourDateKey: typeof parsed.hourDateKey === "string" ? parsed.hourDateKey : null,
     };
   } catch {
     return fallback;
@@ -110,9 +135,19 @@ export function saveShotSetup(setup, store = globalThis.localStorage) {
   try {
     if (!store?.setItem) return false;
     const current = loadShotSetup(store);
+    const wind = setup?.windOnShot === "head" ? "into" : setup?.windOnShot === "tail" ? "helping" : setup?.windOnShot;
     const next = {
-      windOnShot: WINDS.has(setup?.windOnShot) ? setup.windOnShot : current.windOnShot,
+      windOnShot: WINDS.has(wind) ? wind : current.windOnShot,
       ground: GROUNDS.has(setup?.ground) ? setup.ground : current.ground,
+      hourUnix: setup && Object.prototype.hasOwnProperty.call(setup, "hourUnix")
+        ? (Number.isFinite(setup.hourUnix) ? setup.hourUnix : null)
+        : current.hourUnix,
+      hourTeeTime: setup && Object.prototype.hasOwnProperty.call(setup, "hourTeeTime")
+        ? (Number.isFinite(setup.hourTeeTime) ? setup.hourTeeTime : null)
+        : current.hourTeeTime,
+      hourDateKey: setup && Object.prototype.hasOwnProperty.call(setup, "hourDateKey")
+        ? (typeof setup.hourDateKey === "string" ? setup.hourDateKey : null)
+        : current.hourDateKey,
     };
     store.setItem(SHOT_SETUP_KEY, JSON.stringify(next));
     return true;

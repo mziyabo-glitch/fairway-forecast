@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 import {
  BAG_KEY,CLUB_CATALOG,MAX_CLUBS,defaultBag,loadBag,saveBag,normalizeBag,
  toDisplay,toYards,updateCarry,addClub,removeClub,reorderClub,closestCarry
-} from "../club-bag.js?v=20261231-analytics-2";
+} from "../club-bag.js?v=20270101-caddies-2";
 const read=p=>readFileSync(new URL("../../"+p,import.meta.url),"utf8");
 const mockStore=()=>{const m=new Map();return {getItem:k=>m.get(k)||null,setItem:(k,v)=>m.set(k,v)};};
 describe("My Golf Bag",()=>{
@@ -75,20 +75,17 @@ describe("My Golf Bag",()=>{
   assert.equal(loadBag({getItem:()=>"{not json"}).clubs.length,defaultBag().clubs.length);
   assert.equal(saveBag(defaultBag(),{setItem:()=>{throw Error("no storage")}}),false);
  });
- it("exposes the club editor only as a submenu and removes mode switch",()=>{
+ it("keeps Wind Caddie as a round briefing with no yardage planner",()=>{
   for(const path of ["wind/index.html","dev/wind/index.html"]){
    const html=read(path);
-   assert.match(html,/<dialog id="clubBag"/);
-   assert.match(html,/id="bagOpen"/);
-   assert.match(html,/id="bagQuickOpen"/);
-   assert.match(html,/20261231-analytics-2/);
-   assert.doesNotMatch(html,/id="competition"/);
-   assert.ok(html.indexOf('id="shotPlanner"') < html.indexOf('id="windHeading"'));
+   assert.match(html,/app\.js\?v=/);
+   assert.doesNotMatch(html,/id="shotTarget"/);
+   assert.doesNotMatch(html,/id="shotPlanner"/);
   }
-  const code=read("dev/js/wind-caddie-app.js");
-  assert.match(code,/initClubBag\(\)/);
-  assert.match(code,/syncClubBag/);
-  assert.doesNotMatch(code,/competition/);
+  const view=read("dev/js/views/WindCaddieView.js");
+  assert.match(view,/How the wind plays your round/);
+  assert.match(view,/Plan a shot/);
+  assert.doesNotMatch(view,/shotTarget|TARGET CARRY/);
   const editor=read("dev/js/components/ClubBag.js");
   assert.match(editor,/openClubBag/);
   assert.match(editor,/showModal/);

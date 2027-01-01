@@ -10,7 +10,7 @@ import {
   rainIntensityCategory,
   tempToCelsius,
   weatherIdToIcon,
-} from "./utils.js?v=20261231-analytics-2";
+} from "./utils.js?v=20270101-caddies-2";
 import {
   courseLocalParts,
   courseDayStartSec,
@@ -21,7 +21,7 @@ import {
   dateToCourseKey,
   formatDayLabelCourse,
   courseMinutesOfDay,
-} from "./timezone.js?v=20261231-analytics-2";
+} from "./timezone.js?v=20270101-caddies-2";
 
 export const ROUND_DURATIONS = {
   9: 2,
