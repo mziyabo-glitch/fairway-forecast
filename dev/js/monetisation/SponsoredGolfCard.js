@@ -1,15 +1,26 @@
-import { esc } from "../../../shared/utils.js?v=20270101-followup-1";
+import { esc } from "../../../shared/utils.js?v=20270101-affiliate-1";
+import { track } from "../../../shared/analytics.js?v=20270101-affiliate-1";
 
 /** Renders nothing unless placement selection returned a card. */
 export function renderSponsoredGolfCard(selection) {
   if (!selection?.placement || !selection.card) return "";
   const card = selection.card;
   return `
-    <aside class="fw-sponsored" aria-label="Sponsored">
-      <p class="fw-sponsored-kicker">Sponsored</p>
-      <a class="fw-sponsored-link" href="${esc(card.href)}" rel="sponsored noopener" target="_blank">${esc(card.title)}</a>
-      <p class="fw-sponsored-body">${esc(card.body)}</p>
+    <aside class="fw-sponsored" aria-label="Paid link suggestion">
+      <p class="fw-sponsored-kicker">Paid link</p>
+      <h3>${esc(card.title)}</h3>
+      <p class="fw-sponsored-body">${esc(card.reason)}</p>
+      <a class="fw-sponsored-link" data-affiliate-category="${esc(card.category)}" href="${esc(card.href)}"
+        rel="sponsored nofollow noopener" target="_blank">View at ${esc(card.retailer)}</a>
     </aside>`;
+}
+
+export function wireSponsoredGolfCards(container) {
+  container?.querySelectorAll("[data-affiliate-category]").forEach(link => {
+    link.addEventListener("click", () => track("affiliate_click", {
+      category: link.getAttribute("data-affiliate-category"),
+    }));
+  });
 }
 
 /** No iframe and no ad script unless a slot is explicitly enabled. */

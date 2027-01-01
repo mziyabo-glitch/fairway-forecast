@@ -1,22 +1,22 @@
-import { renderDayForecastStrip, wireDayForecastStrip } from "../components/DayForecastStrip.js?v=20270101-followup-1";
+import { renderDayForecastStrip, wireDayForecastStrip } from "../components/DayForecastStrip.js?v=20270101-affiliate-1";
 import {
   renderGolfVerdictHero,
   renderVerdictHeroSkeleton,
   wireGolfVerdictHero,
-} from "../components/GolfVerdictHero.js?v=20270101-followup-1";
-import { renderRoundSelector, wireRoundSelector } from "../components/RoundSelector.js?v=20270101-followup-1";
-import { renderRainTimeline, renderRainTimelineSkeleton } from "../components/RainTimeline.js?v=20270101-followup-1";
-import { renderWeatherImpactCards } from "../components/WeatherImpactCard.js?v=20270101-followup-1";
+} from "../components/GolfVerdictHero.js?v=20270101-affiliate-1";
+import { renderRoundSelector, wireRoundSelector } from "../components/RoundSelector.js?v=20270101-affiliate-1";
+import { renderRainTimeline, renderRainTimelineSkeleton } from "../components/RainTimeline.js?v=20270101-affiliate-1";
+import { renderWeatherImpactCards } from "../components/WeatherImpactCard.js?v=20270101-affiliate-1";
 import {
   renderBestTeeTimeCard,
   renderScoreExplanationBody,
   wireBestTeeTimeCard,
-} from "../components/ScoreExplanation.js?v=20270101-followup-1";
-import { renderHourlyForecast, wireHourlyForecast } from "../components/HourlyForecast.js?v=20270101-followup-1";
-import { renderPremiumLocks, wirePremiumLocks } from "../components/PremiumLock.js?v=20270101-followup-1";
-import { openSheet } from "../components/AppShell.js?v=20270101-followup-1";
-import { esc, fmtTimeCourse } from "../../../shared/utils.js?v=20270101-followup-1";
-import { wireEveningPractice } from "../components/EveningPractice.js?v=20270101-followup-1";
+} from "../components/ScoreExplanation.js?v=20270101-affiliate-1";
+import { renderHourlyForecast, wireHourlyForecast } from "../components/HourlyForecast.js?v=20270101-affiliate-1";
+import { renderPremiumLocks, wirePremiumLocks } from "../components/PremiumLock.js?v=20270101-affiliate-1";
+import { openSheet } from "../components/AppShell.js?v=20270101-affiliate-1";
+import { esc, fmtTimeCourse } from "../../../shared/utils.js?v=20270101-affiliate-1";
+import { wireEveningPractice } from "../components/EveningPractice.js?v=20270101-affiliate-1";
 
 export function renderForecastView(state) {
   const {
@@ -193,6 +193,7 @@ export function renderForecastView(state) {
             </section>`
           : ""
       }
+      ${sponsoredHtml ? `<div id="fwSponsoredMount">${sponsoredHtml}</div>` : ""}
       ${dimensionsHtml ? `<div id="fwDimensionsMount">${dimensionsHtml}</div>` : ""}
       <div id="fwBetterMount">${betterHtml}</div>
       ${
@@ -219,7 +220,6 @@ export function renderForecastView(state) {
       ${premiumHtml ? `<div id="fwPremiumMount">${premiumHtml}</div>` : ""}
       ${extendedOutlookHtml ? `<div id="fwExtendedOutlookMount">${extendedOutlookHtml}</div>` : ""}
       ${radarHtml ? `<div id="fwRadarMount">${radarHtml}</div>` : ""}
-      ${sponsoredHtml ? `<div id="fwSponsoredMount">${sponsoredHtml}</div>` : ""}
     </div>`;
 }
 

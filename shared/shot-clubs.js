@@ -1,5 +1,5 @@
 /** Shot Caddie club yardages. Stored on this device, in yards. */
-import { toDisplay, toYards } from "./club-bag.js?v=20270101-followup-1";
+import { toDisplay, toYards } from "./club-bag.js?v=20270101-affiliate-1";
 
 export const SHOT_CLUBS_KEY = "fw_shot_clubs_v1";
 export const SHOT_SETUP_KEY = "fw_shot_setup_v1";

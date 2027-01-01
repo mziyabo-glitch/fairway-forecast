@@ -1,4 +1,4 @@
-import { isDevFeatureEnabled } from "../config/devFeatures.js?v=20270101-followup-1";
+import { isDevFeatureEnabled } from "../config/devFeatures.js?v=20270101-affiliate-1";
 
 /**
  * The rebuilt app powers both /dev and production.

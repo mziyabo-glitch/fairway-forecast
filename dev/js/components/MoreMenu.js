@@ -1,4 +1,4 @@
-import { esc } from "../../../shared/utils.js?v=20270101-followup-1";
+import { esc } from "../../../shared/utils.js?v=20270101-affiliate-1";
 
 export function renderMoreMenu(items = []) {
   if (!items.length) {

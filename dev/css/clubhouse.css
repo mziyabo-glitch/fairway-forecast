@@ -260,6 +260,20 @@ body {
   color: var(--fairway);
 }
 
+.fw-sponsored {
+  margin: 16px 0;
+  padding: 18px;
+  border: 1px solid var(--brass);
+  border-radius: 18px;
+  background: var(--clubhouse);
+  color: var(--cream);
+}
+.fw-sponsored-kicker { color: var(--cream); font-weight: 700; margin: 0 0 8px; }
+.fw-sponsored h3 { color: var(--cream); font-family: var(--font-display); margin: 0 0 8px; }
+.fw-sponsored-body { color: var(--cream); margin: 0 0 14px; }
+.fw-sponsored-link { color: var(--cream); text-decoration: underline; text-underline-offset: 3px; font-weight: 700; }
+.fw-sponsored-link:focus-visible { outline-color: var(--cream); }
+
 /* Keep small text readable on the clubhouse background. */
 .fw-site-footer { background: var(--clubhouse); color: var(--cream); }
 .fw-site-footer-link,
