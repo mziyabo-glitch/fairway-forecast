@@ -1,4 +1,4 @@
-import { esc } from "../../../shared/utils.js?v=20270101-followup-1";
+import { esc } from "../../../shared/utils.js?v=20270101-search-1";
 
 const CONFIDENCE_LABEL = {
   high: "High confidence",

@@ -1,4 +1,4 @@
-import { esc } from "../../../shared/utils.js?v=20270101-followup-1";
+import { esc } from "../../../shared/utils.js?v=20270101-search-1";
 
 /** Renders nothing unless placement selection returned a card. */
 export function renderSponsoredGolfCard(selection) {

@@ -3,7 +3,7 @@
  * These are documented rules of thumb, not a measured ball-flight model.
  * Does not touch Playability Score or forecast scoring.
  */
-import { toYards } from "./club-bag.js?v=20270101-followup-1";
+import { toYards } from "./club-bag.js?v=20270101-search-1";
 
 /** All assumptions live here so both caddies stay in agreement. */
 export const PLAYS_LIKE_RULES = Object.freeze({

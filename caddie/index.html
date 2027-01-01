@@ -37,7 +37,7 @@
     })();
   </script>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<script defer src="/traffic.js?v=20270101-followup-1"></script>
+<script defer src="/traffic.js?v=20270101-search-1"></script>
   <title>FairwayWeather — Golf Course Weather &amp; Tee Time Forecast</title>
   <meta name="description" content="Know before you tee. Personalised golf weather — favourites, saved rounds, and play verdicts. Check wind, rain, and playability before your round." />
   <meta name="robots" content="index, follow" />
@@ -69,19 +69,19 @@
 
   <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/dev/css/fonts.css?v=20270101-followup-1" />
+  <link rel="stylesheet" href="/dev/css/fonts.css?v=20270101-search-1" />
 
   <script async src="https://unpkg.com/lucide@latest"></script>
   <script async src="https://cdn.jsdelivr.net/npm/fuse.js@7.0.0/dist/fuse.min.js"></script>
-  <script src="/playability.js?v=20270101-followup-1"></script>
-  <script src="/dev/config.js?v=20270101-followup-1"></script>
+  <script src="/playability.js?v=20270101-search-1"></script>
+  <script src="/dev/config.js?v=20270101-search-1"></script>
 
-  <link rel="stylesheet" href="/dev/css/tokens.css?v=20270101-followup-1" />
-  <link rel="stylesheet" href="/dev/css/app.css?v=20270101-followup-1" />
-  <link rel="stylesheet" href="/dev/css/premium.css?v=20270101-followup-1" />
-  <link rel="stylesheet" href="/dev/css/clubhouse.css?v=20270101-followup-1" />
+  <link rel="stylesheet" href="/dev/css/tokens.css?v=20270101-search-1" />
+  <link rel="stylesheet" href="/dev/css/app.css?v=20270101-search-1" />
+  <link rel="stylesheet" href="/dev/css/premium.css?v=20270101-search-1" />
+  <link rel="stylesheet" href="/dev/css/clubhouse.css?v=20270101-search-1" />
 
-  <meta name="fw-asset-version" content="20270101-followup-1" />
+  <meta name="fw-asset-version" content="20270101-search-1" />
   <script>
     /* Choose the homepage variant before first paint so How it works does not swap after load. */
     (function () {
@@ -144,65 +144,20 @@
           <p class="fw-muted">Loading…</p>
         </div>
         <div class="fw-view fw-view-home fw-home-first-run fw-boot-first-run">
-          <div class="fw-brand-intro">
-            <p class="fw-brand-intro-tagline">Know before<br>you tee.</p>
-            <svg viewBox="0 0 400 200" aria-hidden="true" focusable="false" preserveAspectRatio="xMaxYMax meet">
-              <defs>
-                <linearGradient id="fwClubhouseSky" x2="0" y2="1">
-                  <stop stop-color="#0B2E24"/><stop offset="1" stop-color="#1E5B47"/>
-                </linearGradient>
-                <path id="fwPine" d="M0 0l-7 22 4-2-7 15 6-3-9 18h11v6h4v-6h11L4 32l6 3-7-15 4 2Z"/>
-              </defs>
-              <path fill="url(#fwClubhouseSky)" d="M0 0h400v200H0z"/>
-              <path d="M0 118Q80 96 150 118T300 108T400 122V200H0Z" fill="#1E5B47"/>
-              <path d="M0 138Q90 118 180 140T400 128V200H0Z" fill="#164536"/>
-              <g fill="#0B2E24">
-                <use href="#fwPine" transform="translate(374 78) scale(.8)"/>
-                <use href="#fwPine" transform="translate(393 54) scale(1.1)"/>
-                <use href="#fwPine" transform="translate(355 94) scale(.59)"/>
-                <use href="#fwPine" transform="translate(151 98) scale(.5)"/>
-                <use href="#fwPine" transform="translate(138 89) scale(.7)"/>
-              </g>
-              <path fill="#C6A15B" d="M145 158c19-5 25 4 51 3s42 7 5 8-81-5-56-11Z" opacity=".85"/>
-              <ellipse cx="306" cy="148" rx="7" ry="2" fill="#0B2E24"/>
-              <path stroke="#C6A15B" stroke-width="2.5" d="M306 148V78"/>
-              <path fill="#C6A15B" d="M307 78l33 10-33 10Z"/>
-              <path fill="#08241C" d="M0 168Q98 182 140 200H0ZM217 200Q329 168 400 182V200Z"/>
-            </svg>
-          </div>
-          <section class="fw-first-visit-hero" aria-label="What FairwayWeather does">
-            <p class="fw-first-visit-kicker">Know before you tee</p>
-            <p class="fw-first-visit-copy">Golf weather scored for your course and tee time.</p>
-            <a class="fw-btn fw-btn-primary" href="#fwCourseSearch" id="fwFindCourseCta">Find your course</a>
-          </section>
-          <section class="fw-how-it-works" aria-label="How it works">
-            <h2 class="fw-section-title">How it works</h2>
-            <ol class="fw-how-steps">
-              <li><strong>Pick a course</strong><span>Search by name or use Courses near me.</span></li>
-              <li><strong>Pick a tee time</strong><span>Choose the day and time you plan to play.</span></li>
-              <li><strong>Get your score</strong><span>See the Playability Score for the whole round.</span></li>
-            </ol>
-            <article class="fw-sample-score" aria-label="Sample score card">
-              <p class="fw-sample-kicker">Sample score card</p>
-              <p class="fw-sample-course">Sample golf course</p>
-              <p class="fw-sample-meta">Saturday · Tee time 09:30</p>
-              <p class="fw-sample-scoreline"><strong>82</strong> / 100 · Good</p>
-              <p class="fw-sample-best">Best window 09:30 · drier and lighter wind</p>
-              <p class="fw-sample-note">This is an example, not a live forecast.</p>
-            </article>
-          </section>
-          <section class="fw-how-it-works is-short" aria-label="How it works">
-            <p>Pick a course, pick a tee time, get your Playability Score.</p>
+          <section class="fw-first-visit-hero" aria-label="Golf weather search">
+            <p class="fw-search-eyebrow">FAIRWAYWEATHER · GOLF WEATHER, SCORED</p>
+            <h1 class="fw-first-visit-kicker">Know before you tee.</h1>
+            <p class="fw-first-visit-copy">Search your course, pick your tee time, get a clear playability score for your round.</p>
           </section>
           <div class="fw-view fw-view-courses">
             <h1 class="fw-page-title fw-page-title--prompt">Find your golf course</h1>
             <p class="fw-planning-intro">Pick a course and tee time to see the weather for your whole round.</p>
             <div class="fw-search-input-wrap fw-search-input-wrap--hero">
               <svg class="fw-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
-              <input id="fwCourseSearch" class="fw-search-input" type="search" placeholder="Search golf courses…" value="" autocomplete="off" aria-label="Search golf courses" />
+              <input id="fwCourseSearch" class="fw-search-input" type="search" placeholder="Search 37,000+ golf courses…" value="" autocomplete="off" aria-label="Search golf courses" />
             </div>
             <button type="button" class="fw-btn fw-btn-secondary fw-nearby-btn" id="fwNearbyBtn">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg> Courses near me
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg> Use my location
             </button>
             <details class="fw-region-filters">
               <summary>Search region: United Kingdom</summary>
@@ -264,8 +219,8 @@
       <div id="fwSheetBody" class="fw-sheet-body"></div>
     </div>
   </div>
-  <script src="/dev/js/asset-reload.js?v=20270101-followup-1"></script>
-  <script type="module" src="/dev/js/app.js?v=20270101-followup-1"></script>
+  <script src="/dev/js/asset-reload.js?v=20270101-search-1"></script>
+  <script type="module" src="/dev/js/app.js?v=20270101-search-1"></script>
 </body>
 </html>
 

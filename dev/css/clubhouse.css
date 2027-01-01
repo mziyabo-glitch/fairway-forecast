@@ -141,6 +141,17 @@ body {
   border-bottom: 1px solid var(--brass-rule);
 }
 
+.fw-search-eyebrow { color: var(--cream); font-size: .75rem; font-weight: 700; letter-spacing: .08em; }
+.fw-first-visit-hero .fw-first-visit-kicker { font-size: 2.15rem; line-height: 1.05; margin: 8px 0; }
+.fw-home-first-run .fw-view-courses .fw-page-title,
+.fw-home-first-run .fw-view-courses .fw-planning-intro { display: none; }
+.fw-first-visit-hero .fw-search-input { color: #071A14; background: #FFFCF7; min-height: 54px; }
+.fw-first-visit-hero .fw-search-input::placeholder { color: #42544d; opacity: 1; }
+.fw-first-visit-hero .fw-nearby-btn { background: transparent; color: var(--cream); text-decoration: underline; box-shadow: none; min-height: 44px; }
+.fw-search-trust { color: var(--cream); font-size: .875rem; line-height: 1.5; }
+.fw-home-first-run .fw-region-filters { color: var(--clubhouse); }
+.fw-home-first-run .fw-course-results { background: var(--surface); color: var(--ink); border-radius: 12px; }
+
 .fw-first-visit-kicker,
 .fw-first-visit-copy {
   color: var(--cream);

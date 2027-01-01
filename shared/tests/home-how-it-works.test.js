@@ -1,7 +1,7 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { renderHomeView } from "../../dev/js/views/HomeView.js?v=20270101-followup-1";
+import { renderHomeView } from "../../dev/js/views/HomeView.js?v=20270101-search-1";
 
 const homepage = readFileSync(new URL("../../index.html", import.meta.url), "utf8");
 
@@ -24,9 +24,9 @@ describe("homepage how it works", () => {
 
   it("puts both homepage variants in the first HTML response", () => {
     assert.match(homepage, /data-home-boot/);
-    assert.match(homepage, /How it works/);
-    assert.match(homepage, /Sample score card/);
-    assert.match(homepage, /fw-how-it-works is-short/);
+    assert.match(homepage, /Search 37,000/);
+    assert.doesNotMatch(homepage, /Sample score card/);
+    assert.match(homepage, /Know before you tee/);
     assert.match(homepage, /fw-boot-course/);
   });
 });

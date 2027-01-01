@@ -3,7 +3,7 @@
  * Rain-timing comparison uses the saved round snapshot shape (rainStartUnix, checkedAt).
  */
 
-import { getWindowData } from "../../../shared/forecast-engine.js?v=20270101-followup-1";
+import { getWindowData } from "../../../shared/forecast-engine.js?v=20270101-search-1";
 
 export const CONFIDENCE_RULES = {
   leadMediumHours: 24,

@@ -2,13 +2,13 @@ import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
-import { renderMoreMenu } from "../../dev/js/components/MoreMenu.js?v=20270101-followup-1";
+import { renderMoreMenu } from "../../dev/js/components/MoreMenu.js?v=20270101-search-1";
 import {
   FACEBOOK_URL,
   INSTAGRAM_URL,
   YOUTUBE_URL,
   renderSiteFooter,
-} from "../../dev/js/components/SiteFooter.js?v=20270101-followup-1";
+} from "../../dev/js/components/SiteFooter.js?v=20270101-search-1";
 
 const root = new URL("../../", import.meta.url);
 const read = (path) => readFileSync(new URL(path, root), "utf8");

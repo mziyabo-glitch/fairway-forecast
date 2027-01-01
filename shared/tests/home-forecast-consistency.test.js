@@ -1,11 +1,11 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { renderHomeView } from "../../dev/js/views/HomeView.js?v=20270101-followup-1";
+import { renderHomeView } from "../../dev/js/views/HomeView.js?v=20270101-search-1";
 
 test("Home uses the same completed score and selected tee as Forecast", async () => {
   globalThis.window = {};
   globalThis.document = { addEventListener() {} };
-  const { FairwayApp } = await import("../../dev/js/app.js?v=20270101-followup-1");
+  const { FairwayApp } = await import("../../dev/js/app.js?v=20270101-search-1");
   const app = Object.create(FairwayApp.prototype);
   app.selectedCourse = { id: "static-2529", name: "Boundary Lakes Golf Course" };
   app.selectedTeeTime = 1798802280;
