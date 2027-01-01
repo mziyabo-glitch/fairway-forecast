@@ -1,67 +1,271 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<script defer src="/traffic.js?v=20261231-analytics-2"></script>
-<meta name="theme-color" content="#0B2E24">
-<title>Wind Caddie · FairwayWeather</title>
-<meta name="description" content="Get a fast, personalised on-course club estimate from your target distance, estimated wind and rain.">
-<link rel="icon" href="/dev/assets/brand/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/dev/css/wind-caddie.css?v=20261231-analytics-2">
-<link rel="stylesheet" href="/dev/css/tokens.css?v=20261231-analytics-2">
-<link rel="stylesheet" href="/dev/css/app.css?v=20261231-analytics-2">
-<link rel="stylesheet" href="/dev/css/premium.css?v=20261231-analytics-2">
-<link rel="stylesheet" href="/dev/css/fonts.css?v=20261231-analytics-2">
-<link rel="stylesheet" href="/dev/css/clubhouse.css?v=20261231-analytics-2">
-  <meta name="fw-asset-version" content="20261231-analytics-2" />
-</head><body><main class="fw-fast-app" hidden>
-<header class="fw-fast-header">
-  <div><div class="brand">FAIRWAYWEATHER</div><h1>Wind Caddie</h1></div>
-  <div class="fw-fast-header-actions"><button id="bagOpen" type="button" class="fw-bag-nav">My Bag <span aria-hidden="true">⚙</span></button>
-  <a id="back" href="/forecast" aria-label="Back to forecast">←</a></div>
-</header>
-<section id="shotPlanner" class="card fw-shot-planner fw-fast-hero" aria-labelledby="shotHeading">
-  <h2 id="shotHeading">Your next shot</h2>
-  <label for="shotTarget" class="fw-shot-label">TARGET CARRY</label>
-  <div class="fw-shot-target-row"><input id="shotTarget" type="number" inputmode="decimal" min="1" max="450" step="1" placeholder="160" autocomplete="off"><span id="shotUnit">yd</span></div>
-  <div class="fw-shot-smallrow"><span id="shotWeatherStatus" class="small" role="status">Getting conditions…</span>
-    <details class="fw-ground-details"><summary>Ground <span aria-hidden="true">⌄</span></summary>
-      <label for="shotGround">Ground conditions (optional)</label>
-      <select id="shotGround"><option value="">Not specified</option><option value="normal">Normal / dry</option><option value="soft">Soft ground</option><option value="firm">Firm ground</option><option value="wet_lie">Wet lie / soaked ground</option></select>
-    </details>
-  </div>
-  <div id="shotPlannerResult" aria-live="polite" aria-atomic="true"><p class="small">Enter a target distance for your club estimate.</p></div>
-  <button id="bagQuickOpen" type="button" class="fw-bag-inline">Edit club distances ↗</button>
-</section>
-<section class="card fw-fast-wind" aria-labelledby="windHeading">
-  <div class="fw-fast-wind-header"><h2 id="windHeading">Wind at your shot</h2><span id="directionStatus" class="small">Target not set</span></div>
-  <div class="fw-wind-row">
-    <svg id="compass" class="diagram fw-fast-diagram" viewBox="0 0 320 300" role="img" aria-label="Green arrow is target direction; blue arrow shows estimated wind movement"></svg>
-    <div class="fw-wind-snapshot"><div class="fw-wind-phrase" id="interpretation">Getting wind…</div>
-      <p id="compassInfo" class="small">Loading wind data…</p>
-      <div class="fw-fast-metrics">
-        <span><strong id="head">—</strong><small id="headType">Head / tail</small></span>
-        <span><strong id="cross">—</strong><small id="crossType">Crosswind</small></span>
+<!DOCTYPE html>
+<html lang="en" data-fw-shell="premium">
+<head>
+  <meta charset="utf-8" />
+  <script>
+    /* If a controlling worker handed us something other than this shell,
+       drop every registration and reload once. The legacy document does
+       not contain this script — /sw.js taking control is what replaces it. */
+    (function () {
+      var KEY = "fw-shell-reload";
+      try {
+        var cur = new URL(location.href);
+        if (cur.searchParams.has("fw_shell")) {
+          cur.searchParams.delete("fw_shell");
+          history.replaceState(history.state, "", cur.pathname + cur.search + cur.hash);
+        }
+      } catch (e) {}
+      if (!("serviceWorker" in navigator)) return;
+      if (!navigator.serviceWorker.controller) return;
+      if (document.documentElement.getAttribute("data-fw-shell") === "premium") return;
+      try {
+        if (sessionStorage.getItem(KEY) === "1") return;
+        sessionStorage.setItem(KEY, "1");
+      } catch (e) {
+        return;
+      }
+      var clear = window.caches
+        ? caches.keys().then(function (keys) {
+            return Promise.all(keys.map(function (key) { return caches.delete(key); }));
+          })
+        : Promise.resolve();
+      clear.catch(function () {}).then(function () {
+        return navigator.serviceWorker.getRegistrations();
+      }).then(function (regs) {
+        return Promise.all((regs || []).map(function (reg) { return reg.unregister(); }));
+      }).then(function () { location.reload(); }, function () { location.reload(); });
+    })();
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<script defer src="/traffic.js?v=20270101-caddies-1"></script>
+  <title>FairwayWeather — Golf Course Weather &amp; Tee Time Forecast</title>
+  <meta name="description" content="Know before you tee. Personalised golf weather — favourites, saved rounds, and play verdicts. Check wind, rain, and playability before your round." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://www.fairwayweather.com/" />
+  <meta name="theme-color" content="#0B2E24" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="FairwayWeather" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://www.fairwayweather.com/" />
+  <meta property="og:site_name" content="FairwayWeather" />
+  <meta property="og:title" content="FairwayWeather — Know before you tee" />
+  <meta property="og:description" content="Personalised golf weather — favourites, saved rounds, and play verdicts." />
+  <meta property="og:image" content="https://www.fairwayweather.com/icons/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="FairwayWeather — Know before you tee" />
+  <meta name="twitter:description" content="Personalised golf weather — favourites, saved rounds, and play verdicts." />
+  <meta name="twitter:image" content="https://www.fairwayweather.com/icons/og-image.png" />
+
+  <link rel="icon" href="/dev/assets/brand/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/icons/favicon-32.png" type="image/png" sizes="32x32" />
+  <link rel="icon" href="/icons/favicon.ico" sizes="any" />
+  <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+
+  <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/dev/css/fonts.css?v=20270101-caddies-1" />
+
+  <script async src="https://unpkg.com/lucide@latest"></script>
+  <script async src="https://cdn.jsdelivr.net/npm/fuse.js@7.0.0/dist/fuse.min.js"></script>
+  <script src="/playability.js?v=20270101-caddies-1"></script>
+  <script src="/dev/config.js?v=20270101-caddies-1"></script>
+
+  <link rel="stylesheet" href="/dev/css/tokens.css?v=20270101-caddies-1" />
+  <link rel="stylesheet" href="/dev/css/app.css?v=20270101-caddies-1" />
+  <link rel="stylesheet" href="/dev/css/premium.css?v=20270101-caddies-1" />
+  <link rel="stylesheet" href="/dev/css/clubhouse.css?v=20270101-caddies-1" />
+
+  <meta name="fw-asset-version" content="20270101-caddies-1" />
+  <script>
+    /* Choose the homepage variant before first paint so How it works does not swap after load. */
+    (function () {
+      var boot = "first";
+      try {
+        var prefs = JSON.parse(localStorage.getItem("fw_rebuild_prefs") || "null") || {};
+        var favs = Array.isArray(prefs.favourites) ? prefs.favourites : [];
+        if (!favs.length) {
+          var legacy = JSON.parse(localStorage.getItem("ff_favourites_v1") || "[]");
+          if (Array.isArray(legacy) && legacy.length) favs = legacy;
+        }
+        var last = prefs.lastCourse;
+        if (last && (last.id || last.lat != null || last.lon != null)) boot = "course";
+        else if (favs.length) boot = "fav";
+        if (boot === "course" && last && last.name) {
+          document.documentElement.setAttribute("data-boot-course-name", String(last.name));
+        }
+      } catch (e) {}
+      document.documentElement.setAttribute("data-home-boot", boot);
+      var path = (location.pathname || "/").replace(/\/+$/, "") || "/";
+      var first = path.split("/").filter(Boolean)[0] || "";
+      var route = "home";
+      if (first === "wind") route = "caddie";
+      else if (["courses", "forecast", "caddie", "rounds", "alerts", "society", "settings", "account"].indexOf(first) >= 0) route = first;
+      document.documentElement.setAttribute("data-route", route);
+      document.addEventListener("DOMContentLoaded", function () {
+        document.querySelectorAll(".fw-nav-item").forEach(function (btn) {
+          var active = btn.getAttribute("data-tab") === route;
+          btn.classList.toggle("is-active", active);
+          btn.setAttribute("aria-current", active ? "page" : "false");
+        });
+      });
+    })();
+  </script>
+</head><body class="fw-production">
+  <div id="app">
+    <div class="fw-app">
+      <header id="fwCourseHeaderMount" class="fw-course-header-mount" aria-live="polite">
+        <div class="fw-course-header fw-course-header--brand">
+          <div class="fw-course-header-identity">
+            <svg class="fw-shell-mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" focusable="false">
+              <path d="M6.4 3.2V28.8" fill="none" stroke="currentColor" stroke-width="3.25" stroke-linecap="round"/>
+              <path d="M8 6L16.8 8.9L8 11.9Z" fill="currentColor" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round"/>
+              <path d="M6.4 16.7C12.2 16.1 18.6 17.5 27 13" fill="none" stroke="currentColor" stroke-width="3.25" stroke-linecap="round"/>
+            </svg>
+            <div class="fw-course-header-text">
+              <p class="fw-shell-wordmark"><span class="fw-shell-wordmark-fairway">Fairway</span><span class="fw-shell-wordmark-weather">Weather</span></p>
+            </div>
+          </div>
+          <div class="fw-course-header-actions">
+            <button type="button" class="fw-btn-text fw-more-btn fw-header-icon-btn" id="fwMoreBtn" aria-haspopup="dialog" aria-label="More">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>
+              <span class="fw-header-action-label">More</span>
+            </button>
+          </div>
+        </div>
+      </header>
+      <main id="fwMain" class="fw-main" tabindex="-1">
+        <div class="fw-boot-route">
+          <p class="fw-muted">Loading…</p>
+        </div>
+        <div class="fw-view fw-view-home fw-home-first-run fw-boot-first-run">
+          <div class="fw-brand-intro">
+            <p class="fw-brand-intro-tagline">Know before<br>you tee.</p>
+            <svg viewBox="0 0 400 200" aria-hidden="true" focusable="false" preserveAspectRatio="xMaxYMax meet">
+              <defs>
+                <linearGradient id="fwClubhouseSky" x2="0" y2="1">
+                  <stop stop-color="#0B2E24"/><stop offset="1" stop-color="#1E5B47"/>
+                </linearGradient>
+                <path id="fwPine" d="M0 0l-7 22 4-2-7 15 6-3-9 18h11v6h4v-6h11L4 32l6 3-7-15 4 2Z"/>
+              </defs>
+              <path fill="url(#fwClubhouseSky)" d="M0 0h400v200H0z"/>
+              <path d="M0 118Q80 96 150 118T300 108T400 122V200H0Z" fill="#1E5B47"/>
+              <path d="M0 138Q90 118 180 140T400 128V200H0Z" fill="#164536"/>
+              <g fill="#0B2E24">
+                <use href="#fwPine" transform="translate(374 78) scale(.8)"/>
+                <use href="#fwPine" transform="translate(393 54) scale(1.1)"/>
+                <use href="#fwPine" transform="translate(355 94) scale(.59)"/>
+                <use href="#fwPine" transform="translate(151 98) scale(.5)"/>
+                <use href="#fwPine" transform="translate(138 89) scale(.7)"/>
+              </g>
+              <path fill="#C6A15B" d="M145 158c19-5 25 4 51 3s42 7 5 8-81-5-56-11Z" opacity=".85"/>
+              <ellipse cx="306" cy="148" rx="7" ry="2" fill="#0B2E24"/>
+              <path stroke="#C6A15B" stroke-width="2.5" d="M306 148V78"/>
+              <path fill="#C6A15B" d="M307 78l33 10-33 10Z"/>
+              <path fill="#08241C" d="M0 168Q98 182 140 200H0ZM217 200Q329 168 400 182V200Z"/>
+            </svg>
+          </div>
+          <section class="fw-first-visit-hero" aria-label="What FairwayWeather does">
+            <p class="fw-first-visit-kicker">Know before you tee</p>
+            <p class="fw-first-visit-copy">Golf weather scored for your course and tee time.</p>
+            <a class="fw-btn fw-btn-primary" href="#fwCourseSearch" id="fwFindCourseCta">Find your course</a>
+          </section>
+          <section class="fw-how-it-works" aria-label="How it works">
+            <h2 class="fw-section-title">How it works</h2>
+            <ol class="fw-how-steps">
+              <li><strong>Pick a course</strong><span>Search by name or use Courses near me.</span></li>
+              <li><strong>Pick a tee time</strong><span>Choose the day and time you plan to play.</span></li>
+              <li><strong>Get your score</strong><span>See the Playability Score for the whole round.</span></li>
+            </ol>
+            <article class="fw-sample-score" aria-label="Sample score card">
+              <p class="fw-sample-kicker">Sample score card</p>
+              <p class="fw-sample-course">Sample golf course</p>
+              <p class="fw-sample-meta">Saturday · Tee time 09:30</p>
+              <p class="fw-sample-scoreline"><strong>82</strong> / 100 · Good</p>
+              <p class="fw-sample-best">Best window 09:30 · drier and lighter wind</p>
+              <p class="fw-sample-note">This is an example, not a live forecast.</p>
+            </article>
+          </section>
+          <section class="fw-how-it-works is-short" aria-label="How it works">
+            <p>Pick a course, pick a tee time, get your Playability Score.</p>
+          </section>
+          <div class="fw-view fw-view-courses">
+            <h1 class="fw-page-title fw-page-title--prompt">Find your golf course</h1>
+            <p class="fw-planning-intro">Pick a course and tee time to see the weather for your whole round.</p>
+            <div class="fw-search-input-wrap fw-search-input-wrap--hero">
+              <svg class="fw-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+              <input id="fwCourseSearch" class="fw-search-input" type="search" placeholder="Search golf courses…" value="" autocomplete="off" aria-label="Search golf courses" />
+            </div>
+            <button type="button" class="fw-btn fw-btn-secondary fw-nearby-btn" id="fwNearbyBtn">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg> Courses near me
+            </button>
+            <details class="fw-region-filters">
+              <summary>Search region: United Kingdom</summary>
+              <div class="fw-search-row">
+                <div class="fw-region-field"><label for="fwCountrySelect">Country</label>
+                  <select id="fwCountrySelect" class="fw-select" aria-label="Country">
+                    <option value="gb" selected>United Kingdom</option>
+                  </select>
+                </div>
+              </div>
+            </details>
+            <section class="fw-courses-favourites fw-boot-fav-slot" aria-hidden="true">
+              <h2 class="fw-section-title fw-section-title--subtle">Favourites</h2>
+              <ul class="fw-course-results"><li class="fw-course-row"><span class="fw-course-result-name">Favourite course</span></li></ul>
+            </section>
+            <ul class="fw-course-results" aria-live="polite"></ul>
+            <p class="fw-osm-credit">Course data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a></p>
+          </div>
+        </div>
+        <div class="fw-view fw-view-home fw-boot-course">
+          <div class="fw-home-greeting">
+            <h1 class="fw-home-title">Your course</h1>
+          </div>
+          <section class="fw-home-primary" aria-label="Your course">
+            <strong class="fw-home-course-name" id="fwBootCourseName">Loading your course…</strong>
+            <p class="fw-muted">Loading weather…</p>
+          </section>
+        </div>
+      </main>
+      <footer class="fw-site-footer" aria-label="Site links">
+        <a class="fw-site-footer-link" href="https://www.instagram.com/fairwayweather.golf" target="_blank" rel="noopener">Follow @fairwayweather.golf on Instagram</a>
+        <a class="fw-site-footer-link" href="https://www.youtube.com/@FairwayWeatherGolf" target="_blank" rel="noopener">Follow @FairwayWeatherGolf on YouTube</a>
+        <a class="fw-site-footer-link" href="https://www.facebook.com/profile.php?id=61585883405833" target="_blank" rel="noopener">Facebook</a>
+        <a class="fw-site-footer-link" href="mailto:hello@fairwayweather.com">Contact us</a>
+        <a class="fw-site-footer-link" href="/about/">About / How it works</a>
+        <a class="fw-site-footer-link" href="/privacy/">Privacy</a>
+        <a class="fw-site-footer-link" href="/terms/">Terms</a>
+        <p class="fw-site-footer-osm">Course data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors</p>
+      </footer>
+      <nav class="fw-extra-nav" aria-label="Society and alerts">
+        <button type="button" class="fw-nav-item fw-extra-nav-item" data-tab="society">Society</button>
+        <button type="button" class="fw-nav-item fw-extra-nav-item" data-tab="alerts">Alerts</button>
+      </nav>
+      <nav class="fw-bottom-nav" aria-label="Main navigation">
+        <button type="button" class="fw-nav-item is-active" data-tab="home" aria-current="page"><span class="fw-nav-label">Home</span></button>
+        <button type="button" class="fw-nav-item" data-tab="courses" aria-current="false"><span class="fw-nav-label">Courses</span></button>
+        <button type="button" class="fw-nav-item" data-tab="forecast" aria-current="false"><span class="fw-nav-label">Forecast</span></button>
+        <button type="button" class="fw-nav-item" data-tab="caddie" aria-current="false"><span class="fw-nav-label">Caddies</span></button>
+        <button type="button" class="fw-nav-item" data-tab="rounds" aria-current="false"><span class="fw-nav-label">Rounds</span></button>
+      </nav>
+    </div>
+    <div id="fwSheetBackdrop" class="fw-sheet-backdrop" hidden></div>
+    <div id="fwSheet" class="fw-sheet" role="dialog" aria-modal="true" aria-labelledby="fwSheetTitle" hidden>
+      <div class="fw-sheet-handle" aria-hidden="true"></div>
+      <div class="fw-sheet-header">
+        <h2 id="fwSheetTitle" class="fw-sheet-title"></h2>
+        <button type="button" id="fwSheetClose" class="fw-sheet-close" aria-label="Close dialog">×</button>
       </div>
+      <div id="fwSheetBody" class="fw-sheet-body"></div>
     </div>
   </div>
-  <div class="fw-fast-controls">
-    <button type="button" class="btn" id="compassStart">Point at flag</button>
-    <button type="button" class="btn ghost" id="lock">Lock direction</button>
-  </div>
-  <details id="windAdjust" class="fw-bearing-details"><summary>Manual bearing <strong id="shotLabel">0° N</strong></summary>
-    <p class="small" id="heading">No compass reading</p>
-    <label for="bearing">Shot bearing (°)</label><input type="range" min="0" max="359" step="1" id="bearing" value="0">
-    <div class="field"><label for="manual">Exact bearing</label><input type="number" min="0" max="359" step="1" id="manual" value="0" inputmode="numeric"></div>
-  </details>
-  <div class="fw-location-mini"><span id="source" class="small">Select a course or your position</span>
-    <div class="fw-location-actions"><button type="button" id="gps">Use my location</button>
-    <button type="button" id="course">Saved course</button></div>
-    <span id="age" class="small"></span><span id="status" class="small" role="status"></span>
-  </div>
-</section>
-<dialog id="clubBag" class="fw-bag-dialog" aria-label="My Golf Bag">
-  <p class="small">Loading club distances…</p>
-</dialog>
-<p class="fw-fast-disclaimer">Estimated weather and practice-only club guidance—not a measurement at the ball. Check event rules before using shot advice in competition.</p>
-</main><script src="/dev/config.js?v=20261231-analytics-2"></script>
-<script type="module" src="/dev/js/wind-caddie-app.js?v=20261231-analytics-2"></script></body></html>
+  <script src="/dev/js/asset-reload.js?v=20270101-caddies-1"></script>
+  <script type="module" src="/dev/js/app.js?v=20270101-caddies-1"></script>
+</body>
+</html>
+

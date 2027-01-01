@@ -1,9 +1,9 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { buildShotAdvice } from "../shot-adviser.js?v=20261231-analytics-2";
-import { defaultBag, updateCarry } from "../club-bag.js?v=20261231-analytics-2";
-import { readRainForWind } from "../wind-source.js?v=20261231-analytics-2";
+import { buildShotAdvice } from "../shot-adviser.js?v=20270101-caddies-1";
+import { defaultBag, updateCarry } from "../club-bag.js?v=20270101-caddies-1";
+import { readRainForWind } from "../wind-source.js?v=20270101-caddies-1";
 const bag=()=>{
  let b=defaultBag();
  b=updateCarry(b,"7i",150);
@@ -91,18 +91,16 @@ describe("real rain data extraction",()=>{
   assert.equal(rain.known,false);
  });
 });
-describe("prominent shot planner",()=>{
- it("has one target and ground selector above the location and compass in both routes",()=>{
+describe("Wind Caddie is a round briefing",()=>{
+ it("does not keep a shot-yardage planner on the wind routes",()=>{
   for(const path of ["wind/index.html","dev/wind/index.html"]){
     const html=readFileSync(new URL("../../"+path,import.meta.url),"utf8");
-    assert.equal((html.match(/id="shotTarget"/g)||[]).length,1);
-    assert.equal((html.match(/id="shotGround"/g)||[]).length,1);
-    assert.ok(html.indexOf('id="shotTarget"')<html.indexOf('id="gps"'));
-    assert.ok(html.indexOf('id="shotTarget"')<html.indexOf('id="compass"'));
-    assert.doesNotMatch(html,/id="competition"/);
-    assert.ok(html.indexOf('id="shotTarget"')<html.indexOf('id="windHeading"'));
-    assert.match(html,/<dialog id="clubBag"/);
-    assert.match(html,/id="bagQuickOpen"/);
+    assert.doesNotMatch(html,/id="shotTarget"/);
+    assert.doesNotMatch(html,/id="shotGround"/);
+    assert.match(html,/app\.js/);
   }
+  const view=readFileSync(new URL("../../dev/js/views/WindCaddieView.js",import.meta.url),"utf8");
+  assert.match(view,/How the wind plays your round/);
+  assert.doesNotMatch(view,/Enter a target distance/);
  });
 });

@@ -3,7 +3,7 @@
  * Copy never states the ground as fact.
  */
 
-import { tempToCelsius } from "../../../shared/utils.js?v=20261231-analytics-2";
+import { tempToCelsius } from "../../../shared/utils.js?v=20270101-caddies-1";
 
 export const GROUND_COPY = {
   unknown: "We don't know the ground condition. Recent rain is not in this forecast.",

@@ -2,11 +2,11 @@
  * Assembles /dev-only forecast context. Each section is omitted when its flag is off.
  */
 
-import { assessForecastConfidence } from "../confidence/forecastConfidence.js?v=20261231-analytics-2";
-import { presentCourseStatus } from "../course-status/courseStatus.js?v=20261231-analytics-2";
-import { assessGroundConditionRisk } from "../ground/groundCondition.js?v=20261231-analytics-2";
-import { computePersonalFit } from "../preferences/golferPreferences.js?v=20261231-analytics-2";
-import { evaluateSafetyOverrides } from "../safety/safetyOverrides.js?v=20261231-analytics-2";
+import { assessForecastConfidence } from "../confidence/forecastConfidence.js?v=20270101-caddies-1";
+import { presentCourseStatus } from "../course-status/courseStatus.js?v=20270101-caddies-1";
+import { assessGroundConditionRisk } from "../ground/groundCondition.js?v=20270101-caddies-1";
+import { computePersonalFit } from "../preferences/golferPreferences.js?v=20270101-caddies-1";
+import { evaluateSafetyOverrides } from "../safety/safetyOverrides.js?v=20270101-caddies-1";
 
 function on(flags, key) {
   return flags?.[key] === true;

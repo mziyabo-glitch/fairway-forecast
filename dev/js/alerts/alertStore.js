@@ -1,4 +1,4 @@
-import { createJsonStore } from "../storage/jsonStore.js?v=20261231-analytics-2";
+import { createJsonStore } from "../storage/jsonStore.js?v=20270101-caddies-1";
 
 const store = createJsonStore("fw_dev_alert_seen_v1");
 

@@ -1,28 +1,7 @@
-/** Pure playing-distance adjustment for Shot Caddie. Does not touch forecast scoring. */
-import { toYards } from "./club-bag.js?v=20261231-analytics-2";
-import { DEFAULT_SHOT_CLUBS } from "./shot-clubs.js?v=20261231-analytics-2";
-import { windSpeedMph } from "./utils.js?v=20261231-analytics-2";
-import { cardinal } from "./wind-caddie.js?v=20261231-analytics-2";
-
-const HEAD_YARDS_PER_MPH = 1;
-const TAIL_YARDS_PER_MPH = 0.5;
-const CROSS_YARDS_PER_MPH = 0;
-const MAX_WIND_YARDS = 40;
-
-const GROUND_YARDS = {
-  firm: -4,
-  normal: 0,
-  soft: 4,
-  very_soft: 8,
-};
-
-const RAIN_YARDS = {
-  dry: 0,
-  drizzle: 1,
-  light: 3,
-  moderate: 5,
-  heavy: 8,
-};
+/** Shot Caddie forecast reader + plays-like wrapper. Does not touch forecast scoring. */
+import { windSpeedMph, tempToCelsius } from "./utils.js?v=20270101-caddies-1";
+import { cardinal } from "./wind-caddie.js?v=20270101-caddies-1";
+import { playsLike, clubChangeLabel, normalizeWindOnShot } from "./plays-like.js?v=20270101-caddies-1";
 
 const RAIN_LABELS = {
   dry: "Dry",
@@ -48,11 +27,15 @@ function emptyConditions() {
     hasWeather: false,
     windKnown: false,
     windMph: null,
+    gustMph: null,
     windDeg: null,
     windCardinal: null,
     windArrow: null,
     rainKey: null,
     rainLabel: null,
+    tempC: null,
+    hourUnix: null,
+    hours: [],
   };
 }
 
@@ -84,7 +67,24 @@ function rainFromAnalysis(rainAnalysis, teeTimeUnix) {
   return { rainKey: key, rainLabel: RAIN_LABELS[key] };
 }
 
-/** Read wind and rain already on the loaded forecast. Never invents a wind number. */
+function hourChoices(hourly, teeTimeUnix, units, tzOffset = 0) {
+  const rows = (hourly || []).filter((row) => row && Number.isFinite(row.dt));
+  if (!rows.length) return [];
+  const start = Number.isFinite(teeTimeUnix) ? teeTimeUnix : rows[0].dt;
+  return rows
+    .filter((row) => row.dt >= start - 3 * 3600 && row.dt <= start + 5 * 3600)
+    .map((row) => {
+      const d = new Date((row.dt + (tzOffset || 0)) * 1000);
+      const hh = String(d.getUTCHours()).padStart(2, "0");
+      const mm = String(d.getUTCMinutes()).padStart(2, "0");
+      const windMph = Number.isFinite(Number(row.wind_speed))
+        ? Math.round(windSpeedMph(Number(row.wind_speed), units === "imperial" ? "imperial" : "metric"))
+        : null;
+      return { dt: row.dt, label: `${hh}:${mm}`, windMph };
+    });
+}
+
+/** Read wind, rain, and temperature already on the loaded forecast. Never invents a wind number. */
 export function shotConditionsFromForecast(source) {
   try {
     if (!source || typeof source !== "object" || source.loaded === false) return emptyConditions();
@@ -94,141 +94,55 @@ export function shotConditionsFromForecast(source) {
     if (!hourly.length && !current && !rainAnalysis) return emptyConditions();
 
     const units = source.units === "imperial" ? "imperial" : "metric";
-    const row = pickWindRow(hourly, current, source.teeTimeUnix);
+    const hourUnix = Number.isFinite(source.hourUnix) ? source.hourUnix : source.teeTimeUnix;
+    const row = pickWindRow(hourly, current, hourUnix);
     let windMph = null;
+    let gustMph = null;
     let windDeg = null;
+    let tempC = null;
     if (row && Number.isFinite(Number(row.wind_speed))) {
       const mph = windSpeedMph(Number(row.wind_speed), units);
       if (Number.isFinite(mph) && mph >= 0) windMph = Math.round(mph);
       if (Number.isFinite(Number(row.wind_deg))) windDeg = ((Number(row.wind_deg) % 360) + 360) % 360;
     }
+    if (row && Number.isFinite(Number(row.wind_gust))) {
+      const gust = windSpeedMph(Number(row.wind_gust), units);
+      if (Number.isFinite(gust) && gust >= 0) gustMph = Math.round(gust);
+    }
+    if (row && Number.isFinite(Number(row.temp))) {
+      tempC = tempToCelsius(Number(row.temp), units);
+    }
     const windCardinal = Number.isFinite(windDeg) ? cardinal(windDeg) : null;
-    const rain = rainFromAnalysis(rainAnalysis, source.teeTimeUnix);
+    const rain = rainFromAnalysis(rainAnalysis, hourUnix);
     return {
       hasWeather: true,
       windKnown: windMph != null,
       windMph,
+      gustMph,
       windDeg,
       windCardinal,
       windArrow: windCardinal ? DOWNWIND_ARROW[windCardinal] || null : null,
       rainKey: rain.rainKey,
       rainLabel: rain.rainLabel,
+      tempC,
+      hourUnix: row?.dt ?? hourUnix ?? null,
+      hours: hourChoices(hourly, source.teeTimeUnix, units, source.tzOffset || 0),
     };
   } catch {
     return emptyConditions();
   }
 }
 
-function usableClubs(clubs) {
-  const source = Array.isArray(clubs) && clubs.length ? clubs : DEFAULT_SHOT_CLUBS;
-  return source
-    .filter((club) => club && club.id !== "putter" && Number.isFinite(Number(club.carryYards)) && Number(club.carryYards) > 0)
-    .map((club) => ({
-      id: String(club.id),
-      name: String(club.name || club.id),
-      carryYards: Math.round(Number(club.carryYards)),
-    }));
-}
-
-function nearestClub(clubs, yards) {
-  return clubs.slice().sort((a, b) => {
-    const gap = Math.abs(a.carryYards - yards) - Math.abs(b.carryYards - yards);
-    if (gap !== 0) return gap;
-    return b.carryYards - a.carryYards;
-  })[0] || null;
-}
-
-function clubSteps(clubs, calm, selected) {
-  if (!calm || !selected) return 0;
-  const ordered = clubs.slice().sort((a, b) => a.carryYards - b.carryYards);
-  const from = ordered.findIndex((club) => club.id === calm.id);
-  const to = ordered.findIndex((club) => club.id === selected.id);
-  if (from < 0 || to < 0) return 0;
-  return to - from;
-}
-
-export function clubChangeLabel(steps) {
-  const n = Number(steps) || 0;
-  if (n > 0) return `Club up ${n}`;
-  if (n < 0) return `Club down ${Math.abs(n)}`;
-  return "Normal club";
-}
+export { clubChangeLabel };
 
 /**
- * Map a target distance and simple on-shot conditions to a club.
- * Missing wind, rain, ground, or clubs never throws.
+ * Map a target distance and simple on-shot conditions to a plays-like number.
+ * Missing wind, rain, temperature, or clubs never throws.
  */
 export function recommendShot(input) {
-  try {
-    const source = input && typeof input === "object" ? input : {};
-    const units = source.units === "m" ? "m" : "yd";
-    const targetYards = toYards(source.target, units);
-    const clubs = usableClubs(source.clubs);
-    if (targetYards == null) {
-      return {
-        ok: false,
-        state: "need_target",
-        units,
-        targetYards: null,
-        playsLikeYards: null,
-        club: null,
-        calmClub: null,
-        clubSteps: 0,
-        clubLabel: "Normal club",
-        usedWind: false,
-        windYards: 0,
-        groundYards: 0,
-        rainYards: 0,
-      };
-    }
-
-    const windOnShot = source.windOnShot === "head" || source.windOnShot === "tail" || source.windOnShot === "cross"
-      ? source.windOnShot
-      : "cross";
-    const windMph = Number(source.windMph);
-    const windKnown = Number.isFinite(windMph) && windMph >= 0;
-    let windYards = 0;
-    if (windKnown) {
-      const perMph = windOnShot === "head" ? HEAD_YARDS_PER_MPH : windOnShot === "tail" ? -TAIL_YARDS_PER_MPH : CROSS_YARDS_PER_MPH;
-      windYards = Math.max(-MAX_WIND_YARDS, Math.min(MAX_WIND_YARDS, perMph * windMph));
-    }
-    const groundYards = GROUND_YARDS[source.ground] ?? 0;
-    const rainYards = RAIN_YARDS[source.rain] ?? 0;
-    const playsLikeYards = Math.max(1, Math.round(targetYards + windYards + groundYards + rainYards));
-    const club = nearestClub(clubs, playsLikeYards);
-    const calmClub = nearestClub(clubs, targetYards);
-    const steps = clubSteps(clubs, calmClub, club);
-
-    return {
-      ok: Boolean(club),
-      state: club ? "ready" : "need_clubs",
-      units,
-      targetYards: Math.round(targetYards),
-      playsLikeYards,
-      club,
-      calmClub,
-      clubSteps: steps,
-      clubLabel: clubChangeLabel(steps),
-      usedWind: windKnown && windYards !== 0,
-      windYards: Math.round(windYards),
-      groundYards,
-      rainYards,
-    };
-  } catch {
-    return {
-      ok: false,
-      state: "need_target",
-      units: "yd",
-      targetYards: null,
-      playsLikeYards: null,
-      club: null,
-      calmClub: null,
-      clubSteps: 0,
-      clubLabel: "Normal club",
-      usedWind: false,
-      windYards: 0,
-      groundYards: 0,
-      rainYards: 0,
-    };
-  }
+  const source = input && typeof input === "object" ? input : {};
+  return playsLike({
+    ...source,
+    windOnShot: normalizeWindOnShot(source.windOnShot),
+  });
 }

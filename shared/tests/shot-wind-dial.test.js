@@ -1,6 +1,6 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
-import { shotWindDialViewState } from "../../dev/js/shot-wind-dial.js?v=20261231-analytics-2";
+import { shotWindDialViewState } from "../../dev/js/shot-wind-dial.js?v=20270101-caddies-1";
 
 describe("shot wind dial", () => {
   it("hides when wind is unknown", () => {

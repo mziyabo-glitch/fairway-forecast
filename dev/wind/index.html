@@ -1,66 +1,43 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0B2E24">
-<title>Wind Caddie · FairwayWeather</title>
-<meta name="description" content="Get a fast, personalised on-course club estimate from your target distance, estimated wind and rain.">
-<link rel="icon" href="/dev/assets/brand/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/dev/css/wind-caddie.css?v=20261231-analytics-2">
-<link rel="stylesheet" href="/dev/css/tokens.css?v=20261231-analytics-2">
-<link rel="stylesheet" href="/dev/css/app.css?v=20261231-analytics-2">
-<link rel="stylesheet" href="/dev/css/premium.css?v=20261231-analytics-2">
-<link rel="stylesheet" href="/dev/css/fonts.css?v=20261231-analytics-2">
-<link rel="stylesheet" href="/dev/css/clubhouse.css?v=20261231-analytics-2">
-  <meta name="fw-asset-version" content="20261231-analytics-2" />
-</head><body><main class="fw-fast-app" hidden>
-<header class="fw-fast-header">
-  <div><div class="brand">FAIRWAYWEATHER</div><h1>Wind Caddie</h1></div>
-  <div class="fw-fast-header-actions"><button id="bagOpen" type="button" class="fw-bag-nav">My Bag <span aria-hidden="true">⚙</span></button>
-  <a id="back" href="/dev/forecast" aria-label="Back to forecast">←</a></div>
-</header>
-<section id="shotPlanner" class="card fw-shot-planner fw-fast-hero" aria-labelledby="shotHeading">
-  <h2 id="shotHeading">Your next shot</h2>
-  <label for="shotTarget" class="fw-shot-label">TARGET CARRY</label>
-  <div class="fw-shot-target-row"><input id="shotTarget" type="number" inputmode="decimal" min="1" max="450" step="1" placeholder="160" autocomplete="off"><span id="shotUnit">yd</span></div>
-  <div class="fw-shot-smallrow"><span id="shotWeatherStatus" class="small" role="status">Getting conditions…</span>
-    <details class="fw-ground-details"><summary>Ground <span aria-hidden="true">⌄</span></summary>
-      <label for="shotGround">Ground conditions (optional)</label>
-      <select id="shotGround"><option value="">Not specified</option><option value="normal">Normal / dry</option><option value="soft">Soft ground</option><option value="firm">Firm ground</option><option value="wet_lie">Wet lie / soaked ground</option></select>
-    </details>
-  </div>
-  <div id="shotPlannerResult" aria-live="polite" aria-atomic="true"><p class="small">Enter a target distance for your club estimate.</p></div>
-  <button id="bagQuickOpen" type="button" class="fw-bag-inline">Edit club distances ↗</button>
-</section>
-<section class="card fw-fast-wind" aria-labelledby="windHeading">
-  <div class="fw-fast-wind-header"><h2 id="windHeading">Wind at your shot</h2><span id="directionStatus" class="small">Target not set</span></div>
-  <div class="fw-wind-row">
-    <svg id="compass" class="diagram fw-fast-diagram" viewBox="0 0 320 300" role="img" aria-label="Green arrow is target direction; blue arrow shows estimated wind movement"></svg>
-    <div class="fw-wind-snapshot"><div class="fw-wind-phrase" id="interpretation">Getting wind…</div>
-      <p id="compassInfo" class="small">Loading wind data…</p>
-      <div class="fw-fast-metrics">
-        <span><strong id="head">—</strong><small id="headType">Head / tail</small></span>
-        <span><strong id="cross">—</strong><small id="crossType">Crosswind</small></span>
-      </div>
-    </div>
-  </div>
-  <div class="fw-fast-controls">
-    <button type="button" class="btn" id="compassStart">Point at flag</button>
-    <button type="button" class="btn ghost" id="lock">Lock direction</button>
-  </div>
-  <details id="windAdjust" class="fw-bearing-details"><summary>Manual bearing <strong id="shotLabel">0° N</strong></summary>
-    <p class="small" id="heading">No compass reading</p>
-    <label for="bearing">Shot bearing (°)</label><input type="range" min="0" max="359" step="1" id="bearing" value="0">
-    <div class="field"><label for="manual">Exact bearing</label><input type="number" min="0" max="359" step="1" id="manual" value="0" inputmode="numeric"></div>
-  </details>
-  <div class="fw-location-mini"><span id="source" class="small">Select a course or your position</span>
-    <div class="fw-location-actions"><button type="button" id="gps">Use my location</button>
-    <button type="button" id="course">Saved course</button></div>
-    <span id="age" class="small"></span><span id="status" class="small" role="status"></span>
-  </div>
-</section>
-<dialog id="clubBag" class="fw-bag-dialog" aria-label="My Golf Bag">
-  <p class="small">Loading club distances…</p>
-</dialog>
-<p class="fw-fast-disclaimer">Estimated weather and practice-only club guidance—not a measurement at the ball. Check event rules before using shot advice in competition.</p>
-</main><script src="/dev/config.js?v=20261231-analytics-2"></script>
-<script type="module" src="/dev/js/wind-caddie-app.js?v=20261231-analytics-2"></script></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>FairwayWeather — Rebuild Preview (DEV)</title>
+  <meta name="description" content="Personalised golf weather — favourites, saved rounds, and play verdicts." />
+  <meta name="theme-color" content="#0B2E24" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="FairwayWeather" />
+
+  <link rel="icon" href="/dev/assets/brand/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/dev/assets/brand/favicon-32.png" type="image/png" sizes="32x32" />
+  <link rel="icon" href="/dev/assets/brand/favicon.ico" sizes="any" />
+  <link rel="apple-touch-icon" href="/dev/assets/brand/icon-192.png" />
+  <link rel="manifest" href="/dev/manifest.webmanifest" />
+
+  <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/dev/css/fonts.css?v=20270101-caddies-1" />
+
+  <script async src="https://unpkg.com/lucide@latest"></script>
+  <script async src="https://cdn.jsdelivr.net/npm/fuse.js@7.0.0/dist/fuse.min.js"></script>
+  <script src="/playability.js?v=20270101-caddies-1"></script>
+  <script src="/dev/config.js?v=20270101-caddies-1"></script>
+
+  <link rel="stylesheet" href="/dev/css/tokens.css?v=20270101-caddies-1" />
+  <link rel="stylesheet" href="/dev/css/app.css?v=20270101-caddies-1" />
+  <link rel="stylesheet" href="/dev/css/premium.css?v=20270101-caddies-1" />
+  <link rel="stylesheet" href="/dev/css/clubhouse.css?v=20270101-caddies-1" />
+
+  <meta name="fw-asset-version" content="20270101-caddies-1" />
+</head><body>
+  <div id="app"></div>
+  <script src="/dev/js/sw-reset.js"></script>
+  <script src="/dev/js/asset-reload.js?v=20270101-caddies-1"></script>
+  <script type="module" src="/dev/js/app.js?v=20270101-caddies-1"></script>
+</body>
+</html>
+

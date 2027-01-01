@@ -1,16 +1,16 @@
 /** Static course datasets, search, and favourites */
 
-import { findNearbyCourses } from "./geo.js?v=20261231-analytics-2";
-import { parseCourseParam } from "./course-share.js?v=20261231-analytics-2";
-import { PersistenceService, favKey } from "./persistence.js?v=20261231-analytics-2";
-import { aliasesForIndex, applyCustomCourses } from "./course-custom.js?v=20261231-analytics-2";
+import { findNearbyCourses } from "./geo.js?v=20270101-caddies-1";
+import { parseCourseParam } from "./course-share.js?v=20270101-caddies-1";
+import { PersistenceService, favKey } from "./persistence.js?v=20270101-caddies-1";
+import { aliasesForIndex, applyCustomCourses } from "./course-custom.js?v=20270101-caddies-1";
 
 const LS_COUNTRY = "ff_country";
 const LS_STATE = "ff_state";
 
 function assetVersion() {
-  if (typeof document === "undefined") return "20261231-analytics-2";
-  return document.querySelector('meta[name="fw-asset-version"]')?.content || "20261231-analytics-2";
+  if (typeof document === "undefined") return "20270101-caddies-1";
+  return document.querySelector('meta[name="fw-asset-version"]')?.content || "20270101-caddies-1";
 }
 
 function datasetUrl(base, file) {
