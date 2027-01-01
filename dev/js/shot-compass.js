@@ -1,4 +1,4 @@
-import { headingFromOrientationEvent, signedAngle, wrapBearing } from "../../shared/wind-caddie.js?v=20270101-caddies-2";
+import { headingFromOrientationEvent, signedAngle, wrapBearing } from "../../shared/wind-caddie.js?v=20270101-followup-1";
 
 const THROTTLE_MS = 125;
 const MIN_DELTA_DEG = 3;

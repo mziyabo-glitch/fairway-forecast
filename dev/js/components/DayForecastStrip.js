@@ -1,5 +1,5 @@
-import { esc } from "../../../shared/utils.js?v=20270101-caddies-2";
-import { renderWeatherGlyph } from "../../../shared/presentation.js?v=20270101-caddies-2";
+import { esc } from "../../../shared/utils.js?v=20270101-followup-1";
+import { renderWeatherGlyph } from "../../../shared/presentation.js?v=20270101-followup-1";
 
 export function renderDayForecastStrip(days, selectedDateKey, dayScores = {}) {
   if (!days?.length) {
@@ -19,8 +19,7 @@ export function renderDayForecastStrip(days, selectedDateKey, dayScores = {}) {
             const disabled = !d.hasValidTimes;
             const icon = ds.weatherIcon || "☁️";
             const bestHint = ds.bestWindowLabel || ds.bestTeeTime
-              ? `<span class="fw-day-best">Best ${esc(ds.bestWindowLabel || ds.bestTeeTime)}</span>`
-              : "";
+              ? `Best ${ds.bestWindowLabel || ds.bestTeeTime}` : "";
             return `
               <button type="button" role="tab" aria-selected="${isActive}"
                 class="fw-day-chip ${isActive ? "is-active" : ""} ${disabled ? "is-disabled" : ""}"
@@ -32,7 +31,7 @@ export function renderDayForecastStrip(days, selectedDateKey, dayScores = {}) {
                 <span class="fw-day-chip-score fw-status-text-${statusKey}">${esc(String(score))}</span>
                 <span class="fw-day-chip-caption">Best score</span>
                 <span class="fw-day-chip-date">${esc(d.dateLabel)}</span>
-                ${bestHint}
+                ${bestHint ? `<span class="fw-day-best" title="${esc(bestHint)}">${esc(bestHint)}</span>` : ""}
               </button>`;
           })
           .join("")}
