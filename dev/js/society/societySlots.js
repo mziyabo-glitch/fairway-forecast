@@ -1,6 +1,6 @@
-import { computeGolfVerdict, getWindowData } from "../../../shared/forecast-engine.js?v=20270101-caddies-2";
-import { courseDayStartSec } from "../../../shared/timezone.js?v=20270101-caddies-2";
-import { fmtTimeCourse } from "../../../shared/utils.js?v=20270101-caddies-2";
+import { computeGolfVerdict, getWindowData } from "../../../shared/forecast-engine.js?v=20270101-followup-1";
+import { courseDayStartSec } from "../../../shared/timezone.js?v=20270101-followup-1";
+import { fmtTimeCourse } from "../../../shared/utils.js?v=20270101-followup-1";
 
 function clampInt(value, min, max, fallback) {
   const n = Number(value);

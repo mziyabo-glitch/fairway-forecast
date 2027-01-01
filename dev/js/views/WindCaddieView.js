@@ -1,6 +1,6 @@
-import { esc } from "../../../shared/utils.js?v=20270101-caddies-2";
-import { buildWindBriefing } from "../../../shared/wind-briefing.js?v=20270101-caddies-2";
-import { displayDistance } from "../../../shared/plays-like.js?v=20270101-caddies-2";
+import { esc } from "../../../shared/utils.js?v=20270101-followup-1";
+import { buildWindBriefing } from "../../../shared/wind-briefing.js?v=20270101-followup-1";
+import { displayDistance } from "../../../shared/plays-like.js?v=20270101-followup-1";
 
 function unitWord(units) {
   return units === "m" ? "m" : "yd";

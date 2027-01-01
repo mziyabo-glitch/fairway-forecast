@@ -1,4 +1,4 @@
-import { esc } from "../../../shared/utils.js?v=20270101-caddies-2";
+import { esc } from "../../../shared/utils.js?v=20270101-followup-1";
 
 export function renderShareButton(course) {
   if (!course?.id) return "";

@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 import {
  BAG_KEY,CLUB_CATALOG,MAX_CLUBS,defaultBag,loadBag,saveBag,normalizeBag,
  toDisplay,toYards,updateCarry,addClub,removeClub,reorderClub,closestCarry
-} from "../club-bag.js?v=20270101-caddies-2";
+} from "../club-bag.js?v=20270101-followup-1";
 const read=p=>readFileSync(new URL("../../"+p,import.meta.url),"utf8");
 const mockStore=()=>{const m=new Map();return {getItem:k=>m.get(k)||null,setItem:(k,v)=>m.set(k,v)};};
 describe("My Golf Bag",()=>{

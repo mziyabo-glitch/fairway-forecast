@@ -1,9 +1,9 @@
-import { esc, fmtTimeCourse, scoreToVerdict } from "../../../shared/utils.js?v=20270101-caddies-2";
-import { iconMatchingVerdict, renderWeatherGlyph, teeScoreCaption } from "../../../shared/presentation.js?v=20270101-caddies-2";
-import { renderFavouriteStar, wireFavouriteStars } from "../components/FavouriteStar.js?v=20270101-caddies-2";
-import { renderShareButton, wireShareButtons } from "../components/ShareCourseButton.js?v=20270101-caddies-2";
-import { renderPremiumLocks, wirePremiumLocks } from "../components/PremiumLock.js?v=20270101-caddies-2";
-import { renderFirstRunIntro, renderLoadingMark } from "../components/BrandMark.js?v=20270101-caddies-2";
+import { esc, fmtTimeCourse, scoreToVerdict } from "../../../shared/utils.js?v=20270101-followup-1";
+import { iconMatchingVerdict, renderWeatherGlyph, teeScoreCaption } from "../../../shared/presentation.js?v=20270101-followup-1";
+import { renderFavouriteStar, wireFavouriteStars } from "../components/FavouriteStar.js?v=20270101-followup-1";
+import { renderShareButton, wireShareButtons } from "../components/ShareCourseButton.js?v=20270101-followup-1";
+import { renderPremiumLocks, wirePremiumLocks } from "../components/PremiumLock.js?v=20270101-followup-1";
+import { renderFirstRunIntro, renderLoadingMark } from "../components/BrandMark.js?v=20270101-followup-1";
 
 function greeting() {
   const h = new Date().getHours();
@@ -134,7 +134,7 @@ export function renderHomeView(state = {}) {
         ${
           weatherLoading
             ? `<div class="fw-home-verdict fw-home-verdict--skeleton">${renderLoadingMark(28)}<div class="fw-skeleton fw-skeleton-line"></div></div>`
-            : verdict
+            : Number.isFinite(verdict?.score)
               ? `
           <div class="fw-home-verdict">
             ${renderWeatherGlyph(homeIcon, "fw-home-weather-icon")}

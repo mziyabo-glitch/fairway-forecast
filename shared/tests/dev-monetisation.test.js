@@ -1,8 +1,8 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
-import { devFeatures } from "../../dev/js/config/devFeatures.js?v=20270101-caddies-2";
-import { ALLOWED_PLACEMENT, selectSponsoredPlacement } from "../../dev/js/monetisation/placement.js?v=20270101-caddies-2";
-import { renderAdsenseSlot, renderSponsoredGolfCard } from "../../dev/js/monetisation/SponsoredGolfCard.js?v=20270101-caddies-2";
+import { devFeatures } from "../../dev/js/config/devFeatures.js?v=20270101-followup-1";
+import { ALLOWED_PLACEMENT, selectSponsoredPlacement } from "../../dev/js/monetisation/placement.js?v=20270101-followup-1";
+import { renderAdsenseSlot, renderSponsoredGolfCard } from "../../dev/js/monetisation/SponsoredGolfCard.js?v=20270101-followup-1";
 
 describe("sponsored placement", () => {
   it("returns no placement when affiliate cards are off", () => {

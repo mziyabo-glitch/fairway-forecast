@@ -1,6 +1,6 @@
 /** Presentation helpers. These label scores and weather; they do not change scoring. */
 
-import { fmtTimeCourse, weatherIdToIcon, windSpeedMph } from "./utils.js?v=20270101-caddies-2";
+import { fmtTimeCourse, weatherIdToIcon, windSpeedMph } from "./utils.js?v=20270101-followup-1";
 
 export const PLAYABLE_SCORE_MIN = 65;
 

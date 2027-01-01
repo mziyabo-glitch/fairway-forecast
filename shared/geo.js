@@ -1,6 +1,6 @@
 /** Nearby-course helpers — extractable for tests and later cloud sync. */
 
-import { calculateDistance } from "./utils.js?v=20270101-caddies-2";
+import { calculateDistance } from "./utils.js?v=20270101-followup-1";
 
 export function courseDistanceKm(lat, lon, course) {
   if (!Number.isFinite(lat) || !Number.isFinite(lon)) return null;
