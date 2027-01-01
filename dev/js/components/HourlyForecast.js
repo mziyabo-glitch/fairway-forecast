@@ -1,12 +1,12 @@
-import { esc, fmtTimeCourse, weatherIdToIcon, windDegToCardinal, roundNum, tempUnit } from "../../../shared/utils.js?v=20270101-caddies-1";
+import { esc, fmtTimeCourse, weatherIdToIcon, windDegToCardinal, roundNum, tempUnit } from "../../../shared/utils.js?v=20270101-caddies-2";
 import {
   formatHourlyDate,
   formatWindSpeed,
   isNightAtCourse,
   rainChanceVsAmount,
   renderWeatherGlyph,
-} from "../../../shared/presentation.js?v=20270101-caddies-1";
-import { rainIntensityCategory } from "../../../shared/utils.js?v=20270101-caddies-1";
+} from "../../../shared/presentation.js?v=20270101-caddies-2";
+import { rainIntensityCategory } from "../../../shared/utils.js?v=20270101-caddies-2";
 
 export function renderHourlyForecast({
   hourly = [],

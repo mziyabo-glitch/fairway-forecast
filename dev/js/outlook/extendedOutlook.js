@@ -1,11 +1,11 @@
-import { calculateDayScore } from "../../../shared/forecast-engine.js?v=20270101-caddies-1";
-import { scoreToVerdict } from "../../../shared/utils.js?v=20270101-caddies-1";
+import { calculateDayScore } from "../../../shared/forecast-engine.js?v=20270101-caddies-2";
+import { scoreToVerdict } from "../../../shared/utils.js?v=20270101-caddies-2";
 import {
   courseDateKey,
   courseDayStartSec,
   formatDayLabelCourse,
   getTodayCourseYMD,
-} from "../../../shared/timezone.js?v=20270101-caddies-1";
+} from "../../../shared/timezone.js?v=20270101-caddies-2";
 
 function confidenceFor(hourlyCount) {
   if (hourlyCount >= 8) return "high";

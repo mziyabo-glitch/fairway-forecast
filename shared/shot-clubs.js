@@ -1,5 +1,5 @@
 /** Shot Caddie club yardages. Stored on this device, in yards. */
-import { toDisplay, toYards } from "./club-bag.js?v=20270101-caddies-1";
+import { toDisplay, toYards } from "./club-bag.js?v=20270101-caddies-2";
 
 export const SHOT_CLUBS_KEY = "fw_shot_clubs_v1";
 export const SHOT_SETUP_KEY = "fw_shot_setup_v1";
@@ -114,7 +114,7 @@ export function displayCarry(yards, units) {
 }
 
 export function loadShotSetup(store = globalThis.localStorage) {
-  const fallback = { windOnShot: "into", ground: "normal", hourUnix: null };
+  const fallback = { windOnShot: "into", ground: "normal", hourUnix: null, hourTeeTime: null, hourDateKey: null };
   try {
     const raw = store?.getItem?.(SHOT_SETUP_KEY);
     const parsed = raw ? JSON.parse(raw) : {};
@@ -123,6 +123,8 @@ export function loadShotSetup(store = globalThis.localStorage) {
       windOnShot: WINDS.has(wind) ? wind : fallback.windOnShot,
       ground: GROUNDS.has(parsed.ground) ? parsed.ground : fallback.ground,
       hourUnix: Number.isFinite(parsed.hourUnix) ? parsed.hourUnix : null,
+      hourTeeTime: Number.isFinite(parsed.hourTeeTime) ? parsed.hourTeeTime : null,
+      hourDateKey: typeof parsed.hourDateKey === "string" ? parsed.hourDateKey : null,
     };
   } catch {
     return fallback;
@@ -137,7 +139,15 @@ export function saveShotSetup(setup, store = globalThis.localStorage) {
     const next = {
       windOnShot: WINDS.has(wind) ? wind : current.windOnShot,
       ground: GROUNDS.has(setup?.ground) ? setup.ground : current.ground,
-      hourUnix: Number.isFinite(setup?.hourUnix) ? setup.hourUnix : current.hourUnix,
+      hourUnix: setup && Object.prototype.hasOwnProperty.call(setup, "hourUnix")
+        ? (Number.isFinite(setup.hourUnix) ? setup.hourUnix : null)
+        : current.hourUnix,
+      hourTeeTime: setup && Object.prototype.hasOwnProperty.call(setup, "hourTeeTime")
+        ? (Number.isFinite(setup.hourTeeTime) ? setup.hourTeeTime : null)
+        : current.hourTeeTime,
+      hourDateKey: setup && Object.prototype.hasOwnProperty.call(setup, "hourDateKey")
+        ? (typeof setup.hourDateKey === "string" ? setup.hourDateKey : null)
+        : current.hourDateKey,
     };
     store.setItem(SHOT_SETUP_KEY, JSON.stringify(next));
     return true;

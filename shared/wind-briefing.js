@@ -2,9 +2,9 @@
  * Round-level Wind Caddie briefing. Uses forecast hours already loaded.
  * Never invents hole-by-hole data or a course bearing.
  */
-import { windSpeedMph, tempToCelsius, fmtTimeCourse, rainIntensityCategory } from "./utils.js?v=20270101-caddies-1";
-import { cardinal } from "./wind-caddie.js?v=20270101-caddies-1";
-import { isGusty, windCheatSheet, PLAYS_LIKE_RULES } from "./plays-like.js?v=20270101-caddies-1";
+import { windSpeedMph, tempToCelsius, fmtTimeCourse, rainIntensityCategory } from "./utils.js?v=20270101-caddies-2";
+import { cardinal } from "./wind-caddie.js?v=20270101-caddies-2";
+import { isGusty, windCheatSheet, PLAYS_LIKE_RULES } from "./plays-like.js?v=20270101-caddies-2";
 
 const DOWNWIND_ARROW = {
   N: "↓",
@@ -32,6 +32,18 @@ function rainKeyFromHour(hour) {
   }
   const cat = rainIntensityCategory(mm);
   return cat?.key || "dry";
+}
+
+/** Nearest forecast slot to the tee time. Ties prefer the earlier slot. */
+export function nearestForecastHour(rows, teeTimeUnix) {
+  const list = (rows || []).filter((row) => row && Number.isFinite(row.dt));
+  if (!list.length) return null;
+  if (!Number.isFinite(teeTimeUnix)) return list[0];
+  return list.slice().sort((a, b) => {
+    const gap = Math.abs(a.dt - teeTimeUnix) - Math.abs(b.dt - teeTimeUnix);
+    if (gap !== 0) return gap;
+    return a.dt - b.dt;
+  })[0];
 }
 
 export function roundWindHours({ hourly = [], teeTimeUnix = null, windowHours = 4, units = "metric", tzOffset = 0 } = {}) {
@@ -62,13 +74,14 @@ export function roundWindHours({ hourly = [], teeTimeUnix = null, windowHours = 
   });
 }
 
-function trendLine(hours) {
+function trendLine(hours, teeHour = null) {
   const known = hours.filter((hour) => Number.isFinite(hour.windMph));
   if (known.length < 2) {
-    if (known[0]) return `Wind around ${known[0].windMph} mph from ${known[0].windCardinal || "the forecast direction"}.`;
+    const only = teeHour && Number.isFinite(teeHour.windMph) ? teeHour : known[0];
+    if (only) return `Wind around ${only.windMph} mph from ${only.windCardinal || "the forecast direction"}.`;
     return "Wind speed is not in this forecast.";
   }
-  const first = known[0];
+  const first = teeHour && Number.isFinite(teeHour.windMph) ? teeHour : known[0];
   const last = known[known.length - 1];
   const peak = known.slice().sort((a, b) => (b.gustMph ?? b.windMph) - (a.gustMph ?? a.windMph))[0];
   const rise = (last.windMph ?? 0) - (first.windMph ?? 0);
@@ -84,7 +97,7 @@ function trendLine(hours) {
 
 function quieterWindow({ hours, bestTeeUnix, bestWindowLabel, selectedTeeUnix, tzOffset }) {
   if (!hours.length) return null;
-  const selected = hours.find((hour) => hour.dt === selectedTeeUnix) || hours[0];
+  const selected = nearestForecastHour(hours, selectedTeeUnix) || hours[0];
   if (Number.isFinite(bestTeeUnix) && bestTeeUnix !== selectedTeeUnix) {
     const bestHour = hours.find((hour) => Math.abs(hour.dt - bestTeeUnix) <= 5400) || null;
     const selectedWind = selected?.windMph;
@@ -118,7 +131,7 @@ export function buildWindBriefing({
   elevationM = null,
 } = {}) {
   const hours = roundWindHours({ hourly, teeTimeUnix, windowHours, units, tzOffset });
-  const tee = hours[0] || null;
+  const tee = nearestForecastHour(hours, teeTimeUnix) || hours[0] || null;
   const currentSpeed = current ? mph(current.wind_speed, units) : null;
   const currentGust = current ? mph(current.wind_gust, units) : null;
   const currentDeg = current && Number.isFinite(Number(current.wind_deg)) ? ((Number(current.wind_deg) % 360) + 360) % 360 : null;
@@ -176,7 +189,7 @@ export function buildWindBriefing({
     tempC,
     rainKey,
     gusty,
-    trend: trendLine(hours),
+    trend: trendLine(hours, tee),
     strategy,
     cheat,
     factors: cheat?.factors || [],

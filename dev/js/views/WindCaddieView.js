@@ -1,5 +1,10 @@
-import { esc } from "../../../shared/utils.js?v=20270101-caddies-1";
-import { buildWindBriefing } from "../../../shared/wind-briefing.js?v=20270101-caddies-1";
+import { esc } from "../../../shared/utils.js?v=20270101-caddies-2";
+import { buildWindBriefing } from "../../../shared/wind-briefing.js?v=20270101-caddies-2";
+import { displayDistance } from "../../../shared/plays-like.js?v=20270101-caddies-2";
+
+function unitWord(units) {
+  return units === "m" ? "m" : "yd";
+}
 
 function compassMarkup(briefing) {
   const deg = Number.isFinite(briefing.windDeg) ? briefing.windDeg : 0;
@@ -58,17 +63,19 @@ function timelineMarkup(hours) {
     </ol>`;
 }
 
-function cheatMarkup(cheat) {
+function cheatMarkup(cheat, units = "yd") {
   if (!cheat) return "";
   const club = (item) => (item ? ` · ${esc(item.name)}` : "");
+  const unit = unitWord(units);
+  const shown = (yards) => `${displayDistance(yards, units)} ${unit}`;
   return `
     <section class="fw-wind-cheat" aria-label="Club adjustment cheat sheet">
-      <h2>Today's 150 yd iron</h2>
+      <h2>Today's ${esc(shown(cheat.targetYards))} iron</h2>
       <p class="fw-shot-note">Same plays-like rules as Shot Caddie. Into, downwind, and cross at ${esc(String(cheat.windMph))} mph.</p>
       <ul>
-        <li><span>Into</span> <strong>plays like ${esc(String(cheat.into))}${club(cheat.intoClub)}</strong></li>
-        <li><span>Downwind</span> <strong>plays like ${esc(String(cheat.down))}${club(cheat.downClub)}</strong></li>
-        <li><span>Cross</span> <strong>plays like ${esc(String(cheat.cross))}${club(cheat.crossClub)}</strong></li>
+        <li><span>Into</span> <strong>plays like ${esc(shown(cheat.into))}${club(cheat.intoClub)}</strong></li>
+        <li><span>Downwind</span> <strong>plays like ${esc(shown(cheat.down))}${club(cheat.downClub)}</strong></li>
+        <li><span>Cross</span> <strong>plays like ${esc(shown(cheat.cross))}${club(cheat.crossClub)}</strong></li>
       </ul>
     </section>`;
 }
@@ -78,6 +85,7 @@ export function renderWindCaddieView(state) {
     hasWeather = false,
     loading = false,
     briefing = null,
+    units = "yd",
   } = state || {};
 
   if (!hasWeather) {
@@ -112,7 +120,7 @@ export function renderWindCaddieView(state) {
             ${(data.strategy || []).map((line) => `<li>${esc(line)}</li>`).join("")}
           </ul>
         </section>
-        ${cheatMarkup(data.cheat)}
+        ${cheatMarkup(data.cheat, units)}
         <p class="fw-shot-note">Estimates only. Included: ${(data.factors || []).join(", ") || "wind when the forecast has it"}.</p>
       </article>
       <button type="button" class="fw-btn fw-btn-primary" id="fwPlanShotFromWind">Plan a shot</button>

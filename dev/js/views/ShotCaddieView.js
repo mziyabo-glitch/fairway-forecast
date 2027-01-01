@@ -1,9 +1,9 @@
-import { esc } from "../../../shared/utils.js?v=20270101-caddies-1";
-import { displayCarry } from "../../../shared/shot-clubs.js?v=20270101-caddies-1";
-import { recommendShot } from "../../../shared/shot-recommendation.js?v=20270101-caddies-1";
-import { shotTip } from "../../../shared/plays-like.js?v=20270101-caddies-1";
-import { cardinal } from "../../../shared/wind-caddie.js?v=20270101-caddies-1";
-import { renderShotWindDialMarkup } from "../shot-wind-dial.js?v=20270101-caddies-1";
+import { esc } from "../../../shared/utils.js?v=20270101-caddies-2";
+import { displayCarry } from "../../../shared/shot-clubs.js?v=20270101-caddies-2";
+import { recommendShot } from "../../../shared/shot-recommendation.js?v=20270101-caddies-2";
+import { shotTip, displayDistance } from "../../../shared/plays-like.js?v=20270101-caddies-2";
+import { cardinal } from "../../../shared/wind-caddie.js?v=20270101-caddies-2";
+import { renderShotWindDialMarkup } from "../shot-wind-dial.js?v=20270101-caddies-2";
 
 const WIND_OPTIONS = [
   ["into", "Into"],
@@ -30,12 +30,6 @@ function segments(name, groupLabel, options, selected) {
     </div>`;
 }
 
-function displayDistance(yards, units) {
-  if (!Number.isFinite(yards)) return "—";
-  if (units === "m") return String(Math.round(yards / 1.0936132983377078));
-  return String(Math.round(yards));
-}
-
 function signedYards(value, units) {
   if (!Number.isFinite(value) || value === 0) return "0";
   const shown = units === "m" ? Math.round(value / 1.0936132983377078) : Math.round(value);
@@ -44,7 +38,7 @@ function signedYards(value, units) {
 
 export function renderShotResult(rec, units = "yd") {
   if (!rec || rec.playsLikeYards == null) {
-    return `<p class="fw-shot-waiting">Enter the yardage to the target</p>`;
+    return `<p class="fw-shot-waiting">Enter the distance to the target</p>`;
   }
   const unit = unitWord(units);
   const clubBlock = rec.club
@@ -55,7 +49,7 @@ export function renderShotResult(rec, units = "yd") {
     rec.aimYards >= 1 && rec.aimSide
       ? `<div class="fw-shot-aim" aria-hidden="true">
            <span class="fw-shot-aim-arrow ${rec.aimSide === "left" ? "is-left" : "is-right"}"></span>
-           <span>Aim ${esc(String(rec.aimYards))} ${esc(unit)} ${esc(rec.aimSide)}</span>
+           <span>Aim ${esc(displayDistance(rec.aimYards, units))} ${esc(unit)} ${esc(rec.aimSide)}</span>
          </div>`
       : `<div class="fw-shot-aim"><span class="fw-shot-aim-arrow is-straight"></span><span>Hold the flag</span></div>`;
   const factors = (rec.factors || []).join(", ") || "yardage only";
@@ -75,7 +69,7 @@ export function renderShotResult(rec, units = "yd") {
           : ""
       }
     </ul>
-    <p class="fw-shot-tip">${esc(shotTip(rec))}</p>
+    <p class="fw-shot-tip">${esc(shotTip(rec, units))}</p>
     <p class="fw-shot-note">Estimate from ${esc(factors)}. Rules of thumb, not a launch monitor.</p>`;
 }
 
@@ -201,12 +195,12 @@ export function renderShotCaddieView(state) {
         }
         <p class="fw-shot-compass-status" id="fwShotCompassStatus">${compassStatus}</p>
       </details>
-      <p class="fw-shot-yardage-hint">Enter the yardage from your rangefinder or marker.</p>`
+      <p class="fw-shot-yardage-hint">Enter the distance from your rangefinder or marker.</p>`
     : "";
   const rainText = conditions.rainLabel || "—";
   const tempText = Number.isFinite(conditions.tempC) ? `${Math.round(conditions.tempC)}°C` : "—";
   const hours = Array.isArray(conditions.hours) ? conditions.hours : [];
-  const selectedHour = hourUnix || conditions.hourUnix;
+  const selectedHour = conditions.hourUnix || hourUnix;
   const rec = recommendShot({
     target,
     units,
@@ -231,7 +225,7 @@ export function renderShotCaddieView(state) {
         </div>
       </header>
       <article class="fw-yardage-card">
-        <p class="fw-shot-distance-label">Yardage to the target</p>
+        <p class="fw-shot-distance-label">${units === "m" ? "Metres" : "Yardage"} to the target</p>
         <div class="fw-shot-distance">
           <label class="fw-sr-only" for="fwShotDistance">Target distance</label>
           <input id="fwShotDistance" type="number" inputmode="numeric" min="1" max="450" step="1" placeholder="150" value="${esc(target)}" autocomplete="off" />

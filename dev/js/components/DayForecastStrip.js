@@ -1,5 +1,5 @@
-import { esc } from "../../../shared/utils.js?v=20270101-caddies-1";
-import { renderWeatherGlyph } from "../../../shared/presentation.js?v=20270101-caddies-1";
+import { esc } from "../../../shared/utils.js?v=20270101-caddies-2";
+import { renderWeatherGlyph } from "../../../shared/presentation.js?v=20270101-caddies-2";
 
 export function renderDayForecastStrip(days, selectedDateKey, dayScores = {}) {
   if (!days?.length) {

@@ -1,9 +1,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { computeGolfVerdict, getWindowData, getValidTeeTimesForDate } from "../forecast-engine.js?v=20270101-caddies-1";
-import { roundClock, applyRoundEdit } from "../../dev/js/rounds/editRound.js?v=20270101-caddies-1";
-import { renderRoundsView } from "../../dev/js/views/RoundsView.js?v=20270101-caddies-1";
-import { PersistenceService } from "../persistence.js?v=20270101-caddies-1";
+import { computeGolfVerdict, getWindowData, getValidTeeTimesForDate } from "../forecast-engine.js?v=20270101-caddies-2";
+import { roundClock, applyRoundEdit } from "../../dev/js/rounds/editRound.js?v=20270101-caddies-2";
+import { renderRoundsView } from "../../dev/js/views/RoundsView.js?v=20270101-caddies-2";
+import { PersistenceService } from "../persistence.js?v=20270101-caddies-2";
 
 const tee = Date.UTC(2035, 6, 15, 8) / 1000;
 const point = hour => ({ dt: tee + hour * 3600, temp: 16, wind_speed: 1, pop: 0, rain_mm: 0 });
@@ -48,7 +48,7 @@ test("saved course time survives storage, editing, daylight changes and midnight
 test("course switches ignore late weather and Home refreshes favourites after expiry", async t => {
   globalThis.window = {};
   globalThis.document = { addEventListener() {} };
-  const { FairwayApp } = await import("../../dev/js/app.js?v=20270101-caddies-1");
+  const { FairwayApp } = await import("../../dev/js/app.js?v=20270101-caddies-2");
   const app = Object.create(FairwayApp.prototype);
   const a = { id: "a", lat: 51, lon: 2 };
   const b = { id: "b", lat: 52, lon: 2 };

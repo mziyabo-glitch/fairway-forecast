@@ -16,9 +16,9 @@ describe("production shell is the premium app", () => {
   it("marks the new shell and boots /dev/js/app.js", () => {
     assert.match(html, /<html lang="en" data-fw-shell="premium">/);
     assert.match(html, /<title>FairwayWeather/);
-    assert.match(html, /<meta name="fw-asset-version" content="20270101-caddies-1" \/>/);
-    assert.match(html, /<script src="\/dev\/js\/asset-reload\.js\?v=20270101-caddies-1"><\/script>/);
-    assert.match(html, /<script type="module" src="\/dev\/js\/app.js\?v=20270101-caddies-1"><\/script>/);
+    assert.match(html, /<meta name="fw-asset-version" content="20270101-caddies-2" \/>/);
+    assert.match(html, /<script src="\/dev\/js\/asset-reload\.js\?v=20270101-caddies-2"><\/script>/);
+    assert.match(html, /<script type="module" src="\/dev\/js\/app.js\?v=20270101-caddies-2"><\/script>/);
     assert.doesNotMatch(html, /src="\.\/app\.js"/);
     assert.doesNotMatch(html, /src="\/app\.js"/);
   });

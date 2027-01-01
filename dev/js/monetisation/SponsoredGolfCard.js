@@ -1,4 +1,4 @@
-import { esc } from "../../../shared/utils.js?v=20270101-caddies-1";
+import { esc } from "../../../shared/utils.js?v=20270101-caddies-2";
 
 /** Renders nothing unless placement selection returned a card. */
 export function renderSponsoredGolfCard(selection) {

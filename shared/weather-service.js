@@ -1,6 +1,6 @@
 /** Weather API, caching, and normalization */
 
-import { courseDateKey, courseLocalParts, getTodayCourseYMD, courseDayStartSec } from "./timezone.js?v=20270101-caddies-1";
+import { courseDateKey, courseLocalParts, getTodayCourseYMD, courseDayStartSec } from "./timezone.js?v=20270101-caddies-2";
 
 const WEATHER_CACHE_TTL_MS = 3 * 60 * 1000;
 const memCache = new Map();

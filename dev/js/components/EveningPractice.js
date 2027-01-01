@@ -1,8 +1,8 @@
-import { esc, tempUnit } from "../../../shared/utils.js?v=20270101-caddies-1";
+import { esc, tempUnit } from "../../../shared/utils.js?v=20270101-caddies-2";
 import {
   PRACTICE_HOLES,
   formatCourseTime,
-} from "../daylight/eveningPractice.js?v=20270101-caddies-1";
+} from "../daylight/eveningPractice.js?v=20270101-caddies-2";
 
 function clock(unix, daylight, tzOffset) {
   return formatCourseTime(unix, { timeZone: daylight?.timezone, tzOffset });

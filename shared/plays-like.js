@@ -3,7 +3,7 @@
  * These are documented rules of thumb, not a measured ball-flight model.
  * Does not touch Playability Score or forecast scoring.
  */
-import { toYards } from "./club-bag.js?v=20270101-caddies-1";
+import { toYards } from "./club-bag.js?v=20270101-caddies-2";
 
 /** All assumptions live here so both caddies stay in agreement. */
 export const PLAYS_LIKE_RULES = Object.freeze({
@@ -311,11 +311,18 @@ export function isGusty(speedMph, gustMph) {
   return speedMph >= 6 && gustMph / speedMph >= PLAYS_LIKE_RULES.GUST_RATIO;
 }
 
-export function shotTip(result) {
+export function displayDistance(yards, units = "yd") {
+  if (!Number.isFinite(yards)) return "—";
+  if (units === "m") return String(Math.round(yards / 1.0936132983377078));
+  return String(Math.round(yards));
+}
+
+export function shotTip(result, units = "yd") {
   if (!result || result.playsLikeYards == null) return "";
   const bits = [];
   if (result.aimYards >= 1 && result.aimSide) {
-    bits.push(`Aim ${result.aimYards} yds ${result.aimSide}, let it drift.`);
+    const unit = units === "m" ? "m" : "yds";
+    bits.push(`Aim ${displayDistance(result.aimYards, units)} ${unit} ${result.aimSide}, let it drift.`);
   }
   const head = result.headMph;
   if (Number.isFinite(head) && head >= 8) {

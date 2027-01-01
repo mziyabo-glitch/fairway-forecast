@@ -1,4 +1,4 @@
-import { esc } from "../../../shared/utils.js?v=20270101-caddies-1";
+import { esc } from "../../../shared/utils.js?v=20270101-caddies-2";
 
 function displayTitle(type, title) {
   if (type === "temp") return "Feels like";

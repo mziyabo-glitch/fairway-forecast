@@ -1,7 +1,7 @@
 /** Shot Caddie forecast reader + plays-like wrapper. Does not touch forecast scoring. */
-import { windSpeedMph, tempToCelsius } from "./utils.js?v=20270101-caddies-1";
-import { cardinal } from "./wind-caddie.js?v=20270101-caddies-1";
-import { playsLike, clubChangeLabel, normalizeWindOnShot } from "./plays-like.js?v=20270101-caddies-1";
+import { windSpeedMph, tempToCelsius } from "./utils.js?v=20270101-caddies-2";
+import { cardinal } from "./wind-caddie.js?v=20270101-caddies-2";
+import { playsLike, clubChangeLabel, normalizeWindOnShot } from "./plays-like.js?v=20270101-caddies-2";
 
 const RAIN_LABELS = {
   dry: "Dry",
@@ -65,6 +65,19 @@ function rainFromAnalysis(rainAnalysis, teeTimeUnix) {
   const key = intensity?.key;
   if (!RAIN_LABELS[key]) return { rainKey: null, rainLabel: null };
   return { rainKey: key, rainLabel: RAIN_LABELS[key] };
+}
+
+/** Keep a saved Shot Caddie hour only while it still belongs to this round. */
+export function activeShotHour(setup = {}, { teeTimeUnix = null, dateKey = null, hours = [] } = {}) {
+  const hourUnix = Number(setup?.hourUnix);
+  if (!Number.isFinite(hourUnix)) return null;
+  if (Number.isFinite(setup?.hourTeeTime) && Number.isFinite(teeTimeUnix) && setup.hourTeeTime !== teeTimeUnix) {
+    return null;
+  }
+  if (setup?.hourDateKey && dateKey && setup.hourDateKey !== dateKey) return null;
+  if (Number.isFinite(teeTimeUnix) && Math.abs(hourUnix - teeTimeUnix) > 6 * 3600) return null;
+  if (Array.isArray(hours) && hours.length && !hours.some((hour) => hour.dt === hourUnix)) return null;
+  return hourUnix;
 }
 
 function hourChoices(hourly, teeTimeUnix, units, tzOffset = 0) {

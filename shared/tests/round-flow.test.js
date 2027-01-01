@@ -1,8 +1,8 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
-import { computeGolfVerdict, getBestDayThisWeek } from "../forecast-engine.js?v=20270101-caddies-1";
-import { renderForecastView } from "../../dev/js/views/ForecastView.js?v=20270101-caddies-1";
-import { canAccess, setEntitlementTier } from "../../dev/js/entitlements/entitlements.js?v=20270101-caddies-1";
+import { computeGolfVerdict, getBestDayThisWeek } from "../forecast-engine.js?v=20270101-caddies-2";
+import { renderForecastView } from "../../dev/js/views/ForecastView.js?v=20270101-caddies-2";
+import { canAccess, setEntitlementTier } from "../../dev/js/entitlements/entitlements.js?v=20270101-caddies-2";
 
 const tee = 1_800_000_000;
 const state = {

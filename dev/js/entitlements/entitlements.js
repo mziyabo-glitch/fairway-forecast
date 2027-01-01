@@ -2,7 +2,7 @@
  * Compatibility API for legacy locally stored tiers.
  * All listed tools are free, including both Caddies.
  */
-import { createJsonStore } from "../storage/jsonStore.js?v=20270101-caddies-1";
+import { createJsonStore } from "../storage/jsonStore.js?v=20270101-caddies-2";
 
 export const ENTITLEMENT_TIERS = ["free"];
 export const FREE_SAVED_ROUND_LIMIT = Number.POSITIVE_INFINITY;
