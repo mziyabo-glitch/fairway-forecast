@@ -1,7 +1,7 @@
-import { esc } from "../../../shared/utils.js?v=20270101-followup-1";
-import { formatDistance } from "../../../shared/geo.js?v=20270101-followup-1";
-import { renderFavouriteStar, wireFavouriteStars } from "../components/FavouriteStar.js?v=20270101-followup-1";
-import { renderLoadingMark } from "../components/BrandMark.js?v=20270101-followup-1";
+import { esc } from "../../../shared/utils.js?v=20270101-affiliate-1";
+import { formatDistance } from "../../../shared/geo.js?v=20270101-affiliate-1";
+import { renderFavouriteStar, wireFavouriteStars } from "../components/FavouriteStar.js?v=20270101-affiliate-1";
+import { renderLoadingMark } from "../components/BrandMark.js?v=20270101-affiliate-1";
 
 function courseRow(
   c,

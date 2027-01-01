@@ -4,9 +4,9 @@
  * shared/forecast-engine.js — this module does not reimplement them.
  */
 
-import { computeGolfVerdict, getWindowData } from "../../../shared/forecast-engine.js?v=20270101-followup-1";
-import { courseDateKey } from "../../../shared/timezone.js?v=20270101-followup-1";
-import { fmtTimeCourse, nowSec } from "../../../shared/utils.js?v=20270101-followup-1";
+import { computeGolfVerdict, getWindowData } from "../../../shared/forecast-engine.js?v=20270101-affiliate-1";
+import { courseDateKey } from "../../../shared/timezone.js?v=20270101-affiliate-1";
+import { fmtTimeCourse, nowSec } from "../../../shared/utils.js?v=20270101-affiliate-1";
 
 /** Planning uses the longer end so a round is not scheduled past last light. */
 export const PRACTICE_DURATION_RANGES = {

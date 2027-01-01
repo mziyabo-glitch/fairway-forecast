@@ -1,6 +1,6 @@
-import { esc } from "../../../shared/utils.js?v=20270101-followup-1";
-import { buildWindBriefing } from "../../../shared/wind-briefing.js?v=20270101-followup-1";
-import { displayDistance } from "../../../shared/plays-like.js?v=20270101-followup-1";
+import { esc } from "../../../shared/utils.js?v=20270101-affiliate-1";
+import { buildWindBriefing } from "../../../shared/wind-briefing.js?v=20270101-affiliate-1";
+import { displayDistance } from "../../../shared/plays-like.js?v=20270101-affiliate-1";
 
 function unitWord(units) {
   return units === "m" ? "m" : "yd";
@@ -86,6 +86,7 @@ export function renderWindCaddieView(state) {
     loading = false,
     briefing = null,
     units = "yd",
+    sponsoredHtml = "",
   } = state || {};
 
   if (!hasWeather) {
@@ -123,6 +124,7 @@ export function renderWindCaddieView(state) {
         ${cheatMarkup(data.cheat, units)}
         <p class="fw-shot-note">Estimates only. Included: ${(data.factors || []).join(", ") || "wind when the forecast has it"}.</p>
       </article>
+      ${sponsoredHtml}
       <button type="button" class="fw-btn fw-btn-primary" id="fwPlanShotFromWind">Plan a shot</button>
     </div>`;
 }

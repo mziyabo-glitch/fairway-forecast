@@ -4,7 +4,7 @@
  * This does not call the production weather API.
  */
 
-import { expectedDrying, extractPastRain, recentFreezing } from "./groundCondition.js?v=20270101-followup-1";
+import { expectedDrying, extractPastRain, recentFreezing } from "./groundCondition.js?v=20270101-affiliate-1";
 
 const OPEN_METEO = "https://api.open-meteo.com/v1/forecast";
 

@@ -1,5 +1,5 @@
-import { isDevFeatureEnabled } from "../config/devFeatures.js?v=20270101-followup-1";
-import { isDevRoute } from "../router.js?v=20270101-followup-1";
+import { isDevFeatureEnabled } from "../config/devFeatures.js?v=20270101-affiliate-1";
+import { isDevRoute } from "../router.js?v=20270101-affiliate-1";
 
 const MAX_BUFFER = 100;
 

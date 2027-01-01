@@ -4,7 +4,7 @@ import {
   formatForecastFreshness,
   weatherCacheKey,
   getWeatherMeta,
-} from "../weather-service.js?v=20270101-followup-1";
+} from "../weather-service.js?v=20270101-affiliate-1";
 
 describe("weather-service cache helpers", () => {
   it("keys weather by units and rounded coords", () => {

@@ -1,6 +1,6 @@
-import { esc } from "../../../shared/utils.js?v=20270101-followup-1";
-import { scoreGuideText, teeScoreCaption } from "../../../shared/presentation.js?v=20270101-followup-1";
-import { renderLoadingMark } from "./BrandMark.js?v=20270101-followup-1";
+import { esc } from "../../../shared/utils.js?v=20270101-affiliate-1";
+import { scoreGuideText, teeScoreCaption } from "../../../shared/presentation.js?v=20270101-affiliate-1";
+import { renderLoadingMark } from "./BrandMark.js?v=20270101-affiliate-1";
 
 const WEATHER_CUES = {
   "☀️": { icon: "sun", text: "Selected window: clear" },

@@ -7,13 +7,13 @@ import {
   PLAYS_LIKE_RULES,
   nearestClub,
   hasSavedBag,
-} from "../plays-like.js?v=20270101-followup-1";
-import { SAMPLE_SHOT_CLUBS } from "../shot-clubs.js?v=20270101-followup-1";
-import { buildWindBriefing, nearestForecastHour, roundWindHours } from "../wind-briefing.js?v=20270101-followup-1";
-import { activeShotHour, shotConditionsFromForecast } from "../shot-recommendation.js?v=20270101-followup-1";
-import { renderShotCaddieView, renderShotResult } from "../../dev/js/views/ShotCaddieView.js?v=20270101-followup-1";
-import { renderWindCaddieView } from "../../dev/js/views/WindCaddieView.js?v=20270101-followup-1";
-import { displayDistance } from "../plays-like.js?v=20270101-followup-1";
+} from "../plays-like.js?v=20270101-affiliate-1";
+import { SAMPLE_SHOT_CLUBS } from "../shot-clubs.js?v=20270101-affiliate-1";
+import { buildWindBriefing, nearestForecastHour, roundWindHours } from "../wind-briefing.js?v=20270101-affiliate-1";
+import { activeShotHour, shotConditionsFromForecast } from "../shot-recommendation.js?v=20270101-affiliate-1";
+import { renderShotCaddieView, renderShotResult } from "../../dev/js/views/ShotCaddieView.js?v=20270101-affiliate-1";
+import { renderWindCaddieView } from "../../dev/js/views/WindCaddieView.js?v=20270101-affiliate-1";
+import { displayDistance } from "../plays-like.js?v=20270101-affiliate-1";
 
 describe("plays-like rules of thumb", () => {
   it("makes 150 yds into 15 mph play longer, and a tailwind helps less than a headwind hurts", () => {

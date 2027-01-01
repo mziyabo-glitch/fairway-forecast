@@ -1,9 +1,9 @@
-import { esc } from "../../../shared/utils.js?v=20270101-followup-1";
-import { displayCarry } from "../../../shared/shot-clubs.js?v=20270101-followup-1";
-import { recommendShot } from "../../../shared/shot-recommendation.js?v=20270101-followup-1";
-import { shotTip, displayDistance } from "../../../shared/plays-like.js?v=20270101-followup-1";
-import { cardinal } from "../../../shared/wind-caddie.js?v=20270101-followup-1";
-import { renderShotWindDialMarkup } from "../shot-wind-dial.js?v=20270101-followup-1";
+import { esc } from "../../../shared/utils.js?v=20270101-affiliate-1";
+import { displayCarry } from "../../../shared/shot-clubs.js?v=20270101-affiliate-1";
+import { recommendShot } from "../../../shared/shot-recommendation.js?v=20270101-affiliate-1";
+import { shotTip, displayDistance } from "../../../shared/plays-like.js?v=20270101-affiliate-1";
+import { cardinal } from "../../../shared/wind-caddie.js?v=20270101-affiliate-1";
+import { renderShotWindDialMarkup } from "../shot-wind-dial.js?v=20270101-affiliate-1";
 
 const WIND_OPTIONS = [
   ["into", "Into"],

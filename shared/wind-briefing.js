@@ -2,9 +2,9 @@
  * Round-level Wind Caddie briefing. Uses forecast hours already loaded.
  * Never invents hole-by-hole data or a course bearing.
  */
-import { windSpeedMph, tempToCelsius, fmtTimeCourse, rainIntensityCategory } from "./utils.js?v=20270101-followup-1";
-import { cardinal } from "./wind-caddie.js?v=20270101-followup-1";
-import { isGusty, windCheatSheet, PLAYS_LIKE_RULES } from "./plays-like.js?v=20270101-followup-1";
+import { windSpeedMph, tempToCelsius, fmtTimeCourse, rainIntensityCategory } from "./utils.js?v=20270101-affiliate-1";
+import { cardinal } from "./wind-caddie.js?v=20270101-affiliate-1";
+import { isGusty, windCheatSheet, PLAYS_LIKE_RULES } from "./plays-like.js?v=20270101-affiliate-1";
 
 const DOWNWIND_ARROW = {
   N: "↓",

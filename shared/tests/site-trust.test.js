@@ -1,8 +1,8 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { renderMoreMenu } from "../../dev/js/components/MoreMenu.js?v=20270101-followup-1";
-import { CONTACT_EMAIL, CONTACT_MAILTO, INSTAGRAM_URL, YOUTUBE_URL, renderSiteFooter } from "../../dev/js/components/SiteFooter.js?v=20270101-followup-1";
+import { renderMoreMenu } from "../../dev/js/components/MoreMenu.js?v=20270101-affiliate-1";
+import { CONTACT_EMAIL, CONTACT_MAILTO, INSTAGRAM_URL, YOUTUBE_URL, renderSiteFooter } from "../../dev/js/components/SiteFooter.js?v=20270101-affiliate-1";
 
 const root = new URL("../../", import.meta.url);
 const read = (path) => readFileSync(new URL(path, root), "utf8");
